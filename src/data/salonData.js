@@ -8,6 +8,7 @@ export const BRAND_INFO = {
   shortName: "Belezia",
   domain: "beleziasalon.in",
   email: "experts@beleziasalon.in",
+  alternateEmail: "expertsatbelezia@gmail.com",
   tagline: "11+ Years of Industry Excellence | 100% Original Products & Guaranteed Quality Services",
   experienceYears: 11,
   address: "Shop No. G-56, Near Laxmi Nagar Metro Station, Vikas Marg, Laxmi Nagar, Delhi - 110092",

@@ -63,9 +63,14 @@ export default function Footer({ onOpenLegal }) {
               </div>
               <div className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-gold-400 shrink-0" />
-                <a href={`mailto:${BRAND_INFO.email}`} className="hover:text-gold-300">
-                  {BRAND_INFO.email}
-                </a>
+                <div className="flex flex-col">
+                  <a href={`mailto:${BRAND_INFO.email}`} className="hover:text-gold-300">
+                    {BRAND_INFO.email}
+                  </a>
+                  <a href={`mailto:${BRAND_INFO.alternateEmail}`} className="hover:text-gold-300 text-neutral-400 text-[11px]">
+                    {BRAND_INFO.alternateEmail}
+                  </a>
+                </div>
               </div>
             </div>
 

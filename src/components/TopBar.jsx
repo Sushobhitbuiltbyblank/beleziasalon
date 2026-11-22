@@ -37,6 +37,7 @@ export default function TopBar() {
           <a
             href={`mailto:${BRAND_INFO.email}`}
             className="hidden sm:flex items-center gap-1.5 text-neutral-300 hover:text-gold-400 transition-colors"
+            title={`Contact: ${BRAND_INFO.email} / ${BRAND_INFO.alternateEmail}`}
           >
             <Mail className="w-3.5 h-3.5 text-gold-500" />
             <span>{BRAND_INFO.email}</span>

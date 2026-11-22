@@ -74,6 +74,12 @@ export default function ContactMap() {
                     >
                       Email: {BRAND_INFO.email}
                     </a>
+                    <a
+                      href={`mailto:${BRAND_INFO.alternateEmail}`}
+                      className="block text-xs text-neutral-400 hover:text-white"
+                    >
+                      Alternate: {BRAND_INFO.alternateEmail}
+                    </a>
                   </div>
                 </div>
               </div>

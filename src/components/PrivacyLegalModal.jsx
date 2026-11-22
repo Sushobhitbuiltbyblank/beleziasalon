@@ -75,7 +75,8 @@ export default function PrivacyLegalModal({ isOpen, onClose }) {
               </div>
               <div>
                 <span className="text-neutral-400 block text-[11px]">Official Business Email:</span>
-                <span className="font-semibold text-gold-400">experts@beleziasalon.in</span>
+                <a href="mailto:experts@beleziasalon.in" className="font-semibold text-gold-400 block hover:underline">experts@beleziasalon.in</a>
+                <a href="mailto:expertsatbelezia@gmail.com" className="text-neutral-300 text-[11px] block hover:underline">expertsatbelezia@gmail.com</a>
               </div>
               <div>
                 <span className="text-neutral-400 block text-[11px]">Official Domain:</span>
