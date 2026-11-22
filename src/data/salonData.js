@@ -1,6 +1,9 @@
 export const BRAND_INFO = {
   name: "Belezia Salon & Academy",
   legalName: "Belezia Salon",
+  corporateEntity: "Blade Salon and Wellness Private Limited",
+  cin: "U24246DL2022PTC394650",
+  udyamNumber: "UDYAM-DL-04-0027496",
   tradeName: "Belezia Salon & Academy",
   shortName: "Belezia",
   domain: "beleziasalon.in",

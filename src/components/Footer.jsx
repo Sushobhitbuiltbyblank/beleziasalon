@@ -2,7 +2,7 @@ import React from 'react';
 import { MapPin, Phone, Clock, Mail, Instagram, Heart, Sparkles, GraduationCap, ShieldCheck } from 'lucide-react';
 import { BRAND_INFO } from '../data/salonData';
 
-export default function Footer() {
+export default function Footer({ onOpenLegal }) {
   const currentYear = new Date().getFullYear();
 
   return (
@@ -41,7 +41,7 @@ export default function Footer() {
             </div>
 
             <p className="text-neutral-400 text-xs leading-relaxed pt-1">
-              <strong className="text-neutral-200">Belezia Salon</strong> (operating as Belezia Salon & Academy) is East Delhi's premier unisex luxury salon, clinical skincare center, bridal studio,
+              <strong className="text-neutral-200">Belezia Salon</strong> (operated by <strong className="text-neutral-300">Blade Salon and Wellness Private Limited</strong>, trading as Belezia Salon & Academy) is East Delhi's premier unisex luxury salon, clinical skincare center, bridal studio,
               and professional beauty & hairdressing academy. Built on 100% genuine products,
               certified master talent, and live practical education.
             </p>
@@ -138,16 +138,28 @@ export default function Footer() {
 
       {/* Bottom Legal / Copyright Bar */}
       <div className="bg-dark-950 border-t border-neutral-900 py-6">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left text-neutral-500 text-[11px]">
-          <div>
-            © {currentYear} <strong className="text-neutral-300">Belezia Salon</strong>. All Rights Reserved. (Trading as Belezia Salon & Academy).
-          </div>
-          <div className="flex items-center gap-4">
-            <span>Shop G-56, Vikas Marg, Laxmi Nagar</span>
-            <span>•</span>
-            <a href={`tel:${BRAND_INFO.phoneRaw}`} className="text-neutral-400 hover:text-white">
-              {BRAND_INFO.phoneDisplay}
-            </a>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-2">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left text-neutral-400 text-xs">
+            <div>
+              © {currentYear} <strong className="text-white">Belezia Salon & Academy</strong>. Belezia Salon is operated by{' '}
+              <strong className="text-neutral-200">Blade Salon and Wellness Private Limited</strong> (CIN: U24246DL2022PTC394650).
+            </div>
+            <div className="flex items-center gap-3 text-[11px] text-neutral-500">
+              <button
+                onClick={onOpenLegal}
+                className="text-neutral-400 hover:text-gold-400 underline cursor-pointer"
+              >
+                Corporate Ownership & Privacy
+              </button>
+              <span>•</span>
+              <a href={`tel:${BRAND_INFO.phoneRaw}`} className="text-neutral-400 hover:text-white">
+                {BRAND_INFO.phoneDisplay}
+              </a>
+              <span>•</span>
+              <a href={`mailto:${BRAND_INFO.email}`} className="text-neutral-400 hover:text-white">
+                {BRAND_INFO.email}
+              </a>
+            </div>
           </div>
         </div>
       </div>
