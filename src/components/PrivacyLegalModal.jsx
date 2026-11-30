@@ -39,7 +39,7 @@ export default function PrivacyLegalModal({ isOpen, onClose }) {
               <span>Official Ownership Declaration</span>
             </div>
             <p className="leading-relaxed text-neutral-300">
-              The salon, hairdressing studio, beauty academy, and official website (<strong>https://beleziasalon.in</strong>) operated under the trade name <strong>Belezia Salon</strong> and <strong>Belezia Salon & Academy</strong> are legally owned and operated by:
+              The salon, hairdressing studio, beauty academy, and official website (<strong>https://beleziasalon.in</strong>) operated under the trade name <strong>Belezia Salon</strong> are legally owned and operated by:
             </p>
             <div className="mt-3 p-3 rounded-lg bg-dark-950 border border-neutral-800 space-y-1">
               <div>
@@ -48,7 +48,7 @@ export default function PrivacyLegalModal({ isOpen, onClose }) {
               </div>
               <div>
                 <span className="text-neutral-400">Operating / Trade Enterprise: </span>
-                <strong className="text-gold-400 font-semibold">BELEZIA SALON (Belezia Salon & Academy)</strong>
+                <strong className="text-gold-400 font-semibold">BELEZIA SALON</strong>
               </div>
               <div>
                 <span className="text-neutral-400">Corporate Identity Number (CIN): </span>
@@ -96,7 +96,7 @@ export default function PrivacyLegalModal({ isOpen, onClose }) {
               <span>Privacy & Data Protection Policy</span>
             </div>
             <p className="text-neutral-400 leading-relaxed text-[11px]">
-              <strong>Blade Salon and Wellness Private Limited</strong> (trading as <strong>Belezia Salon & Academy</strong>) is committed to safeguarding customer data. Information collected via appointment scheduling or academy demo requests is solely used to deliver beauty services, provide appointment confirmations via WhatsApp/call, and manage student enrollments. We never sell, transfer, or distribute client information to third parties.
+              <strong>Blade Salon and Wellness Private Limited</strong> (trading as <strong>Belezia Salon</strong>) is committed to safeguarding customer data. Information collected via appointment scheduling or academy demo requests is solely used to deliver beauty services, provide appointment confirmations via WhatsApp/call, and manage student enrollments. We never sell, transfer, or distribute client information to third parties.
             </p>
           </div>
         </div>

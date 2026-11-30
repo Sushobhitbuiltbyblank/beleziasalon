@@ -13,7 +13,7 @@ export default function ContactMap() {
             Find Us in Laxmi Nagar
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-white mb-4">
-            Visit Belezia Salon & Academy
+            Visit Belezia Salon
           </h2>
           <div className="w-24 h-[2px] bg-gradient-to-r from-transparent via-gold-400 to-transparent mx-auto mb-4"></div>
           <p className="text-neutral-400 text-sm sm:text-base">
@@ -137,7 +137,7 @@ export default function ContactMap() {
             {/* Google Map iframe container */}
             <div className="relative flex-1 min-h-[380px] w-full">
               <iframe
-                title="Belezia Salon & Academy Google Maps Location"
+                title="Belezia Salon Google Maps Location"
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3501.9963248889895!2d77.2750694!3d28.6304412!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfb528b74f4c9%3A0x644c330f6530a61a!2sLaxmi%20Nagar%2C%20Delhi%2C%20110092!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
                 className="w-full h-full border-0 grayscale contrast-125 invert-[0.9] opacity-90 hover:opacity-100 transition-opacity"
                 loading="lazy"

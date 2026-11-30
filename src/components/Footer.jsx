@@ -35,13 +35,13 @@ export default function Footer({ onOpenLegal }) {
               <span className="font-cinzel text-xl sm:text-2xl font-black tracking-[0.22em] text-gold-gradient leading-tight">
                 BELEZIA
               </span>
-              <span className="text-[9px] sm:text-[10px] font-sans font-semibold tracking-[0.28em] text-neutral-200 uppercase -mt-0.5">
-                SALON & ACADEMY • DELHI
+              <span className="text-[10px] sm:text-[11px] font-sans font-bold tracking-[0.35em] text-gold-300 uppercase -mt-0.5">
+                SALON
               </span>
             </div>
 
             <p className="text-neutral-400 text-xs leading-relaxed pt-1">
-              <strong className="text-neutral-200">Belezia Salon</strong> (operated by <strong className="text-neutral-300">Blade Salon and Wellness Private Limited</strong>, trading as Belezia Salon & Academy) is East Delhi's premier unisex luxury salon, clinical skincare center, bridal studio,
+              <strong className="text-neutral-200">Belezia Salon</strong> (operated by <strong className="text-neutral-300">Blade Salon and Wellness Private Limited</strong>) is East Delhi's premier unisex luxury salon, clinical skincare center, bridal studio,
               and professional beauty & hairdressing academy. Built on 100% genuine products,
               certified master talent, and live practical education.
             </p>
@@ -146,7 +146,7 @@ export default function Footer({ onOpenLegal }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-2">
           <div className="flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left text-neutral-400 text-xs">
             <div>
-              © {currentYear} <strong className="text-white">Belezia Salon & Academy</strong>. Belezia Salon is operated by{' '}
+              © {currentYear} <strong className="text-white">Belezia Salon</strong>. Operated by{' '}
               <strong className="text-neutral-200">Blade Salon and Wellness Private Limited</strong> (CIN: U24246DL2022PTC394650).
             </div>
             <div className="flex items-center gap-3 text-[11px] text-neutral-500">

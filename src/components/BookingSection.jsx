@@ -40,7 +40,7 @@ export default function BookingSection({ preselectedService }) {
     }
 
     const message = encodeURIComponent(
-      `Hello Belezia Salon & Academy! ✨\nI would like to book a salon appointment:\n\n• *Client Name:* ${formData.name}\n• *Contact Phone:* ${formData.phone}\n• *Service Requested:* ${formData.serviceCategory}\n• *Preferred Date:* ${formData.preferredDate || 'Earliest Available'}\n• *Time Slot:* ${formData.preferredTime}\n${formData.notes ? `• *Special Notes:* ${formData.notes}\n` : ''}\nPlease confirm my slot at your Laxmi Nagar branch.`
+      `Hello Belezia Salon! ✨\nI would like to book a salon appointment:\n\n• *Client Name:* ${formData.name}\n• *Contact Phone:* ${formData.phone}\n• *Service Requested:* ${formData.serviceCategory}\n• *Preferred Date:* ${formData.preferredDate || 'Earliest Available'}\n• *Time Slot:* ${formData.preferredTime}\n${formData.notes ? `• *Special Notes:* ${formData.notes}\n` : ''}\nPlease confirm my slot at your Laxmi Nagar branch.`
     );
 
     const whatsappUrl = `https://wa.me/${BRAND_INFO.whatsappNumber}?text=${message}`;

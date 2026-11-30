@@ -1,10 +1,10 @@
 export const BRAND_INFO = {
-  name: "Belezia Salon & Academy",
+  name: "Belezia Salon",
   legalName: "Belezia Salon",
   corporateEntity: "Blade Salon and Wellness Private Limited",
   cin: "U24246DL2022PTC394650",
   udyamNumber: "UDYAM-DL-04-0027496",
-  tradeName: "Belezia Salon & Academy",
+  tradeName: "Belezia Salon",
   shortName: "Belezia",
   domain: "beleziasalon.in",
   email: "experts@beleziasalon.in",
@@ -28,6 +28,7 @@ export const BRAND_INFO = {
 };
 
 export const AUTHENTIC_BRANDS = [
+  { name: "Kanpeki Professional", role: "Japanese Botanical Clinical Skincare Partner", icon: "Sparkles" },
   { name: "L'Oréal Professionnel", role: "Authorized Hair Color & Texture Partner", icon: "Sparkles" },
   { name: "INOA Ammonia-Free", role: "Scalp Comfort & Oil Delivery System", icon: "ShieldCheck" },
   { name: "Lotus Herbals Professional", role: "Organic Phyto-Rx Skincare", icon: "Heart" },

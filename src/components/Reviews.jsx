@@ -154,7 +154,7 @@ export default function Reviews() {
                 <span className="text-xs text-gold-400 font-sans font-normal">(650+ Verified Client Reviews)</span>
               </div>
               <div className="text-xs text-neutral-400">
-                Official Business Profile: Belezia Salon & Academy, Vikas Marg, Laxmi Nagar
+                Official Business Profile: Belezia Salon, Vikas Marg, Laxmi Nagar
               </div>
             </div>
           </div>

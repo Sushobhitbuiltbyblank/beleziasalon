@@ -31,7 +31,7 @@ export default function BookingModal({ isOpen, onClose, initialService }) {
     }
 
     const message = encodeURIComponent(
-      `Hello Belezia Salon & Academy! ✨\nI want to book an appointment:\n\n• *Name:* ${formData.name}\n• *Mobile:* ${formData.phone}\n• *Service:* ${formData.serviceName}\n• *Date:* ${formData.date || 'Earliest available'}\n• *Time:* ${formData.timeSlot}\n${formData.notes ? `• *Note:* ${formData.notes}\n` : ''}\nPlease confirm my slot at Laxmi Nagar.`
+      `Hello Belezia Salon! ✨\nI want to book an appointment:\n\n• *Name:* ${formData.name}\n• *Mobile:* ${formData.phone}\n• *Service:* ${formData.serviceName}\n• *Date:* ${formData.date || 'Earliest available'}\n• *Time:* ${formData.timeSlot}\n${formData.notes ? `• *Note:* ${formData.notes}\n` : ''}\nPlease confirm my slot at Laxmi Nagar.`
     );
 
     const url = `https://wa.me/${BRAND_INFO.whatsappNumber}?text=${message}`;

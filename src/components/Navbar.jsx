@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Menu, X, Phone, Calendar, Sparkles, GraduationCap } from 'lucide-react';
 import { BRAND_INFO } from '../data/salonData';
 
-export default function Navbar({ onOpenBooking, onOpenDemo }) {
+export default function Navbar({ onOpenBooking, onOpenDemo, onNavigateKanpeki }) {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -20,6 +20,7 @@ export default function Navbar({ onOpenBooking, onOpenDemo }) {
 
   const navLinks = [
     { name: 'Home', href: '#hero' },
+    { name: 'Kanpeki Day', href: '/kanpeki-day', badge: '5th Dec', isKanpeki: true },
     { name: 'About', href: '#about' },
     { name: 'Services', href: '#services' },
     { name: 'Combos & Offers', href: '#combos', badge: 'Special' },
@@ -29,7 +30,11 @@ export default function Navbar({ onOpenBooking, onOpenDemo }) {
     { name: 'Contact', href: '#contact' },
   ];
 
-  const handleLinkClick = () => {
+  const handleLinkClick = (e, link) => {
+    if (link.isKanpeki && onNavigateKanpeki) {
+      e.preventDefault();
+      onNavigateKanpeki();
+    }
     setIsOpen(false);
   };
 
@@ -48,8 +53,8 @@ export default function Navbar({ onOpenBooking, onOpenDemo }) {
             <span className="font-cinzel text-xl sm:text-2xl font-black tracking-[0.22em] text-gold-gradient group-hover:brightness-110 transition-all leading-tight">
               BELEZIA
             </span>
-            <span className="text-[9px] sm:text-[10px] font-sans font-semibold tracking-[0.28em] text-neutral-200 uppercase -mt-0.5 group-hover:text-gold-300 transition-colors">
-              SALON & ACADEMY
+            <span className="text-[10px] sm:text-[11px] font-sans font-bold tracking-[0.35em] text-gold-300 uppercase -mt-0.5 group-hover:text-gold-200 transition-colors">
+              SALON
             </span>
           </a>
 
@@ -59,6 +64,7 @@ export default function Navbar({ onOpenBooking, onOpenDemo }) {
               <a
                 key={link.name}
                 href={link.href}
+                onClick={(e) => handleLinkClick(e, link)}
                 className={`text-sm font-medium transition-all relative py-1 ${
                   link.highlight
                     ? 'text-gold-400 font-semibold hover:text-gold-300 flex items-center gap-1'
@@ -120,7 +126,7 @@ export default function Navbar({ onOpenBooking, onOpenDemo }) {
               <a
                 key={link.name}
                 href={link.href}
-                onClick={handleLinkClick}
+                onClick={(e) => handleLinkClick(e, link)}
                 className={`text-sm py-2 px-3 rounded-lg border border-neutral-800 transition-colors ${
                   link.highlight
                     ? 'bg-gold-500/10 text-gold-400 border-gold-500/30 font-semibold'

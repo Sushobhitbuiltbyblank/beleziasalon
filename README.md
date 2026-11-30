@@ -1,11 +1,11 @@
-# Belezia Salon & Academy — Official Website
+# Belezia Salon — Official Website
 
-Official website and digital presence for **Belezia Salon & Academy**, located in Laxmi Nagar, Delhi. Inspired by luxury dark-and-gold aesthetic design with modern responsive layout, interactive service menu, dedicated beauty academy section (modeled after VLCC Institute / L'Oréal Academy), and instant WhatsApp VIP booking.
+Official website and digital presence for **Belezia Salon**, located in Laxmi Nagar, Delhi. Inspired by luxury dark-and-gold aesthetic design with modern responsive layout, interactive service menu, dedicated beauty academy section (modeled after VLCC Institute / L'Oréal Academy), and instant WhatsApp VIP booking.
 
 ---
 
 ## 🌟 Brand & Business Overview
-- **Brand Name:** Belezia Salon & Academy
+- **Brand Name:** Belezia Salon
 - **Experience:** 11+ Years of Industry Excellence in East Delhi
 - **Promise:** 100% Original Products Guaranteed (L'Oréal Professionnel, INOA, Lotus Herbals Professional, O3+)
 - **Location:** Shop No. G-56, Near Laxmi Nagar Metro Station (Gate No. 1), Vikas Marg, Laxmi Nagar, Delhi - 110092

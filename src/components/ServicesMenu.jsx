@@ -51,7 +51,7 @@ export default function ServicesMenu({ onSelectServiceForBooking }) {
 
   const generateWhatsAppLink = (serviceName, price) => {
     const message = encodeURIComponent(
-      `Hi Belezia Salon & Academy! I would like to book an appointment for: *${serviceName}* (${price}) at your Laxmi Nagar salon. Please let me know available slots.`
+      `Hi Belezia Salon! I would like to book an appointment for: *${serviceName}* (${price}) at your Laxmi Nagar salon. Please let me know available slots.`
     );
     return `https://wa.me/${BRAND_INFO.whatsappNumber}?text=${message}`;
   };

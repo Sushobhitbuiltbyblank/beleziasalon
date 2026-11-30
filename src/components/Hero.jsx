@@ -9,7 +9,7 @@ export default function Hero({ onOpenBooking, onOpenDemo }) {
       <div className="absolute inset-0 z-0">
         <img
           src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1920&q=85"
-          alt="Belezia Salon & Academy Luxury Interior"
+          alt="Belezia Salon Luxury Interior"
           className="w-full h-full object-cover object-center opacity-25 scale-105 transform motion-safe:animate-pulse-glow"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-dark-950 via-dark-950/85 to-dark-950/70"></div>

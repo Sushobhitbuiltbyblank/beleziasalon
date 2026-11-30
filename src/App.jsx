@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import TopBar from './components/TopBar';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -16,12 +16,54 @@ import WhatsAppFloat from './components/WhatsAppFloat';
 import BookingModal from './components/BookingModal';
 import DemoClassModal from './components/DemoClassModal';
 import PrivacyLegalModal from './components/PrivacyLegalModal';
+import KanpekiDayPage from './components/KanpekiDayPage';
 
 export default function App() {
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
   const [isDemoModalOpen, setIsDemoModalOpen] = useState(false);
   const [isLegalModalOpen, setIsLegalModalOpen] = useState(false);
   const [selectedService, setSelectedService] = useState(null);
+
+  // Client-side routing check
+  const getRouteFromUrl = () => {
+    const path = window.location.pathname.toLowerCase();
+    const hash = window.location.hash.toLowerCase();
+    if (path.includes('kanpeki') || hash.includes('kanpeki')) {
+      return 'kanpeki-day';
+    }
+    return 'home';
+  };
+
+  const [currentRoute, setCurrentRoute] = useState(getRouteFromUrl);
+
+  useEffect(() => {
+    const handleUrlChange = () => {
+      const nextRoute = getRouteFromUrl();
+      setCurrentRoute(nextRoute);
+    };
+
+    window.addEventListener('popstate', handleUrlChange);
+    window.addEventListener('hashchange', handleUrlChange);
+    return () => {
+      window.removeEventListener('popstate', handleUrlChange);
+      window.removeEventListener('hashchange', handleUrlChange);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (currentRoute === 'kanpeki-day') {
+      document.title = "Kanpeki Day @ Belezia Salon | 5th Dec Exclusive ₹2500 Offer (Worth ₹5900)";
+      window.scrollTo(0, 0);
+    } else {
+      document.title = "Belezia Salon | Luxury Beauty, Hair Studio & Skincare in Laxmi Nagar, Delhi";
+    }
+  }, [currentRoute]);
+
+  const navigateTo = (route, path = '/') => {
+    window.history.pushState({}, '', path);
+    setCurrentRoute(route);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const handleOpenBookingModal = (service = null) => {
     setSelectedService(service);
@@ -42,15 +84,27 @@ export default function App() {
     }
   };
 
+  // If viewing the dedicated Kanpeki Day landing page
+  if (currentRoute === 'kanpeki-day') {
+    return (
+      <KanpekiDayPage
+        onNavigateHome={() => navigateTo('home', '/')}
+      />
+    );
+  }
+
   return (
     <div className="min-h-screen bg-dark-950 text-neutral-200 font-sans selection:bg-gold-500 selection:text-dark-950">
-      {/* Top Announcement & Quick Contact Bar */}
-      <TopBar />
+      {/* Top Announcement Ribbon & Quick Contact Bar */}
+      <TopBar
+        onNavigateKanpeki={() => navigateTo('kanpeki-day', '/kanpeki-day')}
+      />
 
       {/* Sticky Navigation Header */}
       <Navbar
         onOpenBooking={() => handleOpenBookingModal()}
         onOpenDemo={handleOpenDemoModal}
+        onNavigateKanpeki={() => navigateTo('kanpeki-day', '/kanpeki-day')}
       />
 
       {/* Hero Section */}
