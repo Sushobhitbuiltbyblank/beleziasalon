@@ -19,7 +19,7 @@ export function useCatalogData() {
   const [categories, setCategories] = useState(FALLBACK_CATEGORIES);
   const [services, setServices] = useState(FALLBACK_SERVICES);
   const [packages, setPackages] = useState(FALLBACK_PACKAGES);
-  const [products, setProducts] = useState(FALLBACK_PRODUCTS);
+  const [products, setProducts] = useState(() => FALLBACK_PRODUCTS.filter((p) => p.quantity > 0));
   const [campaigns, setCampaigns] = useState([]);
   const [loading, setLoading] = useState(isSupabaseConfigured);
   const [usingLiveData, setUsingLiveData] = useState(false);
@@ -52,6 +52,7 @@ export function useCatalogData() {
           .from('retail_products')
           .select('*')
           .eq('is_active', true)
+          .gt('quantity', 0)
           .order('sort_order', { ascending: true })
           .order('full_item_name', { ascending: true }),
         supabase

@@ -21,16 +21,14 @@ export default function RetailProductsSection({
   const { totalCount, openDrawer } = useCart();
   const [selectedProduct, setSelectedProduct] = useState(null);
 
-  const featuredProducts = useMemo(() => {
-    const inStock = products.filter((p) => p.quantity > 0);
-    const list = inStock.length >= 4 ? inStock : products;
-    return list.slice(0, 8);
-  }, [products]);
-
-  const inStockCount = useMemo(
-    () => products.filter((p) => p.quantity > 0).length,
+  const availableProducts = useMemo(
+    () => products.filter((p) => p.quantity > 0),
     [products]
   );
+
+  const featuredProducts = useMemo(() => {
+    return availableProducts.slice(0, 8);
+  }, [availableProducts]);
 
   const membershipWhatsAppUrl = (plan) => {
     const msg = encodeURIComponent(
@@ -78,7 +76,7 @@ export default function RetailProductsSection({
                 }}
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gold-metallic text-dark-950 font-bold text-xs sm:text-sm shadow-gold-sm hover:brightness-110 transition-all cursor-pointer"
               >
-                <span>Browse All {products.length} Products ({inStockCount} In Stock)</span>
+                <span>Browse All {availableProducts.length} In-Stock Products</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
             </div>

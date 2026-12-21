@@ -22,32 +22,31 @@ export default function ShopPage({ products = [], onNavigateHome }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedBrand, setSelectedBrand] = useState('all');
   const [selectedCategory, setSelectedCategory] = useState('all');
-  const [inStockOnly, setInStockOnly] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState(null);
 
+  // Only show items that are currently in stock on the public website
+  const availableProducts = useMemo(
+    () => products.filter((p) => p.quantity > 0),
+    [products]
+  );
+
   const brandOptions = useMemo(() => {
-    const present = new Set(products.map((p) => p.brand).filter(Boolean));
+    const present = new Set(availableProducts.map((p) => p.brand).filter(Boolean));
     const ordered = PRODUCT_BRAND_FILTERS.filter((b) => present.has(b));
     present.forEach((b) => {
       if (!ordered.includes(b)) ordered.push(b);
     });
     return ordered;
-  }, [products]);
+  }, [availableProducts]);
 
   const categoryOptions = useMemo(() => {
-    const set = new Set(products.map((p) => p.category).filter(Boolean));
+    const set = new Set(availableProducts.map((p) => p.category).filter(Boolean));
     return Array.from(set).sort((a, b) => a.localeCompare(b));
-  }, [products]);
-
-  const inStockCount = useMemo(
-    () => products.filter((p) => p.quantity > 0).length,
-    [products]
-  );
+  }, [availableProducts]);
 
   const filteredProducts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return products.filter((p) => {
-      if (inStockOnly && p.quantity <= 0) return false;
+    return availableProducts.filter((p) => {
       if (selectedBrand !== 'all' && p.brand !== selectedBrand) return false;
       if (selectedCategory !== 'all' && p.category !== selectedCategory) return false;
       if (q) {
@@ -60,13 +59,12 @@ export default function ShopPage({ products = [], onNavigateHome }) {
       }
       return true;
     });
-  }, [products, inStockOnly, selectedBrand, selectedCategory, searchQuery]);
+  }, [availableProducts, selectedBrand, selectedCategory, searchQuery]);
 
   const resetFilters = () => {
     setSearchQuery('');
     setSelectedBrand('all');
     setSelectedCategory('all');
-    setInStockOnly(false);
   };
 
   return (
@@ -149,7 +147,7 @@ export default function ShopPage({ products = [], onNavigateHome }) {
             </span>
             <span className="inline-flex items-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5 text-gold-400" />
-              {inStockCount} of {products.length} items ready for pickup
+              {availableProducts.length} items ready for pickup
             </span>
           </div>
         </div>
@@ -176,30 +174,9 @@ export default function ShopPage({ products = [], onNavigateHome }) {
               )}
             </div>
 
-            <div className="flex items-center gap-2 shrink-0">
-              <button
-                type="button"
-                onClick={() => setInStockOnly(false)}
-                className={`px-3.5 py-2.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
-                  !inStockOnly
-                    ? 'bg-gold-metallic text-dark-950 border-gold-400 font-bold'
-                    : 'bg-dark-950 text-neutral-300 border-neutral-700 hover:text-white'
-                }`}
-              >
-                All ({products.length})
-              </button>
-              <button
-                type="button"
-                onClick={() => setInStockOnly(true)}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
-                  inStockOnly
-                    ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50 font-bold'
-                    : 'bg-dark-950 text-neutral-300 border-neutral-700 hover:text-white'
-                }`}
-              >
-                <Check className="w-3.5 h-3.5" />
-                In Stock Only ({inStockCount})
-              </button>
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 shrink-0">
+              <Check className="w-3.5 h-3.5" />
+              <span>{availableProducts.length} In Stock</span>
             </div>
           </div>
 
@@ -274,7 +251,7 @@ export default function ShopPage({ products = [], onNavigateHome }) {
             Showing <strong className="text-white">{filteredProducts.length}</strong> product
             {filteredProducts.length === 1 ? '' : 's'}
           </span>
-          {(searchQuery || selectedBrand !== 'all' || selectedCategory !== 'all' || inStockOnly) && (
+          {(searchQuery || selectedBrand !== 'all' || selectedCategory !== 'all') && (
             <button
               onClick={resetFilters}
               className="text-gold-400 hover:text-gold-300 font-semibold underline cursor-pointer"
