@@ -5,6 +5,7 @@ import {
   mapCategoryRow,
   mapServiceRow,
   mapPackageRow,
+  mapProductRow,
   mapCampaignRow,
 } from '../lib/supabase';
 import {
@@ -12,11 +13,13 @@ import {
   SERVICES as FALLBACK_SERVICES,
   PACKAGES_COMBOS as FALLBACK_PACKAGES,
 } from '../data/menuData';
+import { INITIAL_RETAIL_PRODUCTS as FALLBACK_PRODUCTS } from '../data/products';
 
 export function useCatalogData() {
   const [categories, setCategories] = useState(FALLBACK_CATEGORIES);
   const [services, setServices] = useState(FALLBACK_SERVICES);
   const [packages, setPackages] = useState(FALLBACK_PACKAGES);
+  const [products, setProducts] = useState(FALLBACK_PRODUCTS);
   const [campaigns, setCampaigns] = useState([]);
   const [loading, setLoading] = useState(isSupabaseConfigured);
   const [usingLiveData, setUsingLiveData] = useState(false);
@@ -28,7 +31,7 @@ export function useCatalogData() {
     }
 
     try {
-      const [catRes, svcRes, pkgRes, campRes] = await Promise.all([
+      const [catRes, svcRes, pkgRes, prodRes, campRes] = await Promise.all([
         supabase
           .from('service_categories')
           .select('*')
@@ -46,6 +49,12 @@ export function useCatalogData() {
           .order('sort_order', { ascending: true })
           .order('name', { ascending: true }),
         supabase
+          .from('retail_products')
+          .select('*')
+          .eq('is_active', true)
+          .order('sort_order', { ascending: true })
+          .order('full_item_name', { ascending: true }),
+        supabase
           .from('campaigns')
           .select('*')
           .eq('is_active', true)
@@ -56,11 +65,13 @@ export function useCatalogData() {
       if (catRes.error) throw catRes.error;
       if (svcRes.error) throw svcRes.error;
       if (pkgRes.error) throw pkgRes.error;
+      if (prodRes.error) throw prodRes.error;
       if (campRes.error) throw campRes.error;
 
       if (catRes.data?.length) setCategories(catRes.data.map(mapCategoryRow));
       if (svcRes.data) setServices(svcRes.data.map(mapServiceRow));
       if (pkgRes.data) setPackages(pkgRes.data.map(mapPackageRow));
+      if (prodRes.data) setProducts(prodRes.data.map(mapProductRow));
       if (campRes.data) setCampaigns(campRes.data.map(mapCampaignRow));
       setUsingLiveData(true);
     } catch (err) {
@@ -78,6 +89,7 @@ export function useCatalogData() {
     categories,
     services,
     packages,
+    products,
     campaigns,
     loading,
     usingLiveData,

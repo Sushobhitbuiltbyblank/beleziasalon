@@ -2,7 +2,7 @@ import React from 'react';
 import { MapPin, Phone, Clock, Mail, Instagram, Heart, Sparkles, GraduationCap, ShieldCheck } from 'lucide-react';
 import { BRAND_INFO } from '../data/salonData';
 
-export default function Footer({ onOpenLegal, onOpenAdmin }) {
+export default function Footer({ onOpenLegal, onOpenAdmin, onOpenAdminProducts, onOpenShop }) {
   const currentYear = new Date().getFullYear();
 
   return (
@@ -97,7 +97,20 @@ export default function Footer({ onOpenLegal, onOpenAdmin }) {
               <li><a href="#about" className="hover:text-gold-400 transition-colors">About 11-Yr Legacy</a></li>
               <li><a href="#services" className="hover:text-gold-400 transition-colors">Service Menu</a></li>
               <li><a href="#combos" className="hover:text-gold-400 transition-colors">Packages & Combos</a></li>
-              <li><a href="#products" className="hover:text-gold-400 transition-colors">Retail Products</a></li>
+              <li>
+                <a
+                  href="/shop"
+                  onClick={(e) => {
+                    if (onOpenShop) {
+                      e.preventDefault();
+                      onOpenShop();
+                    }
+                  }}
+                  className="hover:text-gold-400 transition-colors cursor-pointer"
+                >
+                  Retail Products Shop
+                </a>
+              </li>
               <li><a href="#membership" className="hover:text-gold-400 transition-colors">Salon Membership</a></li>
               <li><a href="#academy" className="hover:text-gold-400 transition-colors">Belezia Academy</a></li>
               <li><a href="#gallery" className="hover:text-gold-400 transition-colors">Gallery</a></li>
@@ -169,6 +182,19 @@ export default function Footer({ onOpenLegal, onOpenAdmin }) {
                 className="text-neutral-600 hover:text-gold-400 transition-colors cursor-pointer"
               >
                 Admin
+              </a>
+              <span>•</span>
+              <a
+                href="/admin/products"
+                onClick={(e) => {
+                  if (onOpenAdminProducts) {
+                    e.preventDefault();
+                    onOpenAdminProducts();
+                  }
+                }}
+                className="text-neutral-600 hover:text-gold-400 transition-colors cursor-pointer"
+              >
+                Inventory
               </a>
               <span>•</span>
               <a href={`tel:${BRAND_INFO.phoneRaw}`} className="text-neutral-400 hover:text-white">

@@ -19,8 +19,10 @@ import {
   CheckCircle2,
   Save,
   RefreshCw,
+  ShoppingBag,
 } from 'lucide-react';
 import { supabase, isSupabaseConfigured, formatINR, slugify } from '../lib/supabase';
+import AdminProductsPanel from './AdminProductsPanel';
 
 function Toast({ toast, onClose }) {
   if (!toast) return null;
@@ -67,7 +69,12 @@ function Toggle({ checked, onChange, label, disabled }) {
   );
 }
 
-export default function AdminPage({ onNavigateHome, onNavigateCampaign, onCatalogUpdated }) {
+export default function AdminPage({
+  onNavigateHome,
+  onNavigateCampaign,
+  onCatalogUpdated,
+  initialTab = 'services',
+}) {
   const [session, setSession] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
   const [isAdmin, setIsAdmin] = useState(false);
@@ -76,7 +83,7 @@ export default function AdminPage({ onNavigateHome, onNavigateCampaign, onCatalo
   const [loginError, setLoginError] = useState('');
   const [signingIn, setSigningIn] = useState(false);
 
-  const [activeTab, setActiveTab] = useState('services');
+  const [activeTab, setActiveTab] = useState(initialTab);
   const [categories, setCategories] = useState([]);
   const [services, setServices] = useState([]);
   const [packages, setPackages] = useState([]);
@@ -159,6 +166,10 @@ export default function AdminPage({ onNavigateHome, onNavigateCampaign, onCatalo
       setDataLoading(false);
     }
   }, [showToast]);
+
+  useEffect(() => {
+    setActiveTab(initialTab);
+  }, [initialTab]);
 
   useEffect(() => {
     if (!supabase) {
@@ -801,6 +812,7 @@ export default function AdminPage({ onNavigateHome, onNavigateCampaign, onCatalo
           {[
             { id: 'services', label: `Services (${services.length})`, icon: Scissors },
             { id: 'packages', label: `Packages (${packages.length})`, icon: Gift },
+            { id: 'products', label: 'Retail Products & Orders', icon: ShoppingBag },
             { id: 'campaigns', label: `Campaigns (${campaigns.length})`, icon: Megaphone },
           ].map((tab) => {
             const Icon = tab.icon;
@@ -1065,6 +1077,14 @@ export default function AdminPage({ onNavigateHome, onNavigateCampaign, onCatalo
               })}
             </div>
           </div>
+        )}
+
+        {/* ---------------- RETAIL PRODUCTS & ORDERS TAB ---------------- */}
+        {activeTab === 'products' && (
+          <AdminProductsPanel
+            showToast={showToast}
+            onCatalogUpdated={onCatalogUpdated}
+          />
         )}
 
         {/* ---------------- CAMPAIGNS TAB ---------------- */}

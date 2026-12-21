@@ -19,26 +19,35 @@ import DemoClassModal from './components/DemoClassModal';
 import PrivacyLegalModal from './components/PrivacyLegalModal';
 import AdminPage from './components/AdminPage';
 import CampaignPage from './components/CampaignPage';
+import ShopPage from './components/ShopPage';
+import CartDrawer from './components/CartDrawer';
+import { CartProvider } from './context/CartContext';
 import { useCatalogData } from './hooks/useCatalogData';
 
 function parseRoute(pathname) {
   const clean = pathname.replace(/\/+$/, '') || '/';
   const lower = clean.toLowerCase();
 
+  if (lower === '/admin/products') {
+    return { view: 'admin', initialTab: 'products', slug: null };
+  }
   if (lower === '/admin') {
-    return { view: 'admin', slug: null };
+    return { view: 'admin', initialTab: 'services', slug: null };
+  }
+  if (lower === '/shop' || lower === '/products') {
+    return { view: 'shop', initialTab: null, slug: null };
   }
   if (lower.startsWith('/campaign/')) {
-    return { view: 'campaign', slug: lower.replace('/campaign/', '') };
+    return { view: 'campaign', initialTab: null, slug: lower.replace('/campaign/', '') };
   }
   if (lower === '/kanpeki-day' || lower === '/kanpeki') {
-    return { view: 'campaign', slug: 'kanpeki-day' };
+    return { view: 'campaign', initialTab: null, slug: 'kanpeki-day' };
   }
-  return { view: 'home', slug: null };
+  return { view: 'home', initialTab: null, slug: null };
 }
 
-export default function App() {
-  const { categories, services, packages, campaigns, loading, refresh } = useCatalogData();
+function AppContent() {
+  const { categories, services, packages, products, campaigns, loading, refresh } = useCatalogData();
   const [route, setRoute] = useState(() => parseRoute(window.location.pathname));
 
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
@@ -60,12 +69,15 @@ export default function App() {
 
   useEffect(() => {
     if (route.view === 'admin') {
-      document.title = 'Admin Portal | Belezia Salon';
+      document.title =
+        route.initialTab === 'products'
+          ? 'Inventory Admin | Belezia Salon'
+          : 'Admin Portal | Belezia Salon';
+    } else if (route.view === 'shop') {
+      document.title = 'Retail Products Shop (Store Pickup Only) | Belezia Salon';
     } else if (route.view === 'campaign') {
       const match = campaigns.find((c) => c.slug === route.slug);
-      document.title = match
-        ? `${match.title} | Belezia Salon`
-        : 'Campaign | Belezia Salon';
+      document.title = match ? `${match.title} | Belezia Salon` : 'Campaign | Belezia Salon';
     } else {
       document.title = 'Belezia Salon | Luxury Beauty, Hair Studio & Skincare in Laxmi Nagar, Delhi';
     }
@@ -90,131 +102,140 @@ export default function App() {
     }
   };
 
-  // Hidden Admin Section
-  if (route.view === 'admin') {
-    return (
-      <AdminPage
-        onNavigateHome={() => navigate('/')}
-        onNavigateCampaign={(slug) => navigate(`/campaign/${slug}`)}
-        onCatalogUpdated={refresh}
-      />
-    );
-  }
-
-  // Dynamic Campaign Landing Page (only active campaigns are returned to public visitors)
-  if (route.view === 'campaign') {
-    const activeCampaign = campaigns.find((c) => c.slug === route.slug) || null;
-    return (
-      <CampaignPage
-        campaign={activeCampaign}
-        loading={loading}
-        onNavigateHome={() => navigate('/')}
-      />
-    );
-  }
-
-  const bannerCampaign = campaigns.find((c) => c.isActive && c.showBanner) || null;
-
   return (
-    <div className="min-h-screen bg-dark-950 text-neutral-200 font-sans selection:bg-gold-500 selection:text-dark-950">
-      {/* Top Active Campaign Ribbon (if ON) & Contact Bar */}
-      <TopBar
-        activeCampaign={bannerCampaign}
-        onOpenCampaign={(slug) => navigate(`/campaign/${slug}`)}
-      />
-
-      {/* Sticky Navigation Header */}
-      <Navbar
-        onOpenBooking={() => handleOpenBookingModal()}
-        onOpenDemo={handleOpenDemoModal}
-      />
-
-      <main>
-        <Hero
-          onOpenBooking={() => handleOpenBookingModal()}
-          onOpenDemo={handleOpenDemoModal}
+    <CartProvider products={products}>
+      {route.view === 'admin' ? (
+        <AdminPage
+          initialTab={route.initialTab || 'services'}
+          onNavigateHome={() => navigate('/')}
+          onNavigateCampaign={(slug) => navigate(`/campaign/${slug}`)}
+          onCatalogUpdated={refresh}
         />
-
-        {/* 11-Year Trust Highlights & Authenticity */}
-        <TrustHighlights
-          onOpenBooking={() => handleOpenBookingModal()}
-          onOpenDemo={handleOpenDemoModal}
+      ) : route.view === 'shop' ? (
+        <ShopPage
+          products={products}
+          onNavigateHome={() => navigate('/')}
         />
-
-        {/* Official Salon Service Menu & Price List (live from Supabase) */}
-        <ServicesMenu
-          categories={categories}
-          services={services}
-          onSelectServiceForBooking={handleSelectServiceForInlineBooking}
+      ) : route.view === 'campaign' ? (
+        <CampaignPage
+          campaign={campaigns.find((c) => c.slug === route.slug) || null}
+          loading={loading}
+          onNavigateHome={() => navigate('/')}
         />
+      ) : (
+        <div className="min-h-screen bg-dark-950 text-neutral-200 font-sans selection:bg-gold-500 selection:text-dark-950">
+          {/* Top Active Campaign Ribbon (if ON) & Contact Bar */}
+          <TopBar
+            activeCampaign={campaigns.find((c) => c.isActive && c.showBanner) || null}
+            onOpenCampaign={(slug) => navigate(`/campaign/${slug}`)}
+          />
 
-        {/* Official Packages & Combos (live from Supabase) */}
-        <SignatureCombos
-          packages={packages}
-          onSelectServiceForBooking={handleSelectServiceForInlineBooking}
-        />
+          {/* Sticky Navigation Header with Shop Link & Cart Badge */}
+          <Navbar
+            onOpenBooking={() => handleOpenBookingModal()}
+            onOpenDemo={handleOpenDemoModal}
+            onOpenShop={() => navigate('/shop')}
+          />
 
-        {/* Retail Product List & Salon Membership */}
-        <RetailProductsSection
-          onSelectServiceForBooking={handleSelectServiceForInlineBooking}
-        />
+          <main>
+            <Hero
+              onOpenBooking={() => handleOpenBookingModal()}
+              onOpenDemo={handleOpenDemoModal}
+            />
 
-        {/* Dedicated Belezia Academy View */}
-        <AcademySection
-          onOpenDemoModal={handleOpenDemoModal}
-        />
+            {/* 11-Year Trust Highlights & Authenticity */}
+            <TrustHighlights
+              onOpenBooking={() => handleOpenBookingModal()}
+              onOpenDemo={handleOpenDemoModal}
+            />
 
-        {/* Visual Transformations & Before/After Gallery */}
-        <BeforeAfterGallery />
+            {/* Official Salon Service Menu & Price List (live from Supabase) */}
+            <ServicesMenu
+              categories={categories}
+              services={services}
+              onSelectServiceForBooking={handleSelectServiceForInlineBooking}
+            />
 
-        {/* Verified Dual-Tab Reviews & Google Trust */}
-        <Reviews />
+            {/* Official Packages & Combos (live from Supabase) */}
+            <SignatureCombos
+              packages={packages}
+              onSelectServiceForBooking={handleSelectServiceForInlineBooking}
+            />
 
-        {/* Interactive VIP Appointment Booking Widget */}
-        <BookingSection
-          preselectedService={selectedService}
-          categories={categories}
-          services={services}
-          packages={packages}
-        />
+            {/* Retail Products Highlight Showcase (links to /shop) & Salon Membership */}
+            <RetailProductsSection
+              products={products}
+              onOpenShop={() => navigate('/shop')}
+              onSelectServiceForBooking={handleSelectServiceForInlineBooking}
+            />
 
-        {/* Location, Google Map & Transit Guidance */}
-        <ContactMap />
+            {/* Dedicated Belezia Academy View */}
+            <AcademySection
+              onOpenDemoModal={handleOpenDemoModal}
+            />
 
-        {/* Frequently Asked Questions */}
-        <FaqSection />
-      </main>
+            {/* Visual Transformations & Before/After Gallery */}
+            <BeforeAfterGallery />
 
-      {/* Footer with subtle /admin link */}
-      <Footer
-        onOpenLegal={() => setIsLegalModalOpen(true)}
-        onOpenAdmin={() => navigate('/admin')}
-      />
+            {/* Verified Dual-Tab Reviews & Google Trust */}
+            <Reviews />
 
-      {/* Floating Bottom-Right WhatsApp Quick Chat */}
-      <WhatsAppFloat />
+            {/* Interactive VIP Appointment Booking Widget */}
+            <BookingSection
+              preselectedService={selectedService}
+              categories={categories}
+              services={services}
+              packages={packages}
+            />
 
-      {/* Universal Booking Modal */}
-      <BookingModal
-        isOpen={isBookingModalOpen}
-        onClose={() => setIsBookingModalOpen(false)}
-        initialService={selectedService}
-        categories={categories}
-        services={services}
-        packages={packages}
-      />
+            {/* Location, Google Map & Transit Guidance */}
+            <ContactMap />
 
-      {/* Academy Free Demo Class Modal */}
-      <DemoClassModal
-        isOpen={isDemoModalOpen}
-        onClose={() => setIsDemoModalOpen(false)}
-      />
+            {/* Frequently Asked Questions */}
+            <FaqSection />
+          </main>
 
-      {/* Corporate Legal Entity & Privacy Modal */}
-      <PrivacyLegalModal
-        isOpen={isLegalModalOpen}
-        onClose={() => setIsLegalModalOpen(false)}
-      />
-    </div>
+          {/* Footer with subtle /admin & /admin/products links */}
+          <Footer
+            onOpenLegal={() => setIsLegalModalOpen(true)}
+            onOpenAdmin={() => navigate('/admin')}
+            onOpenAdminProducts={() => navigate('/admin/products')}
+            onOpenShop={() => navigate('/shop')}
+          />
+
+          {/* Floating Bottom-Right WhatsApp Quick Chat */}
+          <WhatsAppFloat />
+
+          {/* Universal Booking Modal */}
+          <BookingModal
+            isOpen={isBookingModalOpen}
+            onClose={() => setIsBookingModalOpen(false)}
+            initialService={selectedService}
+            categories={categories}
+            services={services}
+            packages={packages}
+          />
+
+          {/* Academy Free Demo Class Modal */}
+          <DemoClassModal
+            isOpen={isDemoModalOpen}
+            onClose={() => setIsDemoModalOpen(false)}
+          />
+
+          {/* Corporate Legal Entity & Privacy Modal */}
+          <PrivacyLegalModal
+            isOpen={isLegalModalOpen}
+            onClose={() => setIsLegalModalOpen(false)}
+          />
+        </div>
+      )}
+
+      {/* Global Slide-Over Pickup Cart Drawer */}
+      <CartDrawer onOrderPlaced={refresh} />
+    </CartProvider>
   );
+}
+
+export default function App() {
+  return <AppContent />;
 }

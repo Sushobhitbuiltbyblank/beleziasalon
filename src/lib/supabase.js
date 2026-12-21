@@ -79,6 +79,21 @@ export function mapPackageRow(row) {
   };
 }
 
+export function mapProductRow(row) {
+  return {
+    id: row.id,
+    full_item_name: row.full_item_name,
+    product_name: row.product_name,
+    brand: row.brand || '',
+    category: row.category || '',
+    mrp: Number(row.mrp) || 0,
+    quantity: Math.max(0, Number(row.quantity) || 0),
+    image_url: row.image_url || '',
+    isActive: row.is_active !== false,
+    sortOrder: row.sort_order ?? 0,
+  };
+}
+
 export function mapCampaignRow(row) {
   const originalPrice = row.original_price != null ? Number(row.original_price) : null;
   const offerPrice = row.offer_price != null ? Number(row.offer_price) : null;

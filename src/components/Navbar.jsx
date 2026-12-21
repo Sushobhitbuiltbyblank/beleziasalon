@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Phone, Calendar, Sparkles, GraduationCap } from 'lucide-react';
+import { Menu, X, Phone, Calendar, Sparkles, GraduationCap, ShoppingBag } from 'lucide-react';
 import { BRAND_INFO } from '../data/salonData';
+import { useCart } from '../context/CartContext';
 
-export default function Navbar({ onOpenBooking, onOpenDemo }) {
+export default function Navbar({ onOpenBooking, onOpenDemo, onOpenShop }) {
+  const { totalCount, openDrawer } = useCart();
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -22,14 +24,18 @@ export default function Navbar({ onOpenBooking, onOpenDemo }) {
     { name: 'Home', href: '#hero' },
     { name: 'Services', href: '#services' },
     { name: 'Packages', href: '#combos' },
-    { name: 'Products', href: '#products' },
+    { name: 'Shop', href: '/shop', isShop: true },
     { name: 'Membership', href: '#membership' },
     { name: 'Academy', href: '#academy', highlight: true },
     { name: 'Gallery', href: '#gallery' },
     { name: 'Contact', href: '#contact' },
   ];
 
-  const handleLinkClick = () => {
+  const handleLinkClick = (e, link) => {
+    if (link.isShop && onOpenShop) {
+      e.preventDefault();
+      onOpenShop();
+    }
     setIsOpen(false);
   };
 
@@ -59,7 +65,7 @@ export default function Navbar({ onOpenBooking, onOpenDemo }) {
               <a
                 key={link.name}
                 href={link.href}
-                onClick={handleLinkClick}
+                onClick={(e) => handleLinkClick(e, link)}
                 className={`text-sm font-medium transition-all relative py-1 ${
                   link.highlight
                     ? 'text-gold-400 font-semibold hover:text-gold-300 flex items-center gap-1'
@@ -77,17 +83,30 @@ export default function Navbar({ onOpenBooking, onOpenDemo }) {
           </div>
 
           {/* Action CTAs */}
-          <div className="hidden sm:flex items-center gap-3">
+          <div className="hidden sm:flex items-center gap-2.5">
+            <button
+              onClick={openDrawer}
+              className="relative p-2 rounded-lg border border-gold-500/35 bg-dark-850 text-gold-300 hover:bg-gold-500/15 transition-colors cursor-pointer"
+              aria-label="Open pickup cart"
+              title="Retail Pickup Cart"
+            >
+              <ShoppingBag className="w-4 h-4" />
+              {totalCount > 0 && (
+                <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-gold-metallic text-dark-950 text-[10px] font-black flex items-center justify-center shadow">
+                  {totalCount}
+                </span>
+              )}
+            </button>
             <button
               onClick={onOpenDemo}
-              className="text-xs font-semibold px-3.5 py-2 rounded border border-gold-500/40 text-gold-400 hover:bg-gold-500/10 transition-colors flex items-center gap-1.5"
+              className="text-xs font-semibold px-3 py-2 rounded border border-gold-500/40 text-gold-400 hover:bg-gold-500/10 transition-colors flex items-center gap-1.5 cursor-pointer"
             >
               <GraduationCap className="w-3.5 h-3.5" />
               <span>Academy Demo</span>
             </button>
             <button
               onClick={onOpenBooking}
-              className="bg-gold-metallic text-dark-950 font-bold text-xs sm:text-sm px-4 py-2 rounded shadow-gold-sm hover:shadow-gold-md hover:brightness-110 transition-all flex items-center gap-1.5"
+              className="bg-gold-metallic text-dark-950 font-bold text-xs sm:text-sm px-4 py-2 rounded shadow-gold-sm hover:shadow-gold-md hover:brightness-110 transition-all flex items-center gap-1.5 cursor-pointer"
             >
               <Calendar className="w-4 h-4" />
               <span>Book Appointment</span>
@@ -96,6 +115,18 @@ export default function Navbar({ onOpenBooking, onOpenDemo }) {
 
           {/* Mobile Menu Button */}
           <div className="flex sm:hidden items-center gap-2">
+            <button
+              onClick={openDrawer}
+              className="relative p-2 rounded-lg border border-gold-500/35 bg-dark-850 text-gold-300 cursor-pointer"
+              aria-label="Open pickup cart"
+            >
+              <ShoppingBag className="w-4 h-4" />
+              {totalCount > 0 && (
+                <span className="absolute -top-1.5 -right-1.5 min-w-[16px] h-[16px] px-1 rounded-full bg-gold-metallic text-dark-950 text-[9px] font-black flex items-center justify-center">
+                  {totalCount}
+                </span>
+              )}
+            </button>
             <button
               onClick={onOpenBooking}
               className="bg-gold-metallic text-dark-950 font-bold text-xs px-2.5 py-1.5 rounded shadow-gold-sm"
@@ -121,7 +152,7 @@ export default function Navbar({ onOpenBooking, onOpenDemo }) {
               <a
                 key={link.name}
                 href={link.href}
-                onClick={handleLinkClick}
+                onClick={(e) => handleLinkClick(e, link)}
                 className={`text-sm py-2 px-3 rounded-lg border border-neutral-800 transition-colors ${
                   link.highlight
                     ? 'bg-gold-500/10 text-gold-400 border-gold-500/30 font-semibold'
