@@ -2,13 +2,21 @@ import React, { useState } from 'react';
 import { Calendar, Clock, MessageCircle, Sparkles, CheckCircle2, ShieldCheck } from 'lucide-react';
 import {
   BRAND_INFO,
-  SERVICE_CATEGORIES,
-  SERVICES,
-  PACKAGES_COMBOS,
+  SERVICE_CATEGORIES as DEFAULT_CATEGORIES,
+  SERVICES as DEFAULT_SERVICES,
+  PACKAGES_COMBOS as DEFAULT_PACKAGES,
   MEMBERSHIP_PLANS,
 } from '../data/salonData';
 
-export default function BookingSection({ preselectedService }) {
+export default function BookingSection({
+  preselectedService,
+  categories = DEFAULT_CATEGORIES,
+  services = DEFAULT_SERVICES,
+  packages = DEFAULT_PACKAGES,
+}) {
+  const SERVICE_CATEGORIES = categories;
+  const SERVICES = services;
+  const PACKAGES_COMBOS = packages;
   const [formData, setFormData] = useState({
     name: '',
     phone: '',

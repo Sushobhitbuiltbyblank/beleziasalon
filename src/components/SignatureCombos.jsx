@@ -1,10 +1,13 @@
 import React from 'react';
 import { Flame, MessageCircle, Gift, CheckCircle, Sparkles } from 'lucide-react';
-import { PACKAGES_COMBOS, BRAND_INFO } from '../data/salonData';
+import { PACKAGES_COMBOS as DEFAULT_PACKAGES, BRAND_INFO } from '../data/salonData';
 
-export default function SignatureCombos({ onSelectServiceForBooking }) {
-  const specialOffers = PACKAGES_COMBOS.filter((p) => p.isOffer);
-  const groomingCombos = PACKAGES_COMBOS.filter((p) => !p.isOffer);
+export default function SignatureCombos({
+  onSelectServiceForBooking,
+  packages = DEFAULT_PACKAGES,
+}) {
+  const specialOffers = packages.filter((p) => p.isOffer);
+  const groomingCombos = packages.filter((p) => !p.isOffer);
 
   const generateWhatsAppComboLink = (comboName, price) => {
     const message = encodeURIComponent(

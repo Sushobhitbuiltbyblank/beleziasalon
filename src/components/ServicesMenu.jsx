@@ -16,7 +16,11 @@ import {
   ShieldCheck,
   LayoutGrid,
 } from 'lucide-react';
-import { SERVICE_CATEGORIES, SERVICES, BRAND_INFO } from '../data/salonData';
+import {
+  SERVICE_CATEGORIES as DEFAULT_CATEGORIES,
+  SERVICES as DEFAULT_SERVICES,
+  BRAND_INFO,
+} from '../data/salonData';
 
 const ICON_MAP = {
   User,
@@ -30,7 +34,13 @@ const ICON_MAP = {
   Crown,
 };
 
-export default function ServicesMenu({ onSelectServiceForBooking }) {
+export default function ServicesMenu({
+  onSelectServiceForBooking,
+  categories = DEFAULT_CATEGORIES,
+  services = DEFAULT_SERVICES,
+}) {
+  const SERVICE_CATEGORIES = categories;
+  const SERVICES = services;
   const [activeCategory, setActiveCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -40,7 +50,7 @@ export default function ServicesMenu({ onSelectServiceForBooking }) {
       map[c.id] = c;
     });
     return map;
-  }, []);
+  }, [SERVICE_CATEGORIES]);
 
   const countsByCategory = useMemo(() => {
     const counts = {};
@@ -48,7 +58,7 @@ export default function ServicesMenu({ onSelectServiceForBooking }) {
       counts[s.category] = (counts[s.category] || 0) + 1;
     });
     return counts;
-  }, []);
+  }, [SERVICES]);
 
   const getCategoryIcon = (iconName, className = 'w-4 h-4') => {
     const Icon = ICON_MAP[iconName] || Sparkles;
@@ -71,7 +81,7 @@ export default function ServicesMenu({ onSelectServiceForBooking }) {
       if (activeCategory === 'all') return true;
       return service.category === activeCategory;
     });
-  }, [trimmedQuery, activeCategory, categoryMap]);
+  }, [trimmedQuery, activeCategory, categoryMap, SERVICES]);
 
   // Group displayed services by category in official order
   const groupedServices = useMemo(() => {
@@ -83,7 +93,7 @@ export default function ServicesMenu({ onSelectServiceForBooking }) {
       }
     });
     return groups;
-  }, [filteredServices]);
+  }, [filteredServices, SERVICE_CATEGORIES]);
 
   const generateWhatsAppLink = (serviceName, price) => {
     const message = encodeURIComponent(

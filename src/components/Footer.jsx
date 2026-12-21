@@ -2,7 +2,7 @@ import React from 'react';
 import { MapPin, Phone, Clock, Mail, Instagram, Heart, Sparkles, GraduationCap, ShieldCheck } from 'lucide-react';
 import { BRAND_INFO } from '../data/salonData';
 
-export default function Footer({ onOpenLegal }) {
+export default function Footer({ onOpenLegal, onOpenAdmin }) {
   const currentYear = new Date().getFullYear();
 
   return (
@@ -157,6 +157,19 @@ export default function Footer({ onOpenLegal }) {
               >
                 Corporate Ownership & Privacy
               </button>
+              <span>•</span>
+              <a
+                href="/admin"
+                onClick={(e) => {
+                  if (onOpenAdmin) {
+                    e.preventDefault();
+                    onOpenAdmin();
+                  }
+                }}
+                className="text-neutral-600 hover:text-gold-400 transition-colors cursor-pointer"
+              >
+                Admin
+              </a>
               <span>•</span>
               <a href={`tel:${BRAND_INFO.phoneRaw}`} className="text-neutral-400 hover:text-white">
                 {BRAND_INFO.phoneDisplay}

@@ -1,0 +1,109 @@
+import { createClient } from '@supabase/supabase-js';
+
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+const supabasePublishableKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+
+export const isSupabaseConfigured = Boolean(supabaseUrl && supabasePublishableKey);
+
+export const supabase = isSupabaseConfigured
+  ? createClient(supabaseUrl, supabasePublishableKey)
+  : null;
+
+export function formatINR(amount) {
+  const num = Number(amount);
+  if (!Number.isFinite(num)) return '₹0';
+  return `₹${num.toLocaleString('en-IN')}`;
+}
+
+export function slugify(text) {
+  return String(text || '')
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+export function mapCategoryRow(row) {
+  return {
+    id: row.id,
+    name: row.name,
+    tagline: row.tagline || '',
+    icon: row.icon || 'Sparkles',
+    sortOrder: row.sort_order ?? 0,
+  };
+}
+
+export function mapServiceRow(row) {
+  return {
+    id: row.id,
+    category: row.category_id,
+    name: row.name,
+    duration: row.duration || '45 mins',
+    price: formatINR(row.price_amount),
+    priceValue: Number(row.price_amount) || 0,
+    isActive: row.is_active !== false,
+    sortOrder: row.sort_order ?? 0,
+  };
+}
+
+export function mapPackageRow(row) {
+  const priceValue = Number(row.price_amount) || 0;
+  const regularPriceValue = row.regular_price != null ? Number(row.regular_price) : null;
+  const savingsValue =
+    regularPriceValue && regularPriceValue > priceValue ? regularPriceValue - priceValue : 0;
+
+  let includedItems = [];
+  if (Array.isArray(row.included_items)) {
+    includedItems = row.included_items;
+  } else if (row.included_text) {
+    includedItems = String(row.included_text)
+      .split(/(?<=\))\s*\+\s*/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+  }
+
+  return {
+    id: row.id,
+    name: row.name,
+    includedText: row.included_text || includedItems.join(' + '),
+    includedItems,
+    regularValue: regularPriceValue ? formatINR(regularPriceValue) : null,
+    regularPriceValue,
+    price: formatINR(priceValue),
+    priceValue,
+    savings: savingsValue > 0 ? formatINR(savingsValue) : null,
+    savingsValue,
+    isOffer: Boolean(row.is_offer),
+    isActive: row.is_active !== false,
+    sortOrder: row.sort_order ?? 0,
+  };
+}
+
+export function mapCampaignRow(row) {
+  const originalPrice = row.original_price != null ? Number(row.original_price) : null;
+  const offerPrice = row.offer_price != null ? Number(row.offer_price) : null;
+  const savings =
+    originalPrice && offerPrice && originalPrice > offerPrice ? originalPrice - offerPrice : 0;
+
+  return {
+    id: row.id,
+    slug: row.slug,
+    title: row.title,
+    subtitle: row.subtitle || '',
+    eventDate: row.event_date || '',
+    bannerBadge: row.banner_badge || 'Special Event',
+    bannerText: row.banner_text || '',
+    description: row.description || '',
+    originalPrice,
+    offerPrice,
+    savings,
+    inclusions: Array.isArray(row.inclusions) ? row.inclusions : [],
+    audience: row.audience || 'For Men & Women',
+    imageUrl: row.image_url || '',
+    terms: row.terms || '',
+    whatsappCta: row.whatsapp_cta || '',
+    isActive: Boolean(row.is_active),
+    showBanner: row.show_banner !== false,
+    sortOrder: row.sort_order ?? 0,
+  };
+}
