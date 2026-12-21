@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   ShoppingBag,
   ArrowRight,
@@ -9,6 +9,7 @@ import {
   Calendar,
 } from 'lucide-react';
 import ProductCard from './ProductCard';
+import ProductDetailModal from './ProductDetailModal';
 import { MEMBERSHIP_PLANS, BRAND_INFO } from '../data/salonData';
 import { useCart } from '../context/CartContext';
 
@@ -18,6 +19,7 @@ export default function RetailProductsSection({
   onSelectServiceForBooking,
 }) {
   const { totalCount, openDrawer } = useCart();
+  const [selectedProduct, setSelectedProduct] = useState(null);
 
   const featuredProducts = useMemo(() => {
     const inStock = products.filter((p) => p.quantity > 0);
@@ -84,7 +86,11 @@ export default function RetailProductsSection({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {featuredProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
+              <ProductCard
+                key={product.id}
+                product={product}
+                onViewDetails={setSelectedProduct}
+              />
             ))}
           </div>
         </div>
@@ -163,6 +169,11 @@ export default function RetailProductsSection({
           ))}
         </div>
       </section>
+
+      <ProductDetailModal
+        product={selectedProduct}
+        onClose={() => setSelectedProduct(null)}
+      />
     </>
   );
 }

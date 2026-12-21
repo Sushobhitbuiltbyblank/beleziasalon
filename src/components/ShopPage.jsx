@@ -11,6 +11,7 @@ import {
   Phone,
 } from 'lucide-react';
 import ProductCard from './ProductCard';
+import ProductDetailModal from './ProductDetailModal';
 import { useCart } from '../context/CartContext';
 import { BRAND_INFO } from '../data/salonData';
 import { PRODUCT_BRAND_FILTERS } from '../data/products';
@@ -22,6 +23,7 @@ export default function ShopPage({ products = [], onNavigateHome }) {
   const [selectedBrand, setSelectedBrand] = useState('all');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [inStockOnly, setInStockOnly] = useState(false);
+  const [selectedProduct, setSelectedProduct] = useState(null);
 
   const brandOptions = useMemo(() => {
     const present = new Set(products.map((p) => p.brand).filter(Boolean));
@@ -296,7 +298,11 @@ export default function ShopPage({ products = [], onNavigateHome }) {
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
             {filteredProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
+              <ProductCard
+                key={product.id}
+                product={product}
+                onViewDetails={setSelectedProduct}
+              />
             ))}
           </div>
         )}
@@ -321,6 +327,11 @@ export default function ShopPage({ products = [], onNavigateHome }) {
       <footer className="bg-dark-950 border-t border-neutral-900 py-6 text-center text-xs text-neutral-500 px-4 mt-10">
         <p>© {new Date().getFullYear()} Belezia Salon • Store Pickup Only at G-56, Vikas Marg, Laxmi Nagar, Delhi - 110092</p>
       </footer>
+
+      <ProductDetailModal
+        product={selectedProduct}
+        onClose={() => setSelectedProduct(null)}
+      />
     </div>
   );
 }

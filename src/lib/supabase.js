@@ -89,6 +89,12 @@ export function mapProductRow(row) {
     mrp: Number(row.mrp) || 0,
     quantity: Math.max(0, Number(row.quantity) || 0),
     image_url: row.image_url || '',
+    description: row.description || '',
+    benefits: Array.isArray(row.benefits) ? row.benefits : [],
+    how_to_use: row.how_to_use || '',
+    suitable_for: row.suitable_for || '',
+    ingredients: row.ingredients || '',
+    source_url: row.source_url || '',
     isActive: row.is_active !== false,
     sortOrder: row.sort_order ?? 0,
   };

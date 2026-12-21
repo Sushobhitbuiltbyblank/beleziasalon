@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import { ShoppingBag, Plus, Minus, Sparkles, Check, Store } from 'lucide-react';
+import { ShoppingBag, Plus, Minus, Sparkles, Check, Store, Eye } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { formatINR } from '../lib/supabase';
 
-export default function ProductCard({ product }) {
+export default function ProductCard({ product, onViewDetails }) {
   const { addItem, updateQty, getItemQty } = useCart();
   const [imgError, setImgError] = useState(false);
 
@@ -19,8 +19,13 @@ export default function ProductCard({ product }) {
           : 'border-neutral-800/60 opacity-80'
       }`}
     >
-      {/* Top: Contrast Cream Image Frame */}
-      <div className="relative aspect-[4/3] bg-[#F7F4EE] flex items-center justify-center overflow-hidden border-b border-gold-500/20">
+      {/* Top: Contrast Cream Image Frame (Click to view details) */}
+      <button
+        type="button"
+        onClick={() => onViewDetails && onViewDetails(product)}
+        className="relative aspect-[4/3] w-full bg-[#F7F4EE] flex items-center justify-center overflow-hidden border-b border-gold-500/20 cursor-pointer text-left"
+        aria-label={`View details for ${product.full_item_name}`}
+      >
         {showImage ? (
           <img
             src={product.image_url}
@@ -64,7 +69,7 @@ export default function ProductCard({ product }) {
             Pickup Only
           </span>
         </div>
-      </div>
+      </button>
 
       {/* Body */}
       <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
@@ -80,9 +85,26 @@ export default function ProductCard({ product }) {
             </span>
           </div>
 
-          <h3 className="font-serif font-bold text-base text-white leading-snug line-clamp-2 group-hover:text-gold-200 transition-colors">
-            {product.full_item_name}
-          </h3>
+          <button
+            type="button"
+            onClick={() => onViewDetails && onViewDetails(product)}
+            className="text-left w-full cursor-pointer"
+          >
+            <h3 className="font-serif font-bold text-base text-white leading-snug line-clamp-2 group-hover:text-gold-200 transition-colors">
+              {product.full_item_name}
+            </h3>
+          </button>
+
+          {onViewDetails && (
+            <button
+              type="button"
+              onClick={() => onViewDetails(product)}
+              className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-gold-400 hover:text-gold-300 cursor-pointer"
+            >
+              <Eye className="w-3 h-3" />
+              <span>View Details</span>
+            </button>
+          )}
         </div>
 
         {/* Price + Cart Control */}

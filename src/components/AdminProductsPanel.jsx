@@ -259,6 +259,11 @@ export default function AdminProductsPanel({ showToast, onCatalogUpdated, initia
     }
 
     const brand = (form.brand || inferBrand(form.product_name)).trim();
+    const benefitsArr = String(form.benefitsText || '')
+      .split('\n')
+      .map((line) => line.trim())
+      .filter(Boolean);
+
     const payload = {
       full_item_name: form.full_item_name.trim(),
       product_name: form.product_name.trim(),
@@ -267,6 +272,12 @@ export default function AdminProductsPanel({ showToast, onCatalogUpdated, initia
       mrp: Math.round(mrp),
       quantity: Math.round(qty),
       image_url: (form.image_url || '').trim(),
+      description: (form.description || '').trim(),
+      suitable_for: (form.suitable_for || '').trim(),
+      ingredients: (form.ingredients || '').trim(),
+      how_to_use: (form.how_to_use || '').trim(),
+      benefits: benefitsArr,
+      source_url: (form.source_url || '').trim(),
       is_active: form.is_active !== false,
     };
 
@@ -416,6 +427,12 @@ export default function AdminProductsPanel({ showToast, onCatalogUpdated, initia
                 mrp: '',
                 quantity: 0,
                 image_url: '',
+                description: '',
+                suitable_for: '',
+                ingredients: '',
+                how_to_use: '',
+                benefitsText: '',
+                source_url: '',
                 is_active: true,
               });
             }}
@@ -557,7 +574,11 @@ export default function AdminProductsPanel({ showToast, onCatalogUpdated, initia
                             onClick={() => {
                               setFetchedImages([]);
                               setFetchError('');
-                              setProductModal({ ...p, isNew: false });
+                              setProductModal({
+                                ...p,
+                                benefitsText: Array.isArray(p.benefits) ? p.benefits.join('\n') : '',
+                                isNew: false,
+                              });
                             }}
                             className="p-1.5 rounded-lg bg-dark-800 hover:bg-dark-750 text-neutral-300 hover:text-gold-300 border border-neutral-700 cursor-pointer"
                             title="Edit product"
@@ -891,6 +912,101 @@ export default function AdminProductsPanel({ showToast, onCatalogUpdated, initia
                     </div>
                   </div>
                 )}
+              </div>
+
+              {/* Product Details Section */}
+              <div className="pt-3 border-t border-neutral-800 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-bold uppercase tracking-wider text-gold-400">
+                    Product Details (Shown to Customers)
+                  </span>
+                  <div className="flex items-center gap-2 text-[11px]">
+                    <a
+                      href={`https://www.nykaa.com/search/result/?q=${encodeURIComponent(productModal.full_item_name || productModal.product_name)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-pink-300 hover:underline inline-flex items-center gap-0.5"
+                    >
+                      Nykaa <ExternalLink className="w-2.5 h-2.5" />
+                    </a>
+                    <span className="text-neutral-600">•</span>
+                    <a
+                      href={`https://www.amazon.in/s?k=${encodeURIComponent(productModal.full_item_name || productModal.product_name)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-amber-300 hover:underline inline-flex items-center gap-0.5"
+                    >
+                      Amazon <ExternalLink className="w-2.5 h-2.5" />
+                    </a>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs text-neutral-300 mb-1">About / Description</label>
+                  <textarea
+                    rows="2"
+                    value={productModal.description || ''}
+                    onChange={(e) => setProductModal({ ...productModal, description: e.target.value })}
+                    placeholder="Concise product overview..."
+                    className="w-full bg-dark-950 border border-neutral-700 rounded-xl px-3 py-2 text-xs text-white outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs text-neutral-300 mb-1">Key Benefits (one per line)</label>
+                  <textarea
+                    rows="3"
+                    value={productModal.benefitsText || ''}
+                    onChange={(e) => setProductModal({ ...productModal, benefitsText: e.target.value })}
+                    placeholder={"Deeply nourishes damaged hair\nControls frizz and humidity\nAdds glossy shine"}
+                    className="w-full bg-dark-950 border border-neutral-700 rounded-xl px-3 py-2 text-xs text-white outline-none"
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs text-neutral-300 mb-1">Suitable For</label>
+                    <input
+                      type="text"
+                      value={productModal.suitable_for || ''}
+                      onChange={(e) => setProductModal({ ...productModal, suitable_for: e.target.value })}
+                      placeholder="e.g. Dry & damaged hair"
+                      className="w-full bg-dark-950 border border-neutral-700 rounded-xl px-3 py-2 text-xs text-white outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs text-neutral-300 mb-1">Key Ingredients</label>
+                    <input
+                      type="text"
+                      value={productModal.ingredients || ''}
+                      onChange={(e) => setProductModal({ ...productModal, ingredients: e.target.value })}
+                      placeholder="e.g. Gold Quinoa, Protein"
+                      className="w-full bg-dark-950 border border-neutral-700 rounded-xl px-3 py-2 text-xs text-white outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs text-neutral-300 mb-1">How to Use</label>
+                  <textarea
+                    rows="2"
+                    value={productModal.how_to_use || ''}
+                    onChange={(e) => setProductModal({ ...productModal, how_to_use: e.target.value })}
+                    placeholder="Application directions..."
+                    className="w-full bg-dark-950 border border-neutral-700 rounded-xl px-3 py-2 text-xs text-white outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs text-neutral-300 mb-1">Brand / Retailer Link (optional)</label>
+                  <input
+                    type="text"
+                    value={productModal.source_url || ''}
+                    onChange={(e) => setProductModal({ ...productModal, source_url: e.target.value })}
+                    placeholder="https://www.nykaa.com/... or official brand page"
+                    className="w-full bg-dark-950 border border-neutral-700 rounded-xl px-3 py-2 text-xs text-white outline-none"
+                  />
+                </div>
               </div>
 
               <div className="flex justify-end gap-2 pt-3 border-t border-neutral-800">
