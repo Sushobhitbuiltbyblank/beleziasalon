@@ -59,10 +59,6 @@ export default function CartDrawer({ onOrderPlaced }) {
       setError('Please enter your name and phone number.');
       return;
     }
-    if (!formData.pickupDatetime.trim()) {
-      setError('Please choose your preferred pickup date and time.');
-      return;
-    }
     if (!supabase) {
       setError('Online order reservation is temporarily unavailable. Please message us on WhatsApp.');
       return;
@@ -203,7 +199,8 @@ export default function CartDrawer({ onOrderPlaced }) {
                   <span>Shop No. G-56, Near Laxmi Nagar Metro Station, Vikas Marg, Laxmi Nagar, Delhi - 110092</span>
                 </div>
                 <div>
-                  <strong className="text-white">Preferred Pickup:</strong> {confirmedOrder.pickup_datetime}
+                  <strong className="text-white">Preferred Pickup:</strong>{' '}
+                  {confirmedOrder.pickup_datetime || 'To be confirmed'}
                 </div>
               </div>
 
@@ -371,9 +368,10 @@ export default function CartDrawer({ onOrderPlaced }) {
                 </div>
 
                 <div>
-                  <label className="block text-xs text-neutral-300 mb-1">Preferred Pickup Date & Time *</label>
+                  <label className="block text-xs text-neutral-300 mb-1">
+                    Preferred Pickup Date & Time <span className="text-neutral-500">(Optional)</span>
+                  </label>
                   <input
-                    required
                     type="datetime-local"
                     value={formData.pickupDatetime}
                     onChange={(e) => setFormData({ ...formData, pickupDatetime: e.target.value })}
