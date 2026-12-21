@@ -95,11 +95,12 @@ export default function Footer({ onOpenLegal }) {
             <ul className="space-y-2 text-xs">
               <li><a href="#hero" className="hover:text-gold-400 transition-colors">Home</a></li>
               <li><a href="#about" className="hover:text-gold-400 transition-colors">About 11-Yr Legacy</a></li>
-              <li><a href="#services" className="hover:text-gold-400 transition-colors">Salon Treatments</a></li>
-              <li><a href="#combos" className="hover:text-gold-400 transition-colors">Signature Combos</a></li>
+              <li><a href="#services" className="hover:text-gold-400 transition-colors">Service Menu</a></li>
+              <li><a href="#combos" className="hover:text-gold-400 transition-colors">Packages & Combos</a></li>
+              <li><a href="#products" className="hover:text-gold-400 transition-colors">Retail Products</a></li>
+              <li><a href="#membership" className="hover:text-gold-400 transition-colors">Salon Membership</a></li>
               <li><a href="#academy" className="hover:text-gold-400 transition-colors">Belezia Academy</a></li>
-              <li><a href="#gallery" className="hover:text-gold-400 transition-colors">Before / After Gallery</a></li>
-              <li><a href="#reviews" className="hover:text-gold-400 transition-colors">Client & Student Reviews</a></li>
+              <li><a href="#gallery" className="hover:text-gold-400 transition-colors">Gallery</a></li>
               <li><a href="#contact" className="hover:text-gold-400 transition-colors">Contact & Map</a></li>
             </ul>
           </div>
@@ -110,14 +111,14 @@ export default function Footer({ onOpenLegal }) {
               Popular Treatments
             </h4>
             <ul className="space-y-2 text-xs">
-              <li><a href="#services" className="hover:text-gold-400 transition-colors">Nano-Plastia & Hair Keratin</a></li>
-              <li><a href="#services" className="hover:text-gold-400 transition-colors">Advanced Hair Botox Therapy</a></li>
-              <li><a href="#services" className="hover:text-gold-400 transition-colors">L'Oréal INOA Ammonia-Free Color</a></li>
-              <li><a href="#services" className="hover:text-gold-400 transition-colors">French Balayage & Highlights</a></li>
-              <li><a href="#services" className="hover:text-gold-400 transition-colors">7-in-1 Medical Hydra Facial</a></li>
-              <li><a href="#services" className="hover:text-gold-400 transition-colors">Korean Glass Skin Facial</a></li>
-              <li><a href="#services" className="hover:text-gold-400 transition-colors">HD & Temptu Airbrush Bridal Makeup</a></li>
-              <li><a href="#services" className="hover:text-gold-400 transition-colors">Acrylic & 3D Gel Nail Extensions</a></li>
+              <li><a href="#services" className="hover:text-gold-400 transition-colors">Men's Grooming & De-Tan</a></li>
+              <li><a href="#services" className="hover:text-gold-400 transition-colors">L'Oréal Hair Colour (Majirel / Inoa)</a></li>
+              <li><a href="#services" className="hover:text-gold-400 transition-colors">L'Oréal Hair Spa & Treatments</a></li>
+              <li><a href="#services" className="hover:text-gold-400 transition-colors">Keratin, Botox & Nano-Plastia</a></li>
+              <li><a href="#services" className="hover:text-gold-400 transition-colors">Kanpeki, O3+ & Ozone Facials</a></li>
+              <li><a href="#services" className="hover:text-gold-400 transition-colors">Hydra Facial & Cleanups</a></li>
+              <li><a href="#services" className="hover:text-gold-400 transition-colors">Waxing, Threading & Nail Art</a></li>
+              <li><a href="#services" className="hover:text-gold-400 transition-colors">Light, Party & HD Makeup</a></li>
             </ul>
           </div>
 

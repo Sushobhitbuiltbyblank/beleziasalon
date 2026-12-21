@@ -1,12 +1,20 @@
 import React, { useState } from 'react';
 import { Calendar, Clock, MessageCircle, Sparkles, CheckCircle2, ShieldCheck } from 'lucide-react';
-import { BRAND_INFO, SERVICE_CATEGORIES } from '../data/salonData';
+import {
+  BRAND_INFO,
+  SERVICE_CATEGORIES,
+  SERVICES,
+  PACKAGES_COMBOS,
+  MEMBERSHIP_PLANS,
+} from '../data/salonData';
 
 export default function BookingSection({ preselectedService }) {
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
-    serviceCategory: preselectedService ? preselectedService.name : 'Hair Styling / Keratin Treatment',
+    serviceCategory: preselectedService
+      ? `${preselectedService.name} (${preselectedService.price})`
+      : 'Haircut (₹200)',
     preferredDate: '',
     preferredTime: '11:00 AM - 01:00 PM',
     notes: ''
@@ -153,27 +161,36 @@ export default function BookingSection({ preselectedService }) {
               {/* Service Selection */}
               <div>
                 <label className="block text-xs font-medium text-neutral-300 mb-1.5">
-                  Select Service / Combo *
+                  Select Service / Package *
                 </label>
                 <select
                   value={formData.serviceCategory}
                   onChange={(e) => setFormData({ ...formData, serviceCategory: e.target.value })}
                   className="w-full bg-dark-850 border border-neutral-700 focus:border-gold-500 text-white px-3.5 py-2.5 rounded-xl text-xs focus:outline-none focus:ring-1 focus:ring-gold-500"
                 >
-                  <option value="Hair Keratin / Botox Therapy">Hair Keratin / Botox Therapy</option>
-                  <option value="L'Oréal INOA / Majirel Hair Color & Highlights">L'Oréal INOA / Majirel Hair Color & Highlights</option>
-                  <option value="Permanent Rebonding / Smoothening">Permanent Rebonding / Smoothening</option>
-                  <option value="Precision Haircut & Styling (Women / Men)">Precision Haircut & Styling (Women / Men)</option>
-                  <option value="7-in-1 Hydra Facial Glow">7-in-1 Hydra Facial Glow</option>
-                  <option value="Korean Glass Skin Facial">Korean Glass Skin Facial</option>
-                  <option value="HD / Airbrush Bridal Makeup Consultation">HD / Airbrush Bridal Makeup Consultation</option>
-                  <option value="Pre-Bridal Radiance Glow Package">Pre-Bridal Radiance Glow Package</option>
-                  <option value="Royal Groom Wedding Package">Royal Groom Wedding Package</option>
-                  <option value="Full Set Acrylic / Gel Nail Extensions">Full Set Acrylic / Gel Nail Extensions</option>
-                  <option value="First-Visit Radiance Combo (₹1,499)">First-Visit Radiance Combo (₹1,499)</option>
-                  <option value="Total Hair Revive & Botox Combo (₹2,999)">Total Hair Revive & Botox Combo (₹2,999)</option>
-                  <option value="Men's Executive Grooming Combo (₹799)">Men's Executive Grooming Combo (₹799)</option>
-                  <option value="Custom Hair & Skin Consultation">Custom Hair & Skin Consultation</option>
+                  <optgroup label="Packages & Combos">
+                    {PACKAGES_COMBOS.map((pkg) => (
+                      <option key={pkg.id} value={`${pkg.name} (${pkg.price})`}>
+                        {pkg.name} ({pkg.price})
+                      </option>
+                    ))}
+                  </optgroup>
+                  <optgroup label="Salon Membership">
+                    {MEMBERSHIP_PLANS.map((plan) => (
+                      <option key={plan.id} value={`${plan.name} (${plan.code}) (${plan.price})`}>
+                        {plan.name} ({plan.code}) — {plan.price}
+                      </option>
+                    ))}
+                  </optgroup>
+                  {SERVICE_CATEGORIES.map((cat) => (
+                    <optgroup key={cat.id} label={cat.name}>
+                      {SERVICES.filter((s) => s.category === cat.id).map((s) => (
+                        <option key={s.id} value={`${s.name} (${s.price})`}>
+                          {s.name} ({s.price})
+                        </option>
+                      ))}
+                    </optgroup>
+                  ))}
                 </select>
               </div>
 

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MessageCircle, X, Sparkles, Calendar, GraduationCap, Flame, ArrowUp } from 'lucide-react';
+import { MessageCircle, X, Calendar, GraduationCap, Crown, ArrowUp } from 'lucide-react';
 import { BRAND_INFO } from '../data/salonData';
 
 export default function WhatsAppFloat() {
@@ -28,8 +28,8 @@ export default function WhatsAppFloat() {
       msg = "Hi Belezia Salon! I would like to book a salon appointment at your Laxmi Nagar branch.";
     } else if (topic === 'academy') {
       msg = "Hi Belezia Academy! I want to book a Free Demo Class and inquire about beauty courses.";
-    } else if (topic === 'combo') {
-      msg = "Hi Belezia! I want to claim your First-Visit Radiance Glow combo (₹1,499).";
+    } else if (topic === 'membership') {
+      msg = "Hi Belezia Salon! I would like to join the Belezia Salon Membership (MBR-001 — ₹400 / 1 Year).";
     }
     return `https://wa.me/${BRAND_INFO.whatsappNumber}?text=${encodeURIComponent(msg)}`;
   };
@@ -97,13 +97,13 @@ export default function WhatsAppFloat() {
             </a>
 
             <a
-              href={getPresetUrl('combo')}
+              href={getPresetUrl('membership')}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2.5 p-2.5 rounded-xl bg-dark-850 hover:bg-gold-500/20 text-neutral-200 hover:text-gold-300 border border-neutral-700/80 hover:border-gold-500/40 transition-all text-xs font-medium"
             >
-              <Flame className="w-4 h-4 text-amber-400 shrink-0" />
-              <span>Claim First-Visit Offer (₹1,499)</span>
+              <Crown className="w-4 h-4 text-gold-400 shrink-0" />
+              <span>Salon Membership (₹400 / Year)</span>
             </a>
           </div>
 

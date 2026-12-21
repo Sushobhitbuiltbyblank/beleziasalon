@@ -1,3 +1,12 @@
+export {
+  SERVICE_CATEGORIES,
+  SERVICES,
+  PACKAGES_COMBOS,
+  RETAIL_CATEGORIES,
+  RETAIL_PRODUCTS,
+  MEMBERSHIP_PLANS,
+} from './menuData';
+
 export const BRAND_INFO = {
   name: "Belezia Salon",
   legalName: "Belezia Salon",
@@ -11,7 +20,7 @@ export const BRAND_INFO = {
   alternateEmail: "expertsatbelezia@gmail.com",
   tagline: "11+ Years of Industry Excellence | 100% Original Products & Guaranteed Quality Services",
   experienceYears: 11,
-  address: "Shop No. G-56, Near Laxmi Nagar Metro Station, Vikas Marg, Laxmi Nagar, Delhi - 110092",
+  address: "Pillar No- 41, G-56, Vikas Marg, Main Rd, Laxmi Nagar, Delhi, 110092",
   landmark: "Beside Metro Gate 1, Vikas Marg, Laxmi Nagar",
   phoneDisplay: "072908 28680",
   phoneInternational: "+91 72908 28680",
@@ -67,371 +76,6 @@ export const TRUST_BADGES = [
     icon: "HeartHandshake",
     title: "Affordable Luxury",
     description: "Ultra-premium salon finishes and academy courses at honest, transparent East Delhi pricing."
-  }
-];
-
-export const SERVICE_CATEGORIES = [
-  {
-    id: "hair",
-    name: "Hair Styling & Chemical",
-    tagline: "Cut, Color, Smoothening, Botox & Keratin",
-    icon: "Scissors"
-  },
-  {
-    id: "skincare",
-    name: "Advanced Skincare & Facials",
-    tagline: "Hydra Facial, Glass Skin & Organic De-Tan",
-    icon: "Sparkles"
-  },
-  {
-    id: "bridal",
-    name: "Bridal & Groom Studio",
-    tagline: "HD / Airbrush Makeup & Pre-Bridal Glow",
-    icon: "Crown"
-  },
-  {
-    id: "nails",
-    name: "Hands, Feet & Nails",
-    tagline: "Spa Pedicures, Acrylic & 3D Nail Art",
-    icon: "Gem"
-  },
-  {
-    id: "combos",
-    name: "Signature Combos & Offers",
-    tagline: "Curated First-Visit & Seasonal Packages",
-    icon: "Flame"
-  }
-];
-
-export const SERVICES = [
-  // HAIR SERVICES
-  {
-    id: "hair-keratin",
-    category: "hair",
-    name: "Nano-Plastia & Keratin Treatment",
-    tagline: "Zero Frizz, Mirror Shine & Silky Manageability",
-    description: "Deep protein infusion that restores brittle bonds, eliminates unwanted frizz, and imparts ultra-glossy finish lasting 4 to 6 months.",
-    price: "From ₹2,999",
-    duration: "150 - 180 mins",
-    popular: true,
-    brandBadge: "L'Oréal / Global Keratin",
-    highlights: ["Formaldehyde-free options", "Lasts 4-6 months", "Post-wash blow dry included"]
-  },
-  {
-    id: "hair-botox",
-    category: "hair",
-    name: "Advanced Hair Botox Deep Therapy",
-    tagline: "Intensive Anti-Ageing Cortex Rejuvenation",
-    description: "Nutritive deep conditioning complex with collagen, hyaluronic acid, and keratin that fills strand gaps for silky, featherlight hair.",
-    price: "From ₹3,499",
-    duration: "120 - 150 mins",
-    popular: true,
-    brandBadge: "Premium Molecular Care",
-    highlights: ["Repairs bleached/damaged hair", "Intense hydration", "Zero chemical fumes"]
-  },
-  {
-    id: "hair-color-inoa",
-    category: "hair",
-    name: "L'Oréal INOA Ammonia-Free Global Color",
-    tagline: "100% Grey Coverage with Uncompromised Scalp Comfort",
-    description: "Patented ODS2 oil delivery technology that delivers intense, multi-dimensional color while maintaining the hair fiber's natural lipid balance.",
-    price: "From ₹2,499",
-    duration: "90 mins",
-    popular: false,
-    brandBadge: "L'Oréal INOA",
-    highlights: ["Zero ammonia smell", "6 weeks intense hydration", "Supreme shine"]
-  },
-  {
-    id: "hair-highlights",
-    category: "hair",
-    name: "Balayage, Ombré & French Highlights",
-    tagline: "Sun-Kissed Dimensional Color Artistry",
-    description: "Customized hand-painted balayage and foil highlights personalized to your skin undertone with bond-protecting olaplex-grade care.",
-    price: "From ₹3,999",
-    duration: "180 mins",
-    popular: true,
-    brandBadge: "L'Oréal Majirel / Blond Studio",
-    highlights: ["Gloss toner included", "Custom color placement", "No harsh brassy tones"]
-  },
-  {
-    id: "hair-smoothening",
-    category: "hair",
-    name: "Permanent Rebonding & Smoothening",
-    tagline: "Silky Straight Hair with Natural Movement",
-    description: "Tames unmanageable curls and waves into poker-straight, radiant strands with high thermal protection and deep conditioning neutralizer.",
-    price: "From ₹3,499",
-    duration: "180 - 210 mins",
-    popular: false,
-    brandBadge: "L'Oréal X-Tenso Moisturist",
-    highlights: ["Long-lasting poker straight finish", "Nutri-cation technology", "Silky soft touch"]
-  },
-  {
-    id: "hair-cut-women",
-    category: "hair",
-    name: "Women's Precision Haircut & Blowdry",
-    tagline: "Personalized Face-Framing Cut by Master Stylists",
-    description: "Detailed scalp consultation, luxurious shampoo, deep conditioning mask, precision styling (Layers, Curtain Bangs, Textured Bob), and salon blast blowdry.",
-    price: "₹699",
-    duration: "45 mins",
-    popular: false,
-    brandBadge: "Master Stylist",
-    highlights: ["Shampoo & mask included", "Heat-shield blowdry", "Styling guidance"]
-  },
-  {
-    id: "hair-cut-men",
-    category: "hair",
-    name: "Men's Barbering & Fade Haircut",
-    tagline: "Sharp Tapers, Textured Quiffs & Beard Sculpting",
-    description: "Scissor-over-comb precision, high/low skin fade, refreshing cold towel wash, beard outline shaping, and matte finish styling.",
-    price: "₹349",
-    duration: "35 mins",
-    popular: false,
-    brandBadge: "Executive Grooming",
-    highlights: ["Refreshing hair wash", "Beard alignment", "Razor neck trim"]
-  },
-  {
-    id: "hair-spa",
-    category: "hair",
-    name: "L'Oréal Mythic Oil & Detox Hair Spa",
-    tagline: "Intense Scalp Acupressure & Argan Nourishment",
-    description: "Soothing head massage stimulating blood circulation, ozonated steam for deep follicle penetration, and leave-in elixir shine finish.",
-    price: "From ₹999",
-    duration: "60 mins",
-    popular: false,
-    brandBadge: "L'Oréal Hair Spa Pro",
-    highlights: ["20 mins acupressure massage", "Deep steam infusion", "Relieves stress & dandruff"]
-  },
-
-  // SKINCARE & FACIALS
-  {
-    id: "skin-hydra-facial",
-    category: "skincare",
-    name: "7-in-1 Hydra Facial Medical-Grade Glow",
-    tagline: "Deep Pore Vacuum Cleansing & Hyaluronic Infusion",
-    description: "Multi-step treatment: vortex extraction of blackheads, fruit acid exfoliation, ultrasound serum penetration, RF skin tightening, and cold hammer sealing.",
-    price: "₹1,999",
-    duration: "75 mins",
-    popular: true,
-    brandBadge: "Medical Aesthetic Machine",
-    highlights: ["Instant blackhead removal", "Zero downtime", "Plumping hyaluronic boost"]
-  },
-  {
-    id: "skin-glass-facial",
-    category: "skincare",
-    name: "Korean Glass Skin Infusion Facial",
-    tagline: "Translucent, Dewy, Porcelain Complexion",
-    description: "Inspired by Seoul's top clinics: triple peptide cleansing, botanical lactic peeling, nano-infusion of collagen ampoules, and cooling biocellulose mask.",
-    price: "₹2,499",
-    duration: "80 mins",
-    popular: true,
-    brandBadge: "K-Beauty Derma Complex",
-    highlights: ["Dewy reflective glow", "Tightens enlarged pores", "Deep lymphatic massage"]
-  },
-  {
-    id: "skin-detan",
-    category: "skincare",
-    name: "Organic Lotus Phyto-Rx De-Tan Therapy",
-    tagline: "Instant Sun Damage & Melanin Removal",
-    description: "Non-bleaching natural enzyme formulation with kojic acid and licorice extracts that brightens stubborn tanning on face, neck, and shoulders.",
-    price: "₹699",
-    duration: "35 mins",
-    popular: false,
-    brandBadge: "Lotus Herbals Professional",
-    highlights: ["No ammonia/harsh bleach", "Even skin tone", "Includes soothing toner"]
-  },
-  {
-    id: "skin-o3-bridal",
-    category: "skincare",
-    name: "O3+ Whitening & Bridal Radiance Facial",
-    tagline: "Celebrity Grade Oxygenating Treatment",
-    description: "Award-winning 8-step derma procedure that dramatically reduces pigmentation spots, suppresses melanin, and activates natural inner luminance.",
-    price: "₹2,799",
-    duration: "90 mins",
-    popular: false,
-    brandBadge: "O3+ Professional",
-    highlights: ["Rubber peel-off alginate mask", "High-frequency spot treatment", "Bridal photogenic shine"]
-  },
-  {
-    id: "skin-cleanup",
-    category: "skincare",
-    name: "Lotus Phyto-Rx Deep Pore Clean-Up",
-    tagline: "Essential Refreshment for Active Urbanites",
-    description: "Purifying cleanse, gentle walnut micro-dermabrasion, herbal steam, hygienic comedone extraction, and pore-minimizing astringent pack.",
-    price: "₹799",
-    duration: "45 mins",
-    popular: false,
-    brandBadge: "Lotus Herbals Professional",
-    highlights: ["Blackhead & whitehead removal", "Oil control", "Antioxidant face mask"]
-  },
-
-  // BRIDAL & GROOM
-  {
-    id: "bridal-hd",
-    category: "bridal",
-    name: "Bespoke HD Bridal Makeup & Hairstyling",
-    tagline: "Flawless, High-Definition Perfection for 4K Cameras",
-    description: "Ultra-fine silicon base that blends invisibly into skin without cakey texture. Includes international luxury lashes, jewelry setting, and regal dupatta styling.",
-    price: "₹9,999",
-    duration: "180 mins",
-    popular: true,
-    brandBadge: "MAC / Huda Beauty / Estée Lauder",
-    highlights: ["Sweat & tear proof", "Real mink-feel 3D lashes", "Dupatta & jewelry placement"]
-  },
-  {
-    id: "bridal-airbrush",
-    category: "bridal",
-    name: "Signature Airbrush Bridal Masterpiece",
-    tagline: "Featherweight 24-Hour Velvety Waterproof Glamour",
-    description: "Micro-atomized cosmetic mist applied through high-precision air compressor for poreless, velvety complexion that withstands intense heat and emotions.",
-    price: "₹14,999",
-    duration: "210 mins",
-    popular: true,
-    brandBadge: "Temptu Pro Airbrush",
-    highlights: ["Completely smudge proof", "Zero brush marks", "Ultra-lightweight feel"]
-  },
-  {
-    id: "pre-bridal-glow",
-    category: "bridal",
-    name: "Pre-Bridal Radiance Glow Package",
-    tagline: "Complete Head-to-Toe Transformation Over 2-3 Sessions",
-    description: "Full body chocolate wax & aroma polishing, Hydra Facial + O3+ Bridal Glow, L'Oréal Mythic Hair Spa, Luxury Gel Nail Extensions, and Deluxe Mani-Pedi.",
-    price: "₹7,999",
-    duration: "Multi-Session",
-    popular: true,
-    brandBadge: "Full Body Luxury Care",
-    highlights: ["Split over 2-3 visits", "Full body brightening", "Customizable steps"]
-  },
-  {
-    id: "groom-royalty",
-    category: "bridal",
-    name: "Royal Groom Wedding Makeover",
-    tagline: "Polished, Confident Elegance for the Modern Groom",
-    description: "Haircut & beard sculpting by Senior Master, Face De-Tan & Hydra Brightening Facial, Charcoal blackhead removal, Hand grooming, and subtle HD camera touch-up.",
-    price: "₹3,499",
-    duration: "120 mins",
-    popular: false,
-    brandBadge: "Men's Luxury Grooming",
-    highlights: ["Subtle matte skin prep", "Precision beard alignment", "Stress-relief head massage"]
-  },
-  {
-    id: "party-glam",
-    category: "bridal",
-    name: "Celebrity Party & Engagement Makeup",
-    tagline: "Red-Carpet Glamour for Cocktails & Receptions",
-    description: "Signature smokey or cut-crease eyes, sculpted cheekbones, dewy luminous skin base, and trendy designer hairstyle (Hollywood waves, textured braids).",
-    price: "₹2,999",
-    duration: "90 mins",
-    popular: false,
-    brandBadge: "MAC & Anastasia Beverly Hills",
-    highlights: ["Choice of bold or nude look", "Hairstyling included", "Includes premium lashes"]
-  },
-
-  // HANDS, FEET & NAILS
-  {
-    id: "nail-acrylic-full",
-    category: "nails",
-    name: "Full Set Acrylic Nail Extensions & Gel Paint",
-    tagline: "Durable, Flawless Length & Sculpted Shapes",
-    description: "Custom extension tips shaped to coffin, almond, stiletto, or square, overlayed with high-strength acrylic polymer and cured with 3-week gel polish.",
-    price: "₹1,499",
-    duration: "90 mins",
-    popular: true,
-    brandBadge: "Bluesky / CND Pro",
-    highlights: ["Any length & shape", "Choice of 100+ gel shades", "Zero chipping guarantee"]
-  },
-  {
-    id: "nail-3d-art",
-    category: "nails",
-    name: "3D Nail Art, Chrome & Encapsulated Ombre",
-    tagline: "Couture Statement Art for Trendsetters",
-    description: "Intricate hand-painted flowers, Swarovski crystal embellishments, metallic chrome mirror finish, and French ombré transitions.",
-    price: "From ₹499",
-    duration: "45 mins",
-    popular: false,
-    brandBadge: "Japanese & Korean Gel Art",
-    highlights: ["Crystal studs & foil accents", "High gloss topcoat", "Custom designs from reference"]
-  },
-  {
-    id: "spa-pedicure-royal",
-    category: "nails",
-    name: "Royal Aromatherapy Spa Pedicure",
-    tagline: "Dead-Skin Buffing, Callus Care & Calming Massage",
-    description: "Warm mineral salt soak, deep exfoliating pumice & apricot scrub, cuticle rejuvenation, calloused heel filing, and cooling peppermint foot mask.",
-    price: "₹899",
-    duration: "60 mins",
-    popular: false,
-    brandBadge: "Lotus Aroma Spa",
-    highlights: ["Deep heel crack softening", "15-min relaxing foot massage", "Anti-fungal sanitizer"]
-  },
-  {
-    id: "spa-manicure",
-    category: "nails",
-    name: "Luxury Hand Care & Whitening Manicure",
-    tagline: "Velvety Soft Hands & Healthy Cuticles",
-    description: "Enzyme hand soak, dead cuticle trimming, almond oil hand polishing, reflexology massage, and protective strengthening base coat.",
-    price: "₹699",
-    duration: "45 mins",
-    popular: false,
-    brandBadge: "Lotus Phyto-Rx",
-    highlights: ["Brightens hand tan", "Moisturizes dry cuticles", "Shiny buff or polish"]
-  },
-
-  // SIGNATURE COMBOS & OFFERS
-  {
-    id: "combo-first-visit",
-    category: "combos",
-    name: "First-Visit Radiance Glow Combo",
-    tagline: "Our #1 Most Loved First-Time Guest Package",
-    description: "Complete Face & Neck Organic De-Tan + Lotus Phyto-Rx Clean-up + Deep Conditioning Shampoo + Precision Haircut & Blast Blowdry.",
-    price: "₹1,499",
-    originalPrice: "₹2,800",
-    discount: "46% OFF",
-    duration: "90 mins",
-    popular: true,
-    brandBadge: "Special Welcome Offer",
-    highlights: ["Complimentary hair wash & cut", "Instant visible glow", "Ideal for both men & women"]
-  },
-  {
-    id: "combo-hair-makeover",
-    category: "combos",
-    name: "Total Hair Revive & Botox Combo",
-    tagline: "Intense Frizz-Elimination & Cortex Repair",
-    description: "Global Hair Keratin or Hair Botox Therapy (Any Hair Length) + Complimentary Post-Treatment Deep Hair Spa + Hair Trim & Expert Styling Consultation.",
-    price: "₹2,999",
-    originalPrice: "₹6,000",
-    discount: "50% OFF",
-    duration: "180 mins",
-    popular: true,
-    brandBadge: "Unisex Mega Value",
-    highlights: ["Valid for all lengths up to waist", "L'Oréal / Botox Formula", "Free hair trimming included"]
-  },
-  {
-    id: "combo-mens-executive",
-    category: "combos",
-    name: "Men's Executive Grooming Package",
-    tagline: "Complete Weekend Refreshment for Busy Gentlemen",
-    description: "Precision Fade Haircut + Beard Styling with Razor Line-up + Face & Neck Tan Removal + Invigorating 15-Minute Head Massage with Hair Wash.",
-    price: "₹799",
-    originalPrice: "₹1,500",
-    discount: "47% OFF",
-    duration: "60 mins",
-    popular: false,
-    brandBadge: "Men's Special",
-    highlights: ["All-in-one grooming", "Anti-tan brightening", "Stress-buster head massage"]
-  },
-  {
-    id: "combo-hydra-pamper",
-    category: "combos",
-    name: "Bridal & Party Pamper Trio",
-    tagline: "Glowing Face, Pristine Nails & Silky Smooth Hair",
-    description: "Medical-Grade 7-in-1 Hydra Facial + Royal Spa Pedicure + L'Oréal Deep Nourishing Hair Spa with Blowdry Finish.",
-    price: "₹2,499",
-    originalPrice: "₹4,800",
-    discount: "48% OFF",
-    duration: "135 mins",
-    popular: true,
-    brandBadge: "Weekend Favorite",
-    highlights: ["Zero downtime glow", "Complete head-to-toe pampering", "Complimentary green tea"]
   }
 ];
 
@@ -756,9 +400,9 @@ export const REVIEWS_SALON = [
     name: "Rohan Verma",
     location: "Preet Vihar, Delhi",
     rating: 5,
-    service: "Men's Executive Grooming Combo",
+    service: "Haircut, Beard & Face De-Tan",
     date: "1 month ago",
-    text: "Hands down the best grooming salon near Laxmi Nagar Metro Station. Got their ₹799 combo: haircut, beard styling, and face de-tan. The stylist took his time with the fade and didn't rush. Super clean, hygienic, and the staff is genuinely courteous."
+    text: "Hands down the best grooming salon near Laxmi Nagar Metro Station. Got a haircut, beard styling, and face de-tan. The stylist took his time with the fade and didn't rush. Super clean, hygienic, and the staff is genuinely courteous."
   },
   {
     id: 3,
@@ -809,8 +453,8 @@ export const REVIEWS_ACADEMY = [
 
 export const FAQS = [
   {
-    q: "How do I book an appointment or claim first-visit discount?",
-    a: "You can click any 'Book on WhatsApp' button on this website or call us directly at 072908 28680. We confirm your preferred slot instantly on WhatsApp with guaranteed zero wait time upon arrival."
+    q: "How do I book an appointment or select a package?",
+    a: "You can click any 'Book' or WhatsApp button on our Service Menu, Packages & Combos, or Retail Products list, or call us directly at 072908 28680. We confirm your preferred slot instantly on WhatsApp with guaranteed zero wait time upon arrival."
   },
   {
     q: "Are the cosmetic and hair products 100% genuine?",

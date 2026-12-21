@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Menu, X, Phone, Calendar, Sparkles, GraduationCap } from 'lucide-react';
 import { BRAND_INFO } from '../data/salonData';
 
-export default function Navbar({ onOpenBooking, onOpenDemo, onNavigateKanpeki }) {
+export default function Navbar({ onOpenBooking, onOpenDemo }) {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -20,21 +20,16 @@ export default function Navbar({ onOpenBooking, onOpenDemo, onNavigateKanpeki })
 
   const navLinks = [
     { name: 'Home', href: '#hero' },
-    { name: 'Kanpeki Day', href: '/kanpeki-day', badge: '5th Dec', isKanpeki: true },
-    { name: 'About', href: '#about' },
     { name: 'Services', href: '#services' },
-    { name: 'Combos & Offers', href: '#combos', badge: 'Special' },
+    { name: 'Packages', href: '#combos' },
+    { name: 'Products', href: '#products' },
+    { name: 'Membership', href: '#membership' },
     { name: 'Academy', href: '#academy', highlight: true },
     { name: 'Gallery', href: '#gallery' },
-    { name: 'Reviews', href: '#reviews' },
     { name: 'Contact', href: '#contact' },
   ];
 
-  const handleLinkClick = (e, link) => {
-    if (link.isKanpeki && onNavigateKanpeki) {
-      e.preventDefault();
-      onNavigateKanpeki();
-    }
+  const handleLinkClick = () => {
     setIsOpen(false);
   };
 
@@ -59,12 +54,12 @@ export default function Navbar({ onOpenBooking, onOpenDemo, onNavigateKanpeki })
           </a>
 
           {/* Desktop Navigation Links */}
-          <div className="hidden lg:flex items-center gap-7">
+          <div className="hidden lg:flex items-center gap-5 xl:gap-7">
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
-                onClick={(e) => handleLinkClick(e, link)}
+                onClick={handleLinkClick}
                 className={`text-sm font-medium transition-all relative py-1 ${
                   link.highlight
                     ? 'text-gold-400 font-semibold hover:text-gold-300 flex items-center gap-1'
@@ -126,7 +121,7 @@ export default function Navbar({ onOpenBooking, onOpenDemo, onNavigateKanpeki })
               <a
                 key={link.name}
                 href={link.href}
-                onClick={(e) => handleLinkClick(e, link)}
+                onClick={handleLinkClick}
                 className={`text-sm py-2 px-3 rounded-lg border border-neutral-800 transition-colors ${
                   link.highlight
                     ? 'bg-gold-500/10 text-gold-400 border-gold-500/30 font-semibold'

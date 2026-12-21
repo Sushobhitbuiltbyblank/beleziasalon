@@ -1,12 +1,18 @@
 import React, { useState } from 'react';
 import { X, Calendar, Clock, MessageCircle, Sparkles, CheckCircle2 } from 'lucide-react';
-import { BRAND_INFO, SERVICES } from '../data/salonData';
+import {
+  BRAND_INFO,
+  SERVICE_CATEGORIES,
+  SERVICES,
+  PACKAGES_COMBOS,
+  MEMBERSHIP_PLANS,
+} from '../data/salonData';
 
 export default function BookingModal({ isOpen, onClose, initialService }) {
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
-    serviceName: initialService ? `${initialService.name} (${initialService.price})` : 'Hair Keratin / Botox Therapy',
+    serviceName: initialService ? `${initialService.name} (${initialService.price})` : 'Haircut (₹200)',
     date: '',
     timeSlot: '11:00 AM - 01:00 PM',
     notes: ''
@@ -97,17 +103,35 @@ export default function BookingModal({ isOpen, onClose, initialService }) {
 
           <div>
             <label className="block text-xs font-medium text-neutral-300 mb-1">
-              Select Desired Treatment
+              Select Desired Service / Package
             </label>
             <select
               value={formData.serviceName}
               onChange={(e) => setFormData({ ...formData, serviceName: e.target.value })}
               className="w-full bg-dark-850 border border-neutral-700 focus:border-gold-500 text-white px-3.5 py-2.5 rounded-xl text-xs focus:outline-none focus:ring-1 focus:ring-gold-500"
             >
-              {SERVICES.map((s) => (
-                <option key={s.id} value={`${s.name} (${s.price})`}>
-                  {s.name} ({s.price})
-                </option>
+              <optgroup label="Packages & Combos">
+                {PACKAGES_COMBOS.map((pkg) => (
+                  <option key={pkg.id} value={`${pkg.name} (${pkg.price})`}>
+                    {pkg.name} ({pkg.price})
+                  </option>
+                ))}
+              </optgroup>
+              <optgroup label="Salon Membership">
+                {MEMBERSHIP_PLANS.map((plan) => (
+                  <option key={plan.id} value={`${plan.name} (${plan.code}) (${plan.price})`}>
+                    {plan.name} ({plan.code}) — {plan.price}
+                  </option>
+                ))}
+              </optgroup>
+              {SERVICE_CATEGORIES.map((cat) => (
+                <optgroup key={cat.id} label={cat.name}>
+                  {SERVICES.filter((s) => s.category === cat.id).map((s) => (
+                    <option key={s.id} value={`${s.name} (${s.price})`}>
+                      {s.name} ({s.price})
+                    </option>
+                  ))}
+                </optgroup>
               ))}
             </select>
           </div>
