@@ -12,9 +12,10 @@ import {
   UserCheck,
   BookOpen,
   ExternalLink,
+  Flame,
 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
-import { formatINR } from '../lib/supabase';
+import { formatINR, getProductPricing } from '../lib/supabase';
 
 export default function ProductDetailModal({ product, onClose }) {
   const { addItem, updateQty, getItemQty, openDrawer } = useCart();
@@ -38,6 +39,7 @@ export default function ProductDetailModal({ product, onClose }) {
   const qtyInCart = getItemQty(product.id);
   const inStock = product.quantity > 0;
   const showImage = Boolean(product.image_url) && !imgError;
+  const pricing = getProductPricing(product);
   const benefits = Array.isArray(product.benefits) ? product.benefits.filter(Boolean) : [];
   const safeSourceUrl =
     product.source_url && /^https?:\/\//i.test(product.source_url.trim())
@@ -102,6 +104,18 @@ export default function ProductDetailModal({ product, onClose }) {
                 </span>
               )}
             </div>
+            {/* On Sale Badge */}
+            {pricing.isOnSale && (
+              <div className="absolute bottom-4 left-4 flex items-center gap-1.5">
+                <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-rose-600 text-white text-[11px] font-black uppercase tracking-wider shadow-lg">
+                  <Flame className="w-3.5 h-3.5 fill-amber-300 text-amber-300" />
+                  On Sale
+                </span>
+                <span className="px-2.5 py-1 rounded-full bg-gold-metallic text-dark-950 text-[11px] font-black uppercase shadow">
+                  {pricing.discountPercent}% OFF
+                </span>
+              </div>
+            )}
           </div>
 
           {/* Right: Full Product Details */}
@@ -131,12 +145,33 @@ export default function ProductDetailModal({ product, onClose }) {
               {/* Price & Store Pickup Strip */}
               <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-dark-900 border border-gold-500/25">
                 <div>
-                  <div className="text-[10px] uppercase tracking-widest text-neutral-500 font-semibold">
-                    Official MRP
-                  </div>
-                  <div className="text-3xl font-serif font-black text-gold-400 leading-tight">
-                    {formatINR(product.mrp)}
-                  </div>
+                  {pricing.isOnSale ? (
+                    <>
+                      <div className="flex items-center gap-2 mb-0.5">
+                        <span className="text-sm text-neutral-500 line-through font-medium">
+                          {formatINR(pricing.mrp)}
+                        </span>
+                        <span className="px-2 py-0.5 rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-300 text-[10px] font-black uppercase">
+                          {pricing.discountPercent}% OFF
+                        </span>
+                      </div>
+                      <div className="text-3xl font-serif font-black text-gold-400 leading-tight">
+                        {formatINR(pricing.effectivePrice)}
+                      </div>
+                      <div className="text-[11px] text-emerald-400 font-semibold mt-0.5">
+                        You save {formatINR(pricing.discountAmount)}!
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <div className="text-[10px] uppercase tracking-widest text-neutral-500 font-semibold">
+                        Official MRP
+                      </div>
+                      <div className="text-3xl font-serif font-black text-gold-400 leading-tight">
+                        {formatINR(pricing.mrp)}
+                      </div>
+                    </>
+                  )}
                 </div>
                 <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/10 border border-gold-500/30 text-gold-200 text-xs font-semibold">
                   <Store className="w-3.5 h-3.5 text-gold-400 shrink-0" />
@@ -281,7 +316,7 @@ export default function ProductDetailModal({ product, onClose }) {
                   className="flex-1 inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl bg-gold-metallic text-dark-950 font-bold text-sm shadow-gold-sm hover:brightness-110 transition-all cursor-pointer"
                 >
                   <ShoppingBag className="w-4 h-4" />
-                  <span>Add to Cart ({formatINR(product.mrp)})</span>
+                  <span>Add to Cart ({formatINR(pricing.effectivePrice)})</span>
                 </button>
               )}
             </div>

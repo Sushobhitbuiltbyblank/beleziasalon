@@ -9,12 +9,14 @@ import {
   Check,
   ShieldCheck,
   Phone,
+  Flame,
 } from 'lucide-react';
 import ProductCard from './ProductCard';
 import ProductDetailModal from './ProductDetailModal';
 import { useCart } from '../context/CartContext';
 import { BRAND_INFO } from '../data/salonData';
 import { PRODUCT_BRAND_FILTERS } from '../data/products';
+import { getProductPricing, sortProductsSaleFirst } from '../lib/supabase';
 
 export default function ShopPage({ products = [], onNavigateHome }) {
   const { totalCount, openDrawer } = useCart();
@@ -22,12 +24,18 @@ export default function ShopPage({ products = [], onNavigateHome }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedBrand, setSelectedBrand] = useState('all');
   const [selectedCategory, setSelectedCategory] = useState('all');
+  const [onSaleOnly, setOnSaleOnly] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState(null);
 
-  // Only show items that are currently in stock on the public website
+  // Only show items that are currently in stock on the public website, ON SALE first
   const availableProducts = useMemo(
-    () => products.filter((p) => p.quantity > 0),
+    () => sortProductsSaleFirst(products.filter((p) => p.quantity > 0)),
     [products]
+  );
+
+  const onSaleCount = useMemo(
+    () => availableProducts.filter((p) => getProductPricing(p).isOnSale).length,
+    [availableProducts]
   );
 
   const brandOptions = useMemo(() => {
@@ -47,6 +55,7 @@ export default function ShopPage({ products = [], onNavigateHome }) {
   const filteredProducts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return availableProducts.filter((p) => {
+      if (onSaleOnly && !getProductPricing(p).isOnSale) return false;
       if (selectedBrand !== 'all' && p.brand !== selectedBrand) return false;
       if (selectedCategory !== 'all' && p.category !== selectedCategory) return false;
       if (q) {
@@ -59,12 +68,13 @@ export default function ShopPage({ products = [], onNavigateHome }) {
       }
       return true;
     });
-  }, [availableProducts, selectedBrand, selectedCategory, searchQuery]);
+  }, [availableProducts, onSaleOnly, selectedBrand, selectedCategory, searchQuery]);
 
   const resetFilters = () => {
     setSearchQuery('');
     setSelectedBrand('all');
     setSelectedCategory('all');
+    setOnSaleOnly(false);
   };
 
   return (
@@ -174,9 +184,25 @@ export default function ShopPage({ products = [], onNavigateHome }) {
               )}
             </div>
 
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 shrink-0">
-              <Check className="w-3.5 h-3.5" />
-              <span>{availableProducts.length} In Stock</span>
+            <div className="flex items-center gap-2 shrink-0">
+              {onSaleCount > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setOnSaleOnly((v) => !v)}
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+                    onSaleOnly
+                      ? 'bg-rose-600 text-white border-rose-500 shadow-lg'
+                      : 'bg-rose-500/15 text-rose-300 border-rose-500/40 hover:bg-rose-500/25'
+                  }`}
+                >
+                  <Flame className="w-3.5 h-3.5" />
+                  <span>On Sale ({onSaleCount})</span>
+                </button>
+              )}
+              <div className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 shrink-0">
+                <Check className="w-3.5 h-3.5" />
+                <span>{availableProducts.length} In Stock</span>
+              </div>
             </div>
           </div>
 
@@ -251,7 +277,7 @@ export default function ShopPage({ products = [], onNavigateHome }) {
             Showing <strong className="text-white">{filteredProducts.length}</strong> product
             {filteredProducts.length === 1 ? '' : 's'}
           </span>
-          {(searchQuery || selectedBrand !== 'all' || selectedCategory !== 'all') && (
+          {(searchQuery || selectedBrand !== 'all' || selectedCategory !== 'all' || onSaleOnly) && (
             <button
               onClick={resetFilters}
               className="text-gold-400 hover:text-gold-300 font-semibold underline cursor-pointer"

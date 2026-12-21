@@ -79,6 +79,37 @@ export function mapPackageRow(row) {
   };
 }
 
+export function getProductPricing(product) {
+  const mrp = Number(product?.mrp) || 0;
+  const rawSale = product?.sale_price != null && product?.sale_price !== '' ? Number(product.sale_price) : null;
+  const isOnSale = Boolean(
+    product?.is_on_sale && rawSale != null && Number.isFinite(rawSale) && rawSale > 0 && rawSale < mrp
+  );
+  const effectivePrice = isOnSale ? Math.round(rawSale) : Math.round(mrp);
+  const discountAmount = isOnSale ? Math.round(mrp - rawSale) : 0;
+  const discountPercent = isOnSale && mrp > 0 ? Math.round(((mrp - rawSale) / mrp) * 100) : 0;
+
+  return {
+    mrp: Math.round(mrp),
+    salePrice: rawSale != null && Number.isFinite(rawSale) ? Math.round(rawSale) : null,
+    isOnSale,
+    effectivePrice,
+    discountAmount,
+    discountPercent,
+  };
+}
+
+export function sortProductsSaleFirst(products = []) {
+  return [...products].sort((a, b) => {
+    const aSale = getProductPricing(a).isOnSale ? 1 : 0;
+    const bSale = getProductPricing(b).isOnSale ? 1 : 0;
+    if (aSale !== bSale) return bSale - aSale;
+    const orderDiff = (a.sortOrder ?? a.sort_order ?? 0) - (b.sortOrder ?? b.sort_order ?? 0);
+    if (orderDiff !== 0) return orderDiff;
+    return String(a.full_item_name || '').localeCompare(String(b.full_item_name || ''));
+  });
+}
+
 export function mapProductRow(row) {
   return {
     id: row.id,
@@ -87,6 +118,8 @@ export function mapProductRow(row) {
     brand: row.brand || '',
     category: row.category || '',
     mrp: Number(row.mrp) || 0,
+    is_on_sale: Boolean(row.is_on_sale),
+    sale_price: row.sale_price != null ? Number(row.sale_price) : null,
     quantity: Math.max(0, Number(row.quantity) || 0),
     image_url: row.image_url || '',
     description: row.description || '',

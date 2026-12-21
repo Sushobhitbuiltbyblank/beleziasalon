@@ -21,6 +21,7 @@ export default function CartDrawer({ onOrderPlaced }) {
     items,
     totalCount,
     totalAmount,
+    totalSavings,
     isDrawerOpen,
     closeDrawer,
     updateQty,
@@ -96,14 +97,16 @@ export default function CartDrawer({ onOrderPlaced }) {
   };
 
   const buildWhatsAppUrl = (order) => {
-    const lines = (order.items || []).map(
-      (i) => `• ${i.full_item_name} × ${i.quantity} = ${formatINR(i.subtotal)}`
-    );
+    const lines = (order.items || []).map((i) => {
+      const unit = i.unit_price ?? i.mrp;
+      const saleNote = i.is_on_sale && i.mrp > unit ? ` (MRP ${formatINR(i.mrp)} → ${formatINR(unit)})` : '';
+      return `• ${i.full_item_name} × ${i.quantity}${saleNote} = ${formatINR(i.subtotal)}`;
+    });
     const msg =
       `🛍️ *BELEZIA SALON — STORE PICKUP ORDER*\n` +
       `Order ID: *${order.order_code}*\n\n` +
       `*Items:*\n${lines.join('\n')}\n\n` +
-      `*Total MRP (Pay on Pickup): ${formatINR(order.total_amount)}*\n\n` +
+      `*Total Payable (Pay on Pickup): ${formatINR(order.total_amount)}*\n\n` +
       `• *Name:* ${order.customer_name}\n` +
       `• *Phone:* ${order.customer_phone}\n` +
       `• *Preferred Pickup:* ${order.pickup_datetime || 'To be confirmed'}\n` +
@@ -235,7 +238,10 @@ export default function CartDrawer({ onOrderPlaced }) {
             <>
               {/* Cart Items */}
               <div className="space-y-3">
-                {items.map((item) => (
+                {items.map((item) => {
+                  const unitPrice = item.unit_price ?? item.mrp;
+                  const onSale = Boolean(item.is_on_sale && item.mrp > unitPrice);
+                  return (
                   <div
                     key={item.product_id}
                     className="rounded-xl bg-dark-900 border border-neutral-800 p-3 flex items-center gap-3"
@@ -253,12 +259,27 @@ export default function CartDrawer({ onOrderPlaced }) {
                     </div>
 
                     <div className="min-w-0 flex-1">
-                      <div className="text-xs sm:text-sm font-semibold text-white leading-snug line-clamp-2">
-                        {item.full_item_name}
+                      <div className="flex items-start gap-1.5">
+                        <div className="text-xs sm:text-sm font-semibold text-white leading-snug line-clamp-2 flex-1">
+                          {item.full_item_name}
+                        </div>
+                        {onSale && (
+                          <span className="px-1.5 py-0.5 rounded bg-rose-500/20 border border-rose-500/40 text-rose-300 text-[9px] font-black uppercase shrink-0">
+                            {item.discount_percent}% OFF
+                          </span>
+                        )}
                       </div>
-                      <div className="text-[11px] text-neutral-400 mt-0.5">
-                        {formatINR(item.mrp)} each • Subtotal:{' '}
-                        <strong className="text-gold-300">{formatINR(item.mrp * item.quantity)}</strong>
+                      <div className="text-[11px] text-neutral-400 mt-0.5 flex flex-wrap items-center gap-1.5">
+                        {onSale ? (
+                          <>
+                            <span className="line-through text-neutral-500">{formatINR(item.mrp)}</span>
+                            <strong className="text-emerald-300">{formatINR(unitPrice)}</strong>
+                          </>
+                        ) : (
+                          <span>{formatINR(unitPrice)}</span>
+                        )}
+                        <span>each • Subtotal:</span>
+                        <strong className="text-gold-300">{formatINR(unitPrice * item.quantity)}</strong>
                       </div>
 
                       <div className="flex items-center justify-between mt-2">
@@ -296,7 +317,8 @@ export default function CartDrawer({ onOrderPlaced }) {
                       </div>
                     </div>
                   </div>
-                ))}
+                  );
+                })}
               </div>
 
               {/* Totals */}
@@ -305,7 +327,13 @@ export default function CartDrawer({ onOrderPlaced }) {
                   <div className="text-xs uppercase tracking-wider text-neutral-400 font-semibold">
                     Grand Total (Pay on Pickup)
                   </div>
-                  <div className="text-[11px] text-neutral-500">Zero online payment today</div>
+                  {totalSavings > 0 ? (
+                    <div className="text-[11px] text-emerald-400 font-semibold mt-0.5">
+                      You save {formatINR(totalSavings)} on sale items!
+                    </div>
+                  ) : (
+                    <div className="text-[11px] text-neutral-500">Zero online payment today</div>
+                  )}
                 </div>
                 <div className="text-2xl font-serif font-black text-gold-400">
                   {formatINR(totalAmount)}

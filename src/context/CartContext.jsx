@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
+import { getProductPricing } from '../lib/supabase';
 
 const CART_STORAGE_KEY = 'belezia_retail_cart_v1';
 
@@ -40,10 +41,13 @@ export function CartProvider({ children, products = [] }) {
           changed = true;
           continue;
         }
+        const livePricing = getProductPricing(live);
         const clampedQty = Math.min(item.quantity, live.quantity);
         if (
           clampedQty !== item.quantity ||
           live.mrp !== item.mrp ||
+          livePricing.effectivePrice !== item.unit_price ||
+          livePricing.isOnSale !== item.is_on_sale ||
           live.full_item_name !== item.full_item_name ||
           live.image_url !== item.image_url
         ) {
@@ -54,7 +58,10 @@ export function CartProvider({ children, products = [] }) {
           full_item_name: live.full_item_name,
           brand: live.brand,
           category: live.category,
-          mrp: live.mrp,
+          mrp: livePricing.mrp,
+          unit_price: livePricing.effectivePrice,
+          is_on_sale: livePricing.isOnSale,
+          discount_percent: livePricing.discountPercent,
           image_url: live.image_url || '',
           max_stock: live.quantity,
           quantity: clampedQty,
@@ -66,13 +73,22 @@ export function CartProvider({ children, products = [] }) {
 
   const addItem = useCallback((product) => {
     if (!product || product.quantity <= 0) return;
+    const pricing = getProductPricing(product);
     setItems((prev) => {
       const existing = prev.find((i) => i.product_id === product.id);
       if (existing) {
         if (existing.quantity >= product.quantity) return prev;
         return prev.map((i) =>
           i.product_id === product.id
-            ? { ...i, quantity: Math.min(i.quantity + 1, product.quantity), max_stock: product.quantity }
+            ? {
+                ...i,
+                mrp: pricing.mrp,
+                unit_price: pricing.effectivePrice,
+                is_on_sale: pricing.isOnSale,
+                discount_percent: pricing.discountPercent,
+                quantity: Math.min(i.quantity + 1, product.quantity),
+                max_stock: product.quantity,
+              }
             : i
         );
       }
@@ -83,7 +99,10 @@ export function CartProvider({ children, products = [] }) {
           full_item_name: product.full_item_name,
           brand: product.brand,
           category: product.category,
-          mrp: product.mrp,
+          mrp: pricing.mrp,
+          unit_price: pricing.effectivePrice,
+          is_on_sale: pricing.isOnSale,
+          discount_percent: pricing.discountPercent,
           image_url: product.image_url || '',
           max_stock: product.quantity,
           quantity: 1,
@@ -122,7 +141,16 @@ export function CartProvider({ children, products = [] }) {
   );
 
   const totalAmount = useMemo(
-    () => items.reduce((sum, item) => sum + item.mrp * item.quantity, 0),
+    () => items.reduce((sum, item) => sum + (item.unit_price ?? item.mrp) * item.quantity, 0),
+    [items]
+  );
+
+  const totalSavings = useMemo(
+    () =>
+      items.reduce((sum, item) => {
+        const unit = item.unit_price ?? item.mrp;
+        return sum + Math.max(0, (item.mrp - unit) * item.quantity);
+      }, 0),
     [items]
   );
 
@@ -136,6 +164,7 @@ export function CartProvider({ children, products = [] }) {
       items,
       totalCount,
       totalAmount,
+      totalSavings,
       isDrawerOpen,
       openDrawer,
       closeDrawer,
@@ -145,7 +174,7 @@ export function CartProvider({ children, products = [] }) {
       clearCart,
       getItemQty,
     }),
-    [items, totalCount, totalAmount, isDrawerOpen, openDrawer, closeDrawer, addItem, updateQty, removeItem, clearCart, getItemQty]
+    [items, totalCount, totalAmount, totalSavings, isDrawerOpen, openDrawer, closeDrawer, addItem, updateQty, removeItem, clearCart, getItemQty]
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

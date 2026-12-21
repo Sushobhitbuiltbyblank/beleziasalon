@@ -16,8 +16,9 @@ import {
   ExternalLink,
   AlertCircle,
   Save,
+  Flame,
 } from 'lucide-react';
-import { supabase, formatINR, slugify } from '../lib/supabase';
+import { supabase, formatINR, slugify, getProductPricing } from '../lib/supabase';
 
 function inferBrand(productName = '') {
   const lower = productName.toLowerCase();
@@ -92,8 +93,9 @@ export default function AdminProductsPanel({ showToast, onCatalogUpdated, initia
     const total = products.length;
     const inStock = products.filter((p) => p.quantity > 0).length;
     const outOfStock = total - inStock;
+    const onSale = products.filter((p) => getProductPricing(p).isOnSale).length;
     const pendingOrders = orders.filter((o) => o.status === 'pending').length;
-    return { total, inStock, outOfStock, pendingOrders };
+    return { total, inStock, outOfStock, onSale, pendingOrders };
   }, [products, orders]);
 
   const filteredProducts = useMemo(() => {
@@ -101,6 +103,7 @@ export default function AdminProductsPanel({ showToast, onCatalogUpdated, initia
     return products.filter((p) => {
       if (stockFilter === 'in' && p.quantity <= 0) return false;
       if (stockFilter === 'out' && p.quantity > 0) return false;
+      if (stockFilter === 'sale' && !getProductPricing(p).isOnSale) return false;
       if (q) {
         return (
           p.full_item_name.toLowerCase().includes(q) ||
@@ -258,6 +261,19 @@ export default function AdminProductsPanel({ showToast, onCatalogUpdated, initia
       return;
     }
 
+    const isOnSale = Boolean(form.is_on_sale);
+    const rawSalePrice = form.sale_price === '' || form.sale_price == null ? null : Number(form.sale_price);
+    if (isOnSale) {
+      if (rawSalePrice === null || !Number.isFinite(rawSalePrice) || rawSalePrice <= 0) {
+        showToast('Enter a valid Sale Price greater than ₹0.', 'error');
+        return;
+      }
+      if (rawSalePrice >= mrp) {
+        showToast('Sale Price must be less than the MRP.', 'error');
+        return;
+      }
+    }
+
     const brand = (form.brand || inferBrand(form.product_name)).trim();
     const benefitsArr = String(form.benefitsText || '')
       .split('\n')
@@ -270,6 +286,8 @@ export default function AdminProductsPanel({ showToast, onCatalogUpdated, initia
       brand,
       category: form.category.trim(),
       mrp: Math.round(mrp),
+      is_on_sale: isOnSale,
+      sale_price: rawSalePrice !== null && Number.isFinite(rawSalePrice) ? Math.round(rawSalePrice) : null,
       quantity: Math.round(qty),
       image_url: (form.image_url || '').trim(),
       description: (form.description || '').trim(),
@@ -425,6 +443,8 @@ export default function AdminProductsPanel({ showToast, onCatalogUpdated, initia
                 brand: '',
                 category: '',
                 mrp: '',
+                is_on_sale: false,
+                sale_price: '',
                 quantity: 0,
                 image_url: '',
                 description: '',
@@ -464,6 +484,7 @@ export default function AdminProductsPanel({ showToast, onCatalogUpdated, initia
                 { id: 'all', label: `All (${stats.total})` },
                 { id: 'in', label: `In Stock (${stats.inStock})` },
                 { id: 'out', label: `Out (${stats.outOfStock})` },
+                { id: 'sale', label: `On Sale (${stats.onSale})` },
               ].map((f) => (
                 <button
                   key={f.id}
@@ -488,7 +509,7 @@ export default function AdminProductsPanel({ showToast, onCatalogUpdated, initia
                   <th className="px-4 py-3">Full Item Name</th>
                   <th className="px-4 py-3">Product Line</th>
                   <th className="px-4 py-3">Category</th>
-                  <th className="px-4 py-3">MRP (₹)</th>
+                  <th className="px-4 py-3">MRP / Sale</th>
                   <th className="px-4 py-3">Quantity</th>
                   <th className="px-4 py-3 text-right">Actions</th>
                 </tr>
@@ -497,6 +518,7 @@ export default function AdminProductsPanel({ showToast, onCatalogUpdated, initia
                 {filteredProducts.map((p) => {
                   const draft = qtyDrafts[p.id];
                   const isDirty = draft !== undefined && String(draft) !== String(p.quantity);
+                  const pricing = getProductPricing(p);
                   return (
                     <tr key={p.id} className="hover:bg-dark-850/50">
                       <td className="px-4 py-2.5">
@@ -519,8 +541,26 @@ export default function AdminProductsPanel({ showToast, onCatalogUpdated, initia
                           {p.category}
                         </span>
                       </td>
-                      <td className="px-4 py-2.5 font-serif font-bold text-gold-400">
-                        {formatINR(p.mrp)}
+                      <td className="px-4 py-2.5">
+                        {pricing.isOnSale ? (
+                          <div className="space-y-0.5">
+                            <div className="flex items-center gap-1.5">
+                              <span className="text-xs text-neutral-500 line-through">
+                                {formatINR(pricing.mrp)}
+                              </span>
+                              <span className="px-1.5 py-0.5 rounded bg-rose-500/20 border border-rose-500/40 text-rose-300 text-[9px] font-black uppercase">
+                                -{pricing.discountPercent}%
+                              </span>
+                            </div>
+                            <div className="font-serif font-bold text-gold-400">
+                              {formatINR(pricing.effectivePrice)}
+                            </div>
+                          </div>
+                        ) : (
+                          <span className="font-serif font-bold text-gold-400">
+                            {formatINR(p.mrp)}
+                          </span>
+                        )}
                       </td>
                       <td className="px-4 py-2.5">
                         <div className="flex items-center gap-1.5">
@@ -576,6 +616,8 @@ export default function AdminProductsPanel({ showToast, onCatalogUpdated, initia
                               setFetchError('');
                               setProductModal({
                                 ...p,
+                                is_on_sale: Boolean(p.is_on_sale),
+                                sale_price: p.sale_price ?? '',
                                 benefitsText: Array.isArray(p.benefits) ? p.benefits.join('\n') : '',
                                 isNew: false,
                               });
@@ -680,14 +722,23 @@ export default function AdminProductsPanel({ showToast, onCatalogUpdated, initia
                 </div>
 
                 <div className="bg-dark-950/70 rounded-xl border border-neutral-800/80 p-3 space-y-1 text-xs">
-                  {(order.items || []).map((it, idx) => (
+                  {(order.items || []).map((it, idx) => {
+                    const unit = it.unit_price ?? it.mrp;
+                    const sale = it.is_on_sale && it.mrp > unit;
+                    return (
                     <div key={idx} className="flex justify-between gap-3 text-neutral-300">
                       <span>
                         {it.full_item_name} <strong className="text-neutral-500">× {it.quantity}</strong>
+                        {sale && (
+                          <span className="ml-1.5 text-[10px] text-rose-300">
+                            (Sale: <span className="line-through text-neutral-500">{formatINR(it.mrp)}</span> {formatINR(unit)})
+                          </span>
+                        )}
                       </span>
                       <span className="text-gold-300 font-semibold">{formatINR(it.subtotal)}</span>
                     </div>
-                  ))}
+                    );
+                  })}
                 </div>
 
                 {order.status === 'pending' && (
@@ -809,6 +860,83 @@ export default function AdminProductsPanel({ showToast, onCatalogUpdated, initia
                     className="w-full bg-dark-950 border border-neutral-700 rounded-xl px-3 py-2 text-sm text-white outline-none"
                   />
                 </div>
+              </div>
+
+              {/* On Sale / Discount Pricing Controls */}
+              <div className="p-3.5 rounded-xl bg-dark-950 border border-gold-500/25 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-rose-300">
+                    <Flame className="w-4 h-4 text-rose-400" />
+                    <span>On Sale / Discount Pricing</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setProductModal((prev) => ({ ...prev, is_on_sale: !prev.is_on_sale }))
+                    }
+                    className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold border transition-all cursor-pointer ${
+                      productModal.is_on_sale
+                        ? 'bg-rose-600 border-rose-500 text-white'
+                        : 'bg-dark-900 border-neutral-700 text-neutral-400'
+                    }`}
+                  >
+                    <span>{productModal.is_on_sale ? 'ON SALE: ON' : 'ON SALE: OFF'}</span>
+                  </button>
+                </div>
+
+                {productModal.is_on_sale && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+                    <div>
+                      <label className="block text-xs text-neutral-300 mb-1">
+                        Discount / Sale Price (₹) *
+                      </label>
+                      <input
+                        required
+                        type="number"
+                        min="1"
+                        value={productModal.sale_price}
+                        onChange={(e) =>
+                          setProductModal({ ...productModal, sale_price: e.target.value })
+                        }
+                        placeholder="Must be less than MRP"
+                        className="w-full bg-dark-900 border border-rose-500/40 focus:border-rose-400 rounded-xl px-3 py-2 text-sm text-white outline-none"
+                      />
+                    </div>
+                    <div className="p-2.5 rounded-xl bg-dark-900 border border-neutral-800 text-xs">
+                      {(() => {
+                        const preview = getProductPricing(productModal);
+                        if (preview.isOnSale) {
+                          return (
+                            <div className="space-y-0.5">
+                              <div className="text-neutral-400 text-[10px] uppercase tracking-wider font-semibold">
+                                Customer Sees:
+                              </div>
+                              <div className="flex items-center gap-2">
+                                <span className="line-through text-neutral-500">
+                                  {formatINR(preview.mrp)}
+                                </span>
+                                <strong className="text-gold-400 font-serif text-base">
+                                  {formatINR(preview.effectivePrice)}
+                                </strong>
+                                <span className="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[10px] font-black">
+                                  {preview.discountPercent}% OFF
+                                </span>
+                              </div>
+                              <div className="text-[11px] text-emerald-400">
+                                Save {formatINR(preview.discountAmount)}
+                              </div>
+                            </div>
+                          );
+                        }
+                        return (
+                          <span className="text-neutral-500">
+                            Enter a sale price below MRP ({formatINR(productModal.mrp || 0)}) to preview discount.
+                          </span>
+                        );
+                      })()}
+                    </div>
+                  </div>
+                )}
               </div>
 
               {/* Image URL + Fetch Image + Upload */}

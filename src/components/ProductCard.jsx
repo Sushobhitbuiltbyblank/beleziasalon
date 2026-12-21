@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { ShoppingBag, Plus, Minus, Sparkles, Check, Store, Eye } from 'lucide-react';
+import { ShoppingBag, Plus, Minus, Sparkles, Check, Store, Eye, Flame } from 'lucide-react';
 import { useCart } from '../context/CartContext';
-import { formatINR } from '../lib/supabase';
+import { formatINR, getProductPricing } from '../lib/supabase';
 
 export default function ProductCard({ product, onViewDetails }) {
   const { addItem, updateQty, getItemQty } = useCart();
@@ -10,11 +10,14 @@ export default function ProductCard({ product, onViewDetails }) {
   const qtyInCart = getItemQty(product.id);
   const inStock = product.quantity > 0;
   const showImage = Boolean(product.image_url) && !imgError;
+  const pricing = getProductPricing(product);
 
   return (
     <div
       className={`group rounded-2xl bg-dark-900 border overflow-hidden flex flex-col justify-between transition-all duration-300 ${
-        inStock
+        pricing.isOnSale && inStock
+          ? 'border-gold-400/60 shadow-lg shadow-gold-500/10 hover:border-gold-300'
+          : inStock
           ? 'border-neutral-800 hover:border-gold-500/50 hover:shadow-xl hover:shadow-black/50'
           : 'border-neutral-800/60 opacity-80'
       }`}
@@ -61,6 +64,19 @@ export default function ProductCard({ product, onViewDetails }) {
             </span>
           )}
         </div>
+
+        {/* ON SALE Badge */}
+        {pricing.isOnSale && (
+          <div className="absolute top-3 right-3 flex flex-col items-end gap-1">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-600 text-white text-[10px] font-black uppercase tracking-wider shadow-lg">
+              <Flame className="w-3 h-3 fill-amber-300 text-amber-300" />
+              On Sale
+            </span>
+            <span className="px-2 py-0.5 rounded-full bg-gold-metallic text-dark-950 text-[10px] font-black uppercase tracking-wide shadow">
+              {pricing.discountPercent}% OFF
+            </span>
+          </div>
+        )}
 
         {/* Store Pickup Mini Badge */}
         <div className="absolute bottom-2.5 right-2.5">
@@ -110,12 +126,30 @@ export default function ProductCard({ product, onViewDetails }) {
         {/* Price + Cart Control */}
         <div className="pt-3 border-t border-neutral-800/80 flex items-center justify-between gap-3">
           <div>
-            <span className="block text-[10px] uppercase tracking-wider text-neutral-500 font-semibold">
-              MRP
-            </span>
-            <span className="font-serif font-black text-xl text-gold-400">
-              {formatINR(product.mrp)}
-            </span>
+            {pricing.isOnSale ? (
+              <>
+                <div className="flex items-center gap-1.5">
+                  <span className="text-xs text-neutral-500 line-through font-medium">
+                    {formatINR(pricing.mrp)}
+                  </span>
+                  <span className="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[9px] font-black uppercase">
+                    -{pricing.discountPercent}%
+                  </span>
+                </div>
+                <span className="font-serif font-black text-xl text-gold-400 leading-tight block">
+                  {formatINR(pricing.effectivePrice)}
+                </span>
+              </>
+            ) : (
+              <>
+                <span className="block text-[10px] uppercase tracking-wider text-neutral-500 font-semibold">
+                  MRP
+                </span>
+                <span className="font-serif font-black text-xl text-gold-400">
+                  {formatINR(pricing.mrp)}
+                </span>
+              </>
+            )}
           </div>
 
           {!inStock ? (

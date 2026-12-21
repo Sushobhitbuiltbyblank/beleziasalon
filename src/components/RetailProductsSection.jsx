@@ -12,6 +12,7 @@ import ProductCard from './ProductCard';
 import ProductDetailModal from './ProductDetailModal';
 import { MEMBERSHIP_PLANS, BRAND_INFO } from '../data/salonData';
 import { useCart } from '../context/CartContext';
+import { sortProductsSaleFirst } from '../lib/supabase';
 
 export default function RetailProductsSection({
   products = [],
@@ -22,7 +23,7 @@ export default function RetailProductsSection({
   const [selectedProduct, setSelectedProduct] = useState(null);
 
   const availableProducts = useMemo(
-    () => products.filter((p) => p.quantity > 0),
+    () => sortProductsSaleFirst(products.filter((p) => p.quantity > 0)),
     [products]
   );
 

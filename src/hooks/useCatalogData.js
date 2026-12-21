@@ -7,6 +7,7 @@ import {
   mapPackageRow,
   mapProductRow,
   mapCampaignRow,
+  sortProductsSaleFirst,
 } from '../lib/supabase';
 import {
   SERVICE_CATEGORIES as FALLBACK_CATEGORIES,
@@ -53,6 +54,7 @@ export function useCatalogData() {
           .select('*')
           .eq('is_active', true)
           .gt('quantity', 0)
+          .order('is_on_sale', { ascending: false })
           .order('sort_order', { ascending: true })
           .order('full_item_name', { ascending: true }),
         supabase
@@ -72,7 +74,7 @@ export function useCatalogData() {
       if (catRes.data?.length) setCategories(catRes.data.map(mapCategoryRow));
       if (svcRes.data) setServices(svcRes.data.map(mapServiceRow));
       if (pkgRes.data) setPackages(pkgRes.data.map(mapPackageRow));
-      if (prodRes.data) setProducts(prodRes.data.map(mapProductRow));
+      if (prodRes.data) setProducts(sortProductsSaleFirst(prodRes.data.map(mapProductRow)));
       if (campRes.data) setCampaigns(campRes.data.map(mapCampaignRow));
       setUsingLiveData(true);
     } catch (err) {
