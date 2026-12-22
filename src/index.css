@@ -56,4 +56,60 @@
     0% { background-position: -200% 0; }
     100% { background-position: 200% 0; }
   }
+
+  /* Seasonal Theme Animations */
+  @keyframes seasonal-fall {
+    0% {
+      transform: translate3d(0, -10vh, 0) rotate(0deg);
+      opacity: 0;
+    }
+    10% {
+      opacity: var(--p-opacity, 0.75);
+    }
+    90% {
+      opacity: var(--p-opacity, 0.6);
+    }
+    100% {
+      transform: translate3d(var(--p-drift, 24px), 108vh, 0) rotate(360deg);
+      opacity: 0;
+    }
+  }
+
+  @keyframes seasonal-twinkle {
+    0%, 100% {
+      opacity: 0.45;
+      transform: scale(0.92);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.12);
+    }
+  }
+
+  .seasonal-particle {
+    position: fixed;
+    top: -10vh;
+    pointer-events: none;
+    user-select: none;
+    will-change: transform, opacity;
+    animation-name: seasonal-fall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  .seasonal-bulb {
+    animation-name: seasonal-twinkle;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .seasonal-particle,
+    .seasonal-bulb {
+      animation: none !important;
+    }
+    .seasonal-particle {
+      display: none !important;
+    }
+  }
 }

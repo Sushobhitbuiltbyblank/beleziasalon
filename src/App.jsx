@@ -21,6 +21,7 @@ import AdminPage from './components/AdminPage';
 import CampaignPage from './components/CampaignPage';
 import ShopPage from './components/ShopPage';
 import CartDrawer from './components/CartDrawer';
+import SeasonalDecorations, { SeasonalBanner } from './components/SeasonalDecorations';
 import { CartProvider } from './context/CartContext';
 import { useCatalogData } from './hooks/useCatalogData';
 
@@ -28,6 +29,9 @@ function parseRoute(pathname) {
   const clean = pathname.replace(/\/+$/, '') || '/';
   const lower = clean.toLowerCase();
 
+  if (lower === '/admin/themes') {
+    return { view: 'admin', initialTab: 'themes', slug: null };
+  }
   if (lower === '/admin/products') {
     return { view: 'admin', initialTab: 'products', slug: null };
   }
@@ -47,7 +51,7 @@ function parseRoute(pathname) {
 }
 
 function AppContent() {
-  const { categories, services, packages, products, campaigns, loading, refresh } = useCatalogData();
+  const { categories, services, packages, products, campaigns, siteSettings, loading, refresh } = useCatalogData();
   const [route, setRoute] = useState(() => parseRoute(window.location.pathname));
 
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
@@ -112,18 +116,30 @@ function AppContent() {
           onCatalogUpdated={refresh}
         />
       ) : route.view === 'shop' ? (
-        <ShopPage
-          products={products}
-          onNavigateHome={() => navigate('/')}
-        />
+        <>
+          <SeasonalDecorations settings={siteSettings} particleCount={12} />
+          <ShopPage
+            products={products}
+            onNavigateHome={() => navigate('/')}
+          />
+        </>
       ) : route.view === 'campaign' ? (
-        <CampaignPage
-          campaign={campaigns.find((c) => c.slug === route.slug) || null}
-          loading={loading}
-          onNavigateHome={() => navigate('/')}
-        />
+        <>
+          <SeasonalDecorations settings={siteSettings} particleCount={14} />
+          <CampaignPage
+            campaign={campaigns.find((c) => c.slug === route.slug) || null}
+            loading={loading}
+            onNavigateHome={() => navigate('/')}
+          />
+        </>
       ) : (
-        <div className="min-h-screen bg-dark-950 text-neutral-200 font-sans selection:bg-gold-500 selection:text-dark-950">
+        <div className="min-h-screen bg-dark-950 text-neutral-200 font-sans selection:bg-gold-500 selection:text-dark-950 relative">
+          {/* Active Seasonal Theme Overlay (Christmas & New Year / Winter / Holi / Summer / Diwali / Festive) */}
+          <SeasonalDecorations settings={siteSettings} />
+
+          {/* Seasonal Greeting Strip */}
+          <SeasonalBanner settings={siteSettings} />
+
           {/* Top Retail Sale Is Live Ribbon, Active Campaign Banner & Contact Bar */}
           <TopBar
             activeCampaign={campaigns.find((c) => c.isActive && c.showBanner) || null}

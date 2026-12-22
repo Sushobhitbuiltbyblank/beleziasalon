@@ -15,6 +15,7 @@ import {
   PACKAGES_COMBOS as FALLBACK_PACKAGES,
 } from '../data/menuData';
 import { INITIAL_RETAIL_PRODUCTS as FALLBACK_PRODUCTS } from '../data/products';
+import { DEFAULT_SITE_SETTINGS } from '../config/themes';
 
 export function useCatalogData() {
   const [categories, setCategories] = useState(FALLBACK_CATEGORIES);
@@ -22,6 +23,7 @@ export function useCatalogData() {
   const [packages, setPackages] = useState(FALLBACK_PACKAGES);
   const [products, setProducts] = useState(() => FALLBACK_PRODUCTS.filter((p) => p.quantity > 0));
   const [campaigns, setCampaigns] = useState([]);
+  const [siteSettings, setSiteSettings] = useState(DEFAULT_SITE_SETTINGS);
   const [loading, setLoading] = useState(isSupabaseConfigured);
   const [usingLiveData, setUsingLiveData] = useState(false);
 
@@ -32,7 +34,7 @@ export function useCatalogData() {
     }
 
     try {
-      const [catRes, svcRes, pkgRes, prodRes, campRes] = await Promise.all([
+      const [catRes, svcRes, pkgRes, prodRes, campRes, settingsRes] = await Promise.all([
         supabase
           .from('service_categories')
           .select('*')
@@ -63,6 +65,11 @@ export function useCatalogData() {
           .eq('is_active', true)
           .order('sort_order', { ascending: true })
           .order('created_at', { ascending: false }),
+        supabase
+          .from('site_settings')
+          .select('*')
+          .eq('id', 'default')
+          .maybeSingle(),
       ]);
 
       if (catRes.error) throw catRes.error;
@@ -76,6 +83,7 @@ export function useCatalogData() {
       if (pkgRes.data) setPackages(pkgRes.data.map(mapPackageRow));
       if (prodRes.data) setProducts(sortProductsSaleFirst(prodRes.data.map(mapProductRow)));
       if (campRes.data) setCampaigns(campRes.data.map(mapCampaignRow));
+      if (!settingsRes.error && settingsRes.data) setSiteSettings(settingsRes.data);
       setUsingLiveData(true);
     } catch (err) {
       console.error('Failed to load live catalog from Supabase, using fallback:', err);
@@ -94,6 +102,7 @@ export function useCatalogData() {
     packages,
     products,
     campaigns,
+    siteSettings,
     loading,
     usingLiveData,
     refresh: fetchPublicCatalog,

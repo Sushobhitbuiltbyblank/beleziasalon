@@ -20,9 +20,11 @@ import {
   Save,
   RefreshCw,
   ShoppingBag,
+  Palette,
 } from 'lucide-react';
 import { supabase, isSupabaseConfigured, formatINR, slugify } from '../lib/supabase';
 import AdminProductsPanel from './AdminProductsPanel';
+import AdminThemePanel from './AdminThemePanel';
 
 function Toast({ toast, onClose }) {
   if (!toast) return null;
@@ -814,6 +816,7 @@ export default function AdminPage({
             { id: 'packages', label: `Packages (${packages.length})`, icon: Gift },
             { id: 'products', label: 'Retail Products & Orders', icon: ShoppingBag },
             { id: 'campaigns', label: `Campaigns (${campaigns.length})`, icon: Megaphone },
+            { id: 'themes', label: 'Themes', icon: Palette },
           ].map((tab) => {
             const Icon = tab.icon;
             const active = activeTab === tab.id;
@@ -1084,6 +1087,14 @@ export default function AdminPage({
           <AdminProductsPanel
             showToast={showToast}
             onCatalogUpdated={onCatalogUpdated}
+          />
+        )}
+
+        {/* ---------------- THEMES TAB ---------------- */}
+        {activeTab === 'themes' && (
+          <AdminThemePanel
+            showToast={showToast}
+            onSettingsUpdated={onCatalogUpdated}
           />
         )}
 
