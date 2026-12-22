@@ -10,6 +10,8 @@ import {
   ShieldCheck,
   Phone,
   Flame,
+  SlidersHorizontal,
+  X,
 } from 'lucide-react';
 import ProductCard from './ProductCard';
 import ProductDetailModal from './ProductDetailModal';
@@ -25,6 +27,7 @@ export default function ShopPage({ products = [], onNavigateHome }) {
   const [selectedBrand, setSelectedBrand] = useState('all');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [onSaleOnly, setOnSaleOnly] = useState(false);
+  const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState(null);
 
   // Only show items that are currently in stock on the public website, ON SALE first
@@ -51,6 +54,12 @@ export default function ShopPage({ products = [], onNavigateHome }) {
     const set = new Set(availableProducts.map((p) => p.category).filter(Boolean));
     return Array.from(set).sort((a, b) => a.localeCompare(b));
   }, [availableProducts]);
+
+  const activeFilterCount =
+    (selectedBrand !== 'all' ? 1 : 0) + (selectedCategory !== 'all' ? 1 : 0);
+
+  const hasAnyFilter =
+    Boolean(searchQuery) || selectedBrand !== 'all' || selectedCategory !== 'all' || onSaleOnly;
 
   const filteredProducts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -80,12 +89,13 @@ export default function ShopPage({ products = [], onNavigateHome }) {
   return (
     <div className="min-h-screen bg-dark-950 text-neutral-200 flex flex-col">
       {/* Sticky Shop Header */}
-      <header className="sticky top-0 z-40 bg-dark-900/95 backdrop-blur-md border-b border-gold-500/25 px-4 sm:px-6 py-3 shadow-xl">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
+      <header className="sticky top-0 z-40 bg-dark-900/95 backdrop-blur-md border-b border-gold-500/25 px-3 sm:px-6 py-2.5 sm:py-3 shadow-xl">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3">
             <button
               onClick={onNavigateHome}
-              className="inline-flex items-center gap-1.5 text-xs text-neutral-300 hover:text-gold-300 px-2.5 py-1.5 rounded-lg bg-dark-850 border border-neutral-800 cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs text-neutral-300 hover:text-gold-300 p-2 sm:px-2.5 sm:py-1.5 rounded-lg bg-dark-850 border border-neutral-800 cursor-pointer"
+              aria-label="Back to Home"
             >
               <ArrowLeft className="w-4 h-4" />
               <span className="hidden sm:inline">Back to Home</span>
@@ -94,13 +104,13 @@ export default function ShopPage({ products = [], onNavigateHome }) {
               <span className="font-cinzel text-base sm:text-xl font-black tracking-[0.2em] text-gold-gradient leading-tight">
                 BELEZIA
               </span>
-              <span className="text-[9px] font-sans font-bold tracking-[0.28em] text-gold-300 uppercase -mt-0.5">
+              <span className="text-[8px] sm:text-[9px] font-sans font-bold tracking-[0.28em] text-gold-300 uppercase -mt-0.5">
                 RETAIL SHOP
               </span>
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
             <a
               href={`tel:${BRAND_INFO.phoneRaw}`}
               className="hidden md:inline-flex items-center gap-1.5 text-xs text-neutral-300 hover:text-gold-300"
@@ -111,11 +121,11 @@ export default function ShopPage({ products = [], onNavigateHome }) {
 
             <button
               onClick={openDrawer}
-              className="relative inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl bg-gold-metallic text-dark-950 font-bold text-xs sm:text-sm shadow-gold-sm hover:brightness-110 transition-all cursor-pointer"
+              className="relative inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-xl bg-gold-metallic text-dark-950 font-bold text-xs sm:text-sm shadow-gold-sm hover:brightness-110 transition-all cursor-pointer"
             >
               <ShoppingBag className="w-4 h-4" />
               <span>Cart</span>
-              <span className="px-1.5 py-0.5 rounded-full bg-dark-950 text-gold-300 text-[10px] font-black min-w-[20px] text-center">
+              <span className="px-1.5 py-0.5 rounded-full bg-dark-950 text-gold-300 text-[10px] font-black min-w-[18px] text-center">
                 {totalCount}
               </span>
             </button>
@@ -123,31 +133,32 @@ export default function ShopPage({ products = [], onNavigateHome }) {
         </div>
       </header>
 
-      {/* Store Pickup Only Notice Banner */}
-      <div className="bg-gradient-to-r from-amber-600 via-gold-400 to-amber-500 text-dark-950 py-2.5 px-4 text-center text-xs sm:text-sm font-bold shadow-md">
-        <div className="max-w-7xl mx-auto flex items-center justify-center flex-wrap gap-2">
-          <span className="inline-flex items-center gap-1.5 bg-dark-950/15 px-2.5 py-0.5 rounded-full text-[11px] uppercase tracking-wider font-black">
-            <Store className="w-3.5 h-3.5" />
+      {/* Compact Store Pickup Only Notice Banner */}
+      <div className="bg-gradient-to-r from-amber-600 via-gold-400 to-amber-500 text-dark-950 py-1.5 sm:py-2 px-3 text-center text-[11px] sm:text-sm font-bold shadow-md">
+        <div className="max-w-7xl mx-auto flex items-center justify-center gap-1.5 sm:gap-2 flex-wrap">
+          <span className="inline-flex items-center gap-1 bg-dark-950/15 px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] uppercase tracking-wider font-black">
+            <Store className="w-3 h-3" />
             Store Pickup Only
           </span>
-          <span>
+          <span className="sm:hidden">Pay at salon on pickup</span>
+          <span className="hidden sm:inline">
             No online payment required — reserve online & pay directly when you pick up at Belezia Salon, Laxmi Nagar!
           </span>
         </div>
       </div>
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-        {/* Hero Heading */}
-        <div className="text-center max-w-3xl mx-auto">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 pt-3 sm:pt-8 pb-10 space-y-3 sm:space-y-6">
+        {/* Desktop Full Hero Heading (hidden on mobile so products start immediately!) */}
+        <div className="hidden sm:block text-center max-w-3xl mx-auto pb-2">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-dark-850 border border-gold-500/30 text-gold-400 text-xs font-semibold uppercase tracking-widest mb-3">
             <Sparkles className="w-3.5 h-3.5" />
             100% Authentic Salon Retail
           </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-white mb-3">
+          <h1 className="text-4xl lg:text-5xl font-serif font-bold text-white mb-3">
             Retail Products Store
           </h1>
           <div className="w-24 h-[2px] bg-gradient-to-r from-transparent via-gold-400 to-transparent mx-auto mb-3"></div>
-          <p className="text-neutral-400 text-sm sm:text-base">
+          <p className="text-neutral-400 text-base">
             Browse professional haircare & skincare stocked at Belezia Salon. Reserve items into your cart and pay upon collection.
           </p>
           <div className="flex items-center justify-center flex-wrap gap-4 text-xs text-neutral-300 mt-4">
@@ -162,29 +173,51 @@ export default function ShopPage({ products = [], onNavigateHome }) {
           </div>
         </div>
 
-        {/* Search + Stock Toggle */}
-        <div className="rounded-2xl bg-dark-900 border border-neutral-800 p-4 sm:p-5 space-y-4">
-          <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+        {/* Search + Filter Icon (Mobile-First Top Bar) */}
+        <div className="space-y-2.5 sm:rounded-2xl sm:bg-dark-900 sm:border sm:border-neutral-800 sm:p-5 sm:space-y-4">
+          <div className="flex items-center gap-2">
+            {/* Search Input */}
             <div className="relative flex-1">
-              <Search className="w-4 h-4 text-neutral-400 absolute left-4 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search products (e.g. L'Oréal, Shampoo, Mask, Ozone, Kanpeki, Serum)..."
-                className="w-full bg-dark-950 border border-neutral-700 focus:border-gold-500 rounded-xl pl-11 pr-16 py-2.5 text-sm text-white placeholder:text-neutral-500 outline-none"
+                placeholder="Search products, brand, type..."
+                className="w-full bg-dark-900 sm:bg-dark-950 border border-neutral-700 focus:border-gold-500 rounded-xl pl-10 pr-12 py-2.5 text-sm text-white placeholder:text-neutral-500 outline-none"
               />
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-neutral-300 hover:text-white bg-dark-800 px-2 py-0.5 rounded cursor-pointer"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] text-neutral-300 hover:text-white bg-dark-800 p-1 rounded cursor-pointer"
+                  aria-label="Clear search"
                 >
-                  Clear
+                  <X className="w-3.5 h-3.5" />
                 </button>
               )}
             </div>
 
-            <div className="flex items-center gap-2 shrink-0">
+            {/* Mobile Filter Icon Button */}
+            <button
+              type="button"
+              onClick={() => setIsFilterOpen(true)}
+              className={`sm:hidden relative inline-flex items-center justify-center p-2.5 rounded-xl border transition-all cursor-pointer shrink-0 ${
+                activeFilterCount > 0
+                  ? 'bg-gold-500/20 text-gold-300 border-gold-500/60'
+                  : 'bg-dark-900 text-neutral-200 border-neutral-700'
+              }`}
+              aria-label="Open brand and category filters"
+            >
+              <SlidersHorizontal className="w-5 h-5" />
+              {activeFilterCount > 0 && (
+                <span className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-gold-metallic text-dark-950 text-[10px] font-black flex items-center justify-center">
+                  {activeFilterCount}
+                </span>
+              )}
+            </button>
+
+            {/* Desktop Sale & Stock Pills */}
+            <div className="hidden sm:flex items-center gap-2 shrink-0">
               {onSaleCount > 0 && (
                 <button
                   type="button"
@@ -206,78 +239,131 @@ export default function ShopPage({ products = [], onNavigateHome }) {
             </div>
           </div>
 
-          {/* Brand Filter Chips */}
-          <div>
-            <div className="text-[11px] uppercase tracking-widest text-neutral-500 font-semibold mb-2">
-              Filter by Brand / Line
-            </div>
-            <div className="flex flex-wrap gap-1.5">
+          {/* Mobile Compact Single-Line Quick Row */}
+          <div className="flex sm:hidden items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
+            {onSaleCount > 0 && (
               <button
-                onClick={() => setSelectedBrand('all')}
-                className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
-                  selectedBrand === 'all'
-                    ? 'bg-gold-500/20 text-gold-300 border-gold-500/50'
-                    : 'bg-dark-950 text-neutral-400 border-neutral-800 hover:text-white'
+                type="button"
+                onClick={() => setOnSaleOnly((v) => !v)}
+                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold border whitespace-nowrap shrink-0 cursor-pointer ${
+                  onSaleOnly
+                    ? 'bg-rose-600 text-white border-rose-500'
+                    : 'bg-rose-500/15 text-rose-300 border-rose-500/40'
                 }`}
               >
-                All Brands
+                <Flame className="w-3 h-3" />
+                <span>Sale ({onSaleCount})</span>
               </button>
-              {brandOptions.map((brand) => (
-                <button
-                  key={brand}
-                  onClick={() => setSelectedBrand(brand)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
-                    selectedBrand === brand
-                      ? 'bg-gold-500/20 text-gold-300 border-gold-500/50'
-                      : 'bg-dark-950 text-neutral-400 border-neutral-800 hover:text-white'
-                  }`}
-                >
-                  {brand}
-                </button>
-              ))}
-            </div>
+            )}
+
+            {selectedBrand !== 'all' && (
+              <button
+                type="button"
+                onClick={() => setSelectedBrand('all')}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-gold-500/20 text-gold-300 border border-gold-500/50 whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <span>{selectedBrand}</span>
+                <X className="w-3 h-3" />
+              </button>
+            )}
+
+            {selectedCategory !== 'all' && (
+              <button
+                type="button"
+                onClick={() => setSelectedCategory('all')}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-gold-500/20 text-gold-300 border border-gold-500/50 whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <span>{selectedCategory}</span>
+                <X className="w-3 h-3" />
+              </button>
+            )}
+
+            <button
+              type="button"
+              onClick={() => setIsFilterOpen(true)}
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium bg-dark-900 text-neutral-300 border border-neutral-800 whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <span>Filters</span>
+            </button>
+
+            <span className="ml-auto pl-2 text-[11px] text-neutral-400 whitespace-nowrap shrink-0">
+              <strong className="text-white">{filteredProducts.length}</strong> items
+            </span>
           </div>
 
-          {/* Category / Type Filter Chips */}
-          <div>
-            <div className="text-[11px] uppercase tracking-widest text-neutral-500 font-semibold mb-2">
-              Filter by Category / Type
-            </div>
-            <div className="flex flex-wrap gap-1.5">
-              <button
-                onClick={() => setSelectedCategory('all')}
-                className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
-                  selectedCategory === 'all'
-                    ? 'bg-gold-500/20 text-gold-300 border-gold-500/50'
-                    : 'bg-dark-950 text-neutral-400 border-neutral-800 hover:text-white'
-                }`}
-              >
-                All Types
-              </button>
-              {categoryOptions.map((cat) => (
+          {/* Desktop Brand & Category Filter Chips */}
+          <div className="hidden sm:block space-y-4">
+            <div>
+              <div className="text-[11px] uppercase tracking-widest text-neutral-500 font-semibold mb-2">
+                Filter by Brand / Line
+              </div>
+              <div className="flex flex-wrap gap-1.5">
                 <button
-                  key={cat}
-                  onClick={() => setSelectedCategory(cat)}
+                  onClick={() => setSelectedBrand('all')}
                   className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
-                    selectedCategory === cat
+                    selectedBrand === 'all'
                       ? 'bg-gold-500/20 text-gold-300 border-gold-500/50'
                       : 'bg-dark-950 text-neutral-400 border-neutral-800 hover:text-white'
                   }`}
                 >
-                  {cat}
+                  All Brands
                 </button>
-              ))}
+                {brandOptions.map((brand) => (
+                  <button
+                    key={brand}
+                    onClick={() => setSelectedBrand(brand)}
+                    className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
+                      selectedBrand === brand
+                        ? 'bg-gold-500/20 text-gold-300 border-gold-500/50'
+                        : 'bg-dark-950 text-neutral-400 border-neutral-800 hover:text-white'
+                    }`}
+                  >
+                    {brand}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <div className="text-[11px] uppercase tracking-widest text-neutral-500 font-semibold mb-2">
+                Filter by Category / Type
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                <button
+                  onClick={() => setSelectedCategory('all')}
+                  className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
+                    selectedCategory === 'all'
+                      ? 'bg-gold-500/20 text-gold-300 border-gold-500/50'
+                      : 'bg-dark-950 text-neutral-400 border-neutral-800 hover:text-white'
+                  }`}
+                >
+                  All Types
+                </button>
+                {categoryOptions.map((cat) => (
+                  <button
+                    key={cat}
+                    onClick={() => setSelectedCategory(cat)}
+                    className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
+                      selectedCategory === cat
+                        ? 'bg-gold-500/20 text-gold-300 border-gold-500/50'
+                        : 'bg-dark-950 text-neutral-400 border-neutral-800 hover:text-white'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Results Count */}
-        <div className="flex items-center justify-between text-xs text-neutral-400">
+        {/* Desktop Results Count */}
+        <div className="hidden sm:flex items-center justify-between text-xs text-neutral-400">
           <span>
             Showing <strong className="text-white">{filteredProducts.length}</strong> product
             {filteredProducts.length === 1 ? '' : 's'}
           </span>
-          {(searchQuery || selectedBrand !== 'all' || selectedCategory !== 'all' || onSaleOnly) && (
+          {hasAnyFilter && (
             <button
               onClick={resetFilters}
               className="text-gold-400 hover:text-gold-300 font-semibold underline cursor-pointer"
@@ -299,7 +385,7 @@ export default function ShopPage({ products = [], onNavigateHome }) {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
             {filteredProducts.map((product) => (
               <ProductCard
                 key={product.id}
@@ -310,6 +396,129 @@ export default function ShopPage({ products = [], onNavigateHome }) {
           </div>
         )}
       </main>
+
+      {/* Mobile Filter Drawer (Bottom Sheet) */}
+      {isFilterOpen && (
+        <div className="fixed inset-0 z-[65] sm:hidden flex items-end">
+          <div
+            className="absolute inset-0 bg-black/75 backdrop-blur-sm"
+            onClick={() => setIsFilterOpen(false)}
+          ></div>
+          <div className="relative z-10 w-full max-h-[82vh] bg-dark-950 border-t border-gold-500/40 rounded-t-3xl flex flex-col shadow-2xl">
+            <div className="px-5 py-4 border-b border-neutral-800 flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <SlidersHorizontal className="w-4 h-4 text-gold-400" />
+                <h2 className="font-serif font-bold text-lg text-white">Filters</h2>
+              </div>
+              <button
+                onClick={() => setIsFilterOpen(false)}
+                className="p-1.5 rounded-lg bg-dark-900 border border-neutral-800 text-neutral-300 cursor-pointer"
+                aria-label="Close filters"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="flex-1 overflow-y-auto px-5 py-4 space-y-5">
+              {onSaleCount > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setOnSaleOnly((v) => !v)}
+                  className={`w-full py-2.5 px-4 rounded-xl text-xs font-bold border inline-flex items-center justify-center gap-1.5 cursor-pointer ${
+                    onSaleOnly
+                      ? 'bg-rose-600 text-white border-rose-500'
+                      : 'bg-rose-500/15 text-rose-300 border-rose-500/40'
+                  }`}
+                >
+                  <Flame className="w-3.5 h-3.5" />
+                  <span>{onSaleOnly ? 'Showing On Sale Only' : `Filter On Sale Only (${onSaleCount})`}</span>
+                </button>
+              )}
+
+              <div>
+                <div className="text-[11px] uppercase tracking-widest text-neutral-400 font-semibold mb-2">
+                  Brand / Line
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  <button
+                    onClick={() => setSelectedBrand('all')}
+                    className={`px-3 py-1.5 rounded-full text-xs font-semibold border cursor-pointer ${
+                      selectedBrand === 'all'
+                        ? 'bg-gold-500/20 text-gold-300 border-gold-500/50'
+                        : 'bg-dark-900 text-neutral-300 border-neutral-800'
+                    }`}
+                  >
+                    All Brands
+                  </button>
+                  {brandOptions.map((brand) => (
+                    <button
+                      key={brand}
+                      onClick={() => setSelectedBrand(brand)}
+                      className={`px-3 py-1.5 rounded-full text-xs font-semibold border cursor-pointer ${
+                        selectedBrand === brand
+                          ? 'bg-gold-500/20 text-gold-300 border-gold-500/50'
+                          : 'bg-dark-900 text-neutral-300 border-neutral-800'
+                      }`}
+                    >
+                      {brand}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <div className="text-[11px] uppercase tracking-widest text-neutral-400 font-semibold mb-2">
+                  Category / Type
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  <button
+                    onClick={() => setSelectedCategory('all')}
+                    className={`px-3 py-1.5 rounded-full text-xs font-semibold border cursor-pointer ${
+                      selectedCategory === 'all'
+                        ? 'bg-gold-500/20 text-gold-300 border-gold-500/50'
+                        : 'bg-dark-900 text-neutral-300 border-neutral-800'
+                    }`}
+                  >
+                    All Types
+                  </button>
+                  {categoryOptions.map((cat) => (
+                    <button
+                      key={cat}
+                      onClick={() => setSelectedCategory(cat)}
+                      className={`px-3 py-1.5 rounded-full text-xs font-semibold border cursor-pointer ${
+                        selectedCategory === cat
+                          ? 'bg-gold-500/20 text-gold-300 border-gold-500/50'
+                          : 'bg-dark-900 text-neutral-300 border-neutral-800'
+                      }`}
+                    >
+                      {cat}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="px-5 py-3.5 border-t border-neutral-800 bg-dark-900 flex items-center gap-2.5">
+              {hasAnyFilter && (
+                <button
+                  type="button"
+                  onClick={resetFilters}
+                  className="px-4 py-2.5 rounded-xl bg-dark-850 border border-neutral-700 text-xs font-semibold text-neutral-300 cursor-pointer"
+                >
+                  Reset
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setIsFilterOpen(false)}
+                className="flex-1 py-2.5 rounded-xl bg-gold-metallic text-dark-950 font-bold text-sm cursor-pointer"
+              >
+                Show {filteredProducts.length} Product{filteredProducts.length === 1 ? '' : 's'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Floating Mobile Cart Bar */}
       {totalCount > 0 && (
