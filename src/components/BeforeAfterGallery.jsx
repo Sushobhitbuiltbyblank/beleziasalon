@@ -92,9 +92,11 @@ export default function BeforeAfterGallery() {
                 <img
                   src={currentBA.afterImg}
                   alt="After Transformation"
+                  loading="lazy"
+                  decoding="async"
                   className="absolute inset-0 w-full h-full object-cover"
                 />
-                <div className="absolute top-4 right-4 bg-dark-950/80 backdrop-blur-md text-gold-300 font-bold text-xs px-3 py-1 rounded-md border border-gold-500/40">
+                <div className="absolute top-4 right-4 bg-dark-950/85 sm:backdrop-blur-md text-gold-300 font-bold text-xs px-3 py-1 rounded-md border border-gold-500/40">
                   AFTER: {currentBA.brand}
                 </div>
 
@@ -106,10 +108,12 @@ export default function BeforeAfterGallery() {
                   <img
                     src={currentBA.beforeImg}
                     alt="Before Transformation"
+                    loading="lazy"
+                    decoding="async"
                     className="absolute inset-0 w-full h-full object-cover max-w-none"
                     style={{ width: '100%', minWidth: '600px' }}
                   />
-                  <div className="absolute top-4 left-4 bg-dark-950/80 backdrop-blur-md text-neutral-300 font-bold text-xs px-3 py-1 rounded-md border border-neutral-700">
+                  <div className="absolute top-4 left-4 bg-dark-950/85 sm:backdrop-blur-md text-neutral-300 font-bold text-xs px-3 py-1 rounded-md border border-neutral-700">
                     BEFORE
                   </div>
                 </div>
@@ -203,13 +207,15 @@ export default function BeforeAfterGallery() {
                 <img
                   src={item.image}
                   alt={item.title}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-dark-950 via-dark-950/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
                 
                 {/* Category Pill */}
                 <div className="absolute top-3 left-3">
-                  <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-dark-950/80 backdrop-blur-md text-gold-400 border border-gold-500/30">
+                  <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-dark-950/85 sm:backdrop-blur-md text-gold-400 border border-gold-500/30">
                     {item.categoryLabel}
                   </span>
                 </div>

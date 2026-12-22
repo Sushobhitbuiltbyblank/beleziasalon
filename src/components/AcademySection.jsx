@@ -80,8 +80,8 @@ export default function AcademySection({ onOpenDemoModal }) {
 
   return (
     <section id="academy" className="py-20 bg-dark-950 relative overflow-hidden">
-      {/* Subtle Glow Backdrop */}
-      <div className="absolute top-1/4 right-0 w-[500px] h-[500px] bg-gold-500/5 blur-[140px] pointer-events-none"></div>
+      {/* Subtle Glow Backdrop (desktop only) */}
+      <div className="hidden sm:block absolute top-1/4 right-0 w-[500px] h-[500px] bg-gold-500/5 blur-[140px] pointer-events-none"></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Academy Main Header */}
@@ -154,6 +154,8 @@ export default function AcademySection({ onOpenDemoModal }) {
                 <img
                   src={currentCourseGroup.image}
                   alt={currentCourseGroup.categoryName}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-dark-950 via-dark-950/40 to-transparent"></div>

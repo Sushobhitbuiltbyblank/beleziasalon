@@ -46,6 +46,8 @@ function MiniSaleProduct({ entry, onClick }) {
           <img
             src={product.image_url}
             alt={product.full_item_name}
+            loading="lazy"
+            decoding="async"
             onError={() => setImgErr(true)}
             className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
           />
@@ -90,9 +92,9 @@ export function SaleHighlightStrip({ products = [], onOpenShopSale }) {
     <section className="relative bg-dark-950 pt-8 pb-4 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         <div className="relative rounded-3xl overflow-hidden border border-gold-500/45 bg-gradient-to-br from-[#231015] via-dark-900 to-[#1f190c] p-5 sm:p-7 lg:p-8 shadow-2xl">
-          {/* Ambient glow */}
-          <div className="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-rose-500/15 blur-[90px] pointer-events-none"></div>
-          <div className="absolute -bottom-20 -left-20 w-72 h-72 rounded-full bg-gold-500/15 blur-[90px] pointer-events-none"></div>
+          {/* Ambient glow (desktop only) */}
+          <div className="hidden sm:block absolute -top-20 -right-20 w-72 h-72 rounded-full bg-rose-500/15 blur-[90px] pointer-events-none"></div>
+          <div className="hidden sm:block absolute -bottom-20 -left-20 w-72 h-72 rounded-full bg-gold-500/15 blur-[90px] pointer-events-none"></div>
 
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
             {/* Left copy & CTA */}
@@ -170,7 +172,8 @@ export default function SaleSpotlightBanner({ products = [], onOpenShopSale }) {
       // ignore storage access errors
     }
 
-    const timer = setTimeout(() => setIsOpen(true), 450);
+    const isMobile = typeof window !== 'undefined' && window.innerWidth < 640;
+    const timer = setTimeout(() => setIsOpen(true), isMobile ? 1400 : 600);
     return () => clearTimeout(timer);
   }, [count]);
 
@@ -203,7 +206,7 @@ export default function SaleSpotlightBanner({ products = [], onOpenShopSale }) {
 
   return (
     <div
-      className="fixed inset-0 z-[85] flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-sm animate-fadeIn"
+      className="fixed inset-0 z-[85] flex items-center justify-center p-3 sm:p-6 bg-black/85 sm:backdrop-blur-sm animate-fadeIn"
       onClick={dismiss}
       role="dialog"
       aria-modal="true"
@@ -231,7 +234,7 @@ export default function SaleSpotlightBanner({ products = [], onOpenShopSale }) {
 
         {/* Body */}
         <div className="p-5 sm:p-7 space-y-5 relative overflow-hidden">
-          <div className="absolute -top-16 left-1/2 -translate-x-1/2 w-80 h-40 rounded-full bg-gold-500/10 blur-[80px] pointer-events-none"></div>
+          <div className="hidden sm:block absolute -top-16 left-1/2 -translate-x-1/2 w-80 h-40 rounded-full bg-gold-500/10 blur-[80px] pointer-events-none"></div>
 
           <div className="relative z-10 text-center space-y-2 pr-6 sm:pr-0">
             <div className="text-[11px] uppercase tracking-[0.25em] text-gold-400 font-bold">

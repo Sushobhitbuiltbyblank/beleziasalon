@@ -22,9 +22,13 @@ export default function Hero({ onOpenBooking, onOpenDemo, onOpenShop, products =
       {/* Background Image with Dark Vignette & Gradient Overlays */}
       <div className="absolute inset-0 z-0">
         <img
-          src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1920&q=85"
+          src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1080&q=72"
+          srcSet="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=640&q=65 640w, https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1080&q=72 1080w, https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1600&q=78 1600w"
+          sizes="100vw"
+          fetchPriority="high"
+          decoding="async"
           alt="Belezia Salon Luxury Interior"
-          className="w-full h-full object-cover object-center opacity-25 scale-105 transform motion-safe:animate-pulse-glow"
+          className="w-full h-full object-cover object-center opacity-25 sm:scale-105 sm:transform sm:motion-safe:animate-pulse-glow"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-dark-950 via-dark-950/85 to-dark-950/70"></div>
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-gold-500/10 via-transparent to-transparent"></div>
@@ -36,8 +40,8 @@ export default function Hero({ onOpenBooking, onOpenDemo, onOpenShop, products =
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-10 flex-1 flex flex-col justify-center">
         <div className="max-w-3xl">
           {/* Experience Badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-dark-850/90 border border-gold-500/35 mb-6 backdrop-blur-md shadow-gold-sm">
-            <Sparkles className="w-4 h-4 text-gold-400 animate-spin-slow" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-dark-850/90 border border-gold-500/35 mb-6 sm:backdrop-blur-md shadow-gold-sm">
+            <Sparkles className="w-4 h-4 text-gold-400 sm:animate-spin-slow" />
             <span className="text-xs sm:text-sm font-semibold text-gold-300 tracking-wider uppercase">
               11+ Years of Industry Excellence • East Delhi
             </span>
@@ -95,7 +99,7 @@ export default function Hero({ onOpenBooking, onOpenDemo, onOpenShop, products =
 
             <a
               href="#academy"
-              className="bg-dark-850/90 hover:bg-dark-800 text-gold-300 border border-gold-500/40 hover:border-gold-400 font-semibold px-5 py-3.5 rounded-lg transition-all flex items-center justify-center gap-2 group text-sm sm:text-base backdrop-blur-md"
+              className="bg-dark-850/95 hover:bg-dark-800 text-gold-300 border border-gold-500/40 hover:border-gold-400 font-semibold px-5 py-3.5 rounded-lg transition-all flex items-center justify-center gap-2 group text-sm sm:text-base sm:backdrop-blur-md"
             >
               <GraduationCap className="w-5 h-5 text-gold-400 group-hover:scale-110 transition-transform" />
               <span>Explore Academy</span>
@@ -121,7 +125,7 @@ export default function Hero({ onOpenBooking, onOpenDemo, onOpenShop, products =
       </div>
 
       {/* Floating Trust Metrics Bar */}
-      <div className="relative z-10 border-t border-b border-gold-500/20 bg-dark-900/90 backdrop-blur-md">
+      <div className="relative z-10 border-t border-b border-gold-500/20 bg-dark-900/95 sm:backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-neutral-800">
             <div className="pt-2 md:pt-0">

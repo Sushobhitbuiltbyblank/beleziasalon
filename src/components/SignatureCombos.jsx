@@ -18,8 +18,8 @@ export default function SignatureCombos({
 
   return (
     <section id="combos" className="py-20 bg-dark-900 relative overflow-hidden border-t border-b border-gold-500/15">
-      {/* Decorative Golden Ambient Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-gold-500/5 blur-[120px] rounded-full pointer-events-none"></div>
+      {/* Decorative Golden Ambient Glow (desktop only) */}
+      <div className="hidden sm:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-gold-500/5 blur-[120px] rounded-full pointer-events-none"></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}

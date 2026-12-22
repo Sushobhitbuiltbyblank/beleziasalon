@@ -84,12 +84,13 @@ export default function RetailProductsSection({
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {featuredProducts.map((product) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-                onViewDetails={setSelectedProduct}
-              />
+            {featuredProducts.map((product, idx) => (
+              <div key={product.id} className={idx >= 4 ? 'hidden sm:block' : ''}>
+                <ProductCard
+                  product={product}
+                  onViewDetails={setSelectedProduct}
+                />
+              </div>
             ))}
           </div>
         </div>
@@ -97,7 +98,7 @@ export default function RetailProductsSection({
 
       {/* Salon Membership Section */}
       <section id="membership" className="py-16 bg-dark-900 relative overflow-hidden border-b border-gold-500/15">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[250px] bg-gold-500/5 blur-[120px] rounded-full pointer-events-none"></div>
+        <div className="hidden sm:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[250px] bg-gold-500/5 blur-[120px] rounded-full pointer-events-none"></div>
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {MEMBERSHIP_PLANS.map((plan) => (

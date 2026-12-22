@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import TopBar from './components/TopBar';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -6,26 +6,62 @@ import TrustHighlights from './components/TrustHighlights';
 import ServicesMenu from './components/ServicesMenu';
 import SignatureCombos from './components/SignatureCombos';
 import RetailProductsSection from './components/RetailProductsSection';
-import AcademySection from './components/AcademySection';
-import BeforeAfterGallery from './components/BeforeAfterGallery';
-import Reviews from './components/Reviews';
-import BookingSection from './components/BookingSection';
-import ContactMap from './components/ContactMap';
-import FaqSection from './components/FaqSection';
 import Footer from './components/Footer';
 import WhatsAppFloat from './components/WhatsAppFloat';
-import BookingModal from './components/BookingModal';
-import DemoClassModal from './components/DemoClassModal';
-import PrivacyLegalModal from './components/PrivacyLegalModal';
-import AdminPage from './components/AdminPage';
-import CampaignPage from './components/CampaignPage';
-import ShopPage from './components/ShopPage';
-import CartDrawer from './components/CartDrawer';
 import SeasonalDecorations, { SeasonalBanner } from './components/SeasonalDecorations';
 import SaleSpotlightBanner, { SaleHighlightStrip } from './components/SaleSpotlightBanner';
-import { CartProvider } from './context/CartContext';
+import { CartProvider, useCart } from './context/CartContext';
 import { useCatalogData } from './hooks/useCatalogData';
 import { getBrandSeoBySlug, updatePageMeta, updateProductSchema } from './lib/seo';
+
+// Route-level code splitting (keeps admin & sub-page bundles off initial mobile load)
+const AdminPage = lazy(() => import('./components/AdminPage'));
+const CampaignPage = lazy(() => import('./components/CampaignPage'));
+const ShopPage = lazy(() => import('./components/ShopPage'));
+
+// Below-the-fold sections (deferred so above-the-fold paints fast on mobile)
+const AcademySection = lazy(() => import('./components/AcademySection'));
+const BeforeAfterGallery = lazy(() => import('./components/BeforeAfterGallery'));
+const Reviews = lazy(() => import('./components/Reviews'));
+const BookingSection = lazy(() => import('./components/BookingSection'));
+const ContactMap = lazy(() => import('./components/ContactMap'));
+const FaqSection = lazy(() => import('./components/FaqSection'));
+
+// Modals & drawers (downloaded only when opened)
+const CartDrawer = lazy(() => import('./components/CartDrawer'));
+const BookingModal = lazy(() => import('./components/BookingModal'));
+const DemoClassModal = lazy(() => import('./components/DemoClassModal'));
+const PrivacyLegalModal = lazy(() => import('./components/PrivacyLegalModal'));
+
+function RouteLoader() {
+  return (
+    <div className="min-h-screen bg-dark-950 flex items-center justify-center">
+      <div className="flex flex-col items-center gap-3">
+        <div className="w-8 h-8 rounded-full border-2 border-gold-500/30 border-t-gold-400 animate-spin" />
+        <span className="text-xs uppercase tracking-[0.2em] text-gold-300 font-semibold">
+          Loading Belezia...
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function LazyCartDrawer({ onOrderPlaced }) {
+  const { isDrawerOpen } = useCart();
+  const [hasOpened, setHasOpened] = useState(false);
+
+  useEffect(() => {
+    if (isDrawerOpen) setHasOpened(true);
+  }, [isDrawerOpen]);
+
+  if (!isDrawerOpen && !hasOpened) return null;
+
+  return (
+    <Suspense fallback={null}>
+      <CartDrawer onOrderPlaced={onOrderPlaced} />
+    </Suspense>
+  );
+}
 
 function parseRoute(pathname) {
   const pathOnly = String(pathname || '/').split('?')[0].split('#')[0];
@@ -150,29 +186,35 @@ function AppContent() {
   return (
     <CartProvider products={products}>
       {route.view === 'admin' ? (
-        <AdminPage
-          initialTab={route.initialTab || 'services'}
-          onNavigateHome={() => navigate('/')}
-          onNavigateCampaign={(slug) => navigate(`/campaign/${slug}`)}
-          onCatalogUpdated={refresh}
-        />
+        <Suspense fallback={<RouteLoader />}>
+          <AdminPage
+            initialTab={route.initialTab || 'services'}
+            onNavigateHome={() => navigate('/')}
+            onNavigateCampaign={(slug) => navigate(`/campaign/${slug}`)}
+            onCatalogUpdated={refresh}
+          />
+        </Suspense>
       ) : route.view === 'shop' ? (
         <>
-          <SeasonalDecorations settings={siteSettings} particleCount={12} />
-          <ShopPage
-            products={products}
-            initialBrandSlug={route.slug}
-            onNavigateHome={() => navigate('/')}
-          />
+          <SeasonalDecorations settings={siteSettings} particleCount={10} />
+          <Suspense fallback={<RouteLoader />}>
+            <ShopPage
+              products={products}
+              initialBrandSlug={route.slug}
+              onNavigateHome={() => navigate('/')}
+            />
+          </Suspense>
         </>
       ) : route.view === 'campaign' ? (
         <>
-          <SeasonalDecorations settings={siteSettings} particleCount={14} />
-          <CampaignPage
-            campaign={campaigns.find((c) => c.slug === route.slug) || null}
-            loading={loading}
-            onNavigateHome={() => navigate('/')}
-          />
+          <SeasonalDecorations settings={siteSettings} particleCount={10} />
+          <Suspense fallback={<RouteLoader />}>
+            <CampaignPage
+              campaign={campaigns.find((c) => c.slug === route.slug) || null}
+              loading={loading}
+              onNavigateHome={() => navigate('/')}
+            />
+          </Suspense>
         </>
       ) : (
         <div className="min-h-screen bg-dark-950 text-neutral-200 font-sans selection:bg-gold-500 selection:text-dark-950 relative">
@@ -239,29 +281,31 @@ function AppContent() {
             />
 
             {/* Dedicated Belezia Academy View */}
-            <AcademySection
-              onOpenDemoModal={handleOpenDemoModal}
-            />
+            <Suspense fallback={<div className="min-h-[200px]" />}>
+              <AcademySection
+                onOpenDemoModal={handleOpenDemoModal}
+              />
 
-            {/* Visual Transformations & Before/After Gallery */}
-            <BeforeAfterGallery />
+              {/* Visual Transformations & Before/After Gallery */}
+              <BeforeAfterGallery />
 
-            {/* Verified Dual-Tab Reviews & Google Trust */}
-            <Reviews />
+              {/* Verified Dual-Tab Reviews & Google Trust */}
+              <Reviews />
 
-            {/* Interactive VIP Appointment Booking Widget */}
-            <BookingSection
-              preselectedService={selectedService}
-              categories={categories}
-              services={services}
-              packages={packages}
-            />
+              {/* Interactive VIP Appointment Booking Widget */}
+              <BookingSection
+                preselectedService={selectedService}
+                categories={categories}
+                services={services}
+                packages={packages}
+              />
 
-            {/* Location, Google Map & Transit Guidance */}
-            <ContactMap />
+              {/* Location, Google Map & Transit Guidance */}
+              <ContactMap />
 
-            {/* Frequently Asked Questions */}
-            <FaqSection />
+              {/* Frequently Asked Questions */}
+              <FaqSection />
+            </Suspense>
           </main>
 
           {/* Footer with subtle /admin & /admin/products links */}
@@ -275,27 +319,39 @@ function AppContent() {
           {/* Floating Bottom-Right WhatsApp Quick Chat */}
           <WhatsAppFloat />
 
-          {/* Universal Booking Modal */}
-          <BookingModal
-            isOpen={isBookingModalOpen}
-            onClose={() => setIsBookingModalOpen(false)}
-            initialService={selectedService}
-            categories={categories}
-            services={services}
-            packages={packages}
-          />
+          {/* Universal Booking Modal (lazy-loaded on open) */}
+          {isBookingModalOpen && (
+            <Suspense fallback={null}>
+              <BookingModal
+                isOpen={isBookingModalOpen}
+                onClose={() => setIsBookingModalOpen(false)}
+                initialService={selectedService}
+                categories={categories}
+                services={services}
+                packages={packages}
+              />
+            </Suspense>
+          )}
 
-          {/* Academy Free Demo Class Modal */}
-          <DemoClassModal
-            isOpen={isDemoModalOpen}
-            onClose={() => setIsDemoModalOpen(false)}
-          />
+          {/* Academy Free Demo Class Modal (lazy-loaded on open) */}
+          {isDemoModalOpen && (
+            <Suspense fallback={null}>
+              <DemoClassModal
+                isOpen={isDemoModalOpen}
+                onClose={() => setIsDemoModalOpen(false)}
+              />
+            </Suspense>
+          )}
 
-          {/* Corporate Legal Entity & Privacy Modal */}
-          <PrivacyLegalModal
-            isOpen={isLegalModalOpen}
-            onClose={() => setIsLegalModalOpen(false)}
-          />
+          {/* Corporate Legal Entity & Privacy Modal (lazy-loaded on open) */}
+          {isLegalModalOpen && (
+            <Suspense fallback={null}>
+              <PrivacyLegalModal
+                isOpen={isLegalModalOpen}
+                onClose={() => setIsLegalModalOpen(false)}
+              />
+            </Suspense>
+          )}
 
           {/* Landing Retail Sale Spotlight Popup (shows once per session when sale items exist) */}
           <SaleSpotlightBanner
@@ -305,8 +361,8 @@ function AppContent() {
         </div>
       )}
 
-      {/* Global Slide-Over Pickup Cart Drawer */}
-      <CartDrawer onOrderPlaced={refresh} />
+      {/* Global Slide-Over Pickup Cart Drawer (lazy-loaded on first open) */}
+      <LazyCartDrawer onOrderPlaced={refresh} />
     </CartProvider>
   );
 }

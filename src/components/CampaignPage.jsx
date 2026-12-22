@@ -186,7 +186,7 @@ export default function CampaignPage({ campaign, loading, onNavigateHome }) {
       <main className="flex-1">
         {/* Hero */}
         <section className="relative pt-8 pb-12 sm:pt-12 sm:pb-16 overflow-hidden">
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-96 bg-gold-500/10 blur-[130px] pointer-events-none"></div>
+          <div className="hidden sm:block absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-96 bg-gold-500/10 blur-[130px] pointer-events-none"></div>
 
           <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
             <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-5">
@@ -232,6 +232,7 @@ export default function CampaignPage({ campaign, loading, onNavigateHome }) {
                     <img
                       src={campaign.imageUrl}
                       alt={campaign.title}
+                      decoding="async"
                       className="w-full h-auto object-cover"
                     />
                   </div>

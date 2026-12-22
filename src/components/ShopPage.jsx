@@ -133,7 +133,7 @@ export default function ShopPage({ products = [], initialBrandSlug = null, onNav
   return (
     <div className="min-h-screen bg-dark-950 text-neutral-200 flex flex-col">
       {/* Sticky Shop Header */}
-      <header className="sticky top-0 z-40 bg-dark-900/95 backdrop-blur-md border-b border-gold-500/25 px-3 sm:px-6 py-2.5 sm:py-3 shadow-xl">
+      <header className="sticky top-0 z-40 bg-dark-900/95 sm:backdrop-blur-md border-b border-gold-500/25 px-3 sm:px-6 py-2.5 sm:py-3 shadow-xl">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-3">
           <div className="flex items-center gap-2.5 sm:gap-3">
             <button
@@ -447,7 +447,7 @@ export default function ShopPage({ products = [], initialBrandSlug = null, onNav
       {isFilterOpen && (
         <div className="fixed inset-0 z-[65] sm:hidden flex items-end">
           <div
-            className="absolute inset-0 bg-black/75 backdrop-blur-sm"
+            className="absolute inset-0 bg-black/80 sm:backdrop-blur-sm"
             onClick={() => setIsFilterOpen(false)}
           ></div>
           <div className="relative z-10 w-full max-h-[82vh] bg-dark-950 border-t border-gold-500/40 rounded-t-3xl flex flex-col shadow-2xl">

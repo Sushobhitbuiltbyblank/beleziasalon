@@ -66,8 +66,8 @@ export default function BookingSection({
 
   return (
     <section id="booking" className="py-20 bg-dark-900 relative overflow-hidden">
-      {/* Decorative Light Glow */}
-      <div className="absolute top-1/2 left-0 w-80 h-80 bg-gold-500/5 blur-[100px] pointer-events-none"></div>
+      {/* Decorative Light Glow (desktop only) */}
+      <div className="hidden sm:block absolute top-1/2 left-0 w-80 h-80 bg-gold-500/5 blur-[100px] pointer-events-none"></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">

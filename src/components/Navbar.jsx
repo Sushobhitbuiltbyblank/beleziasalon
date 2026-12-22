@@ -48,8 +48,8 @@ export default function Navbar({ onOpenBooking, onOpenDemo, onOpenShop, products
     <nav
       className={`sticky top-0 z-40 transition-all duration-300 ${
         isScrolled
-          ? 'bg-dark-900/95 backdrop-blur-md border-b border-gold-500/20 py-3 shadow-2xl shadow-black/80'
-          : 'bg-dark-900/80 backdrop-blur-sm border-b border-neutral-800/80 py-4'
+          ? 'bg-dark-900/95 sm:backdrop-blur-md border-b border-gold-500/20 py-3 shadow-2xl shadow-black/80'
+          : 'bg-dark-900/95 sm:backdrop-blur-sm border-b border-neutral-800/80 py-4'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -162,7 +162,7 @@ export default function Navbar({ onOpenBooking, onOpenDemo, onOpenShop, products
 
       {/* Mobile Drawer Menu */}
       {isOpen && (
-        <div className="lg:hidden bg-dark-950/98 border-b border-gold-500/20 px-4 pt-3 pb-6 mt-3 space-y-3 shadow-2xl backdrop-blur-xl animate-fadeIn">
+        <div className="lg:hidden bg-dark-950/98 border-b border-gold-500/20 px-4 pt-3 pb-6 mt-3 space-y-3 shadow-2xl animate-fadeIn">
           <div className="grid grid-cols-2 gap-2 pt-2 pb-2">
             {navLinks.map((link) => (
               <a

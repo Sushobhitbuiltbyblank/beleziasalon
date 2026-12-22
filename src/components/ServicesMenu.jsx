@@ -43,6 +43,7 @@ export default function ServicesMenu({
   const SERVICES = services;
   const [activeCategory, setActiveCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const [showAllServices, setShowAllServices] = useState(false);
 
   const categoryMap = useMemo(() => {
     const map = {};
@@ -94,6 +95,21 @@ export default function ServicesMenu({
     });
     return groups;
   }, [filteredServices, SERVICE_CATEGORIES]);
+
+  // On initial load under "All Services" without search, show a compact preview
+  // so mobile doesn't mount 173 service rows (~2,600+ DOM nodes) immediately.
+  const isCollapsedPreview =
+    !trimmedQuery && activeCategory === 'all' && !showAllServices && groupedServices.length > 0;
+  const visibleGroups = useMemo(() => {
+    if (!isCollapsedPreview) return groupedServices;
+    const first = groupedServices[0];
+    return [{ category: first.category, items: first.items.slice(0, 12) }];
+  }, [isCollapsedPreview, groupedServices]);
+  const hiddenServicesCount = useMemo(() => {
+    if (!isCollapsedPreview) return 0;
+    const shown = visibleGroups.reduce((sum, g) => sum + g.items.length, 0);
+    return Math.max(0, filteredServices.length - shown);
+  }, [isCollapsedPreview, visibleGroups, filteredServices.length]);
 
   const generateWhatsAppLink = (serviceName, price) => {
     const message = encodeURIComponent(
@@ -219,7 +235,7 @@ export default function ServicesMenu({
 
         {/* Grouped Service Price List */}
         <div className="space-y-10">
-          {groupedServices.map(({ category, items }) => (
+          {visibleGroups.map(({ category, items }) => (
             <div
               key={category.id}
               className="rounded-2xl bg-dark-900/70 border border-neutral-800/90 overflow-hidden"
@@ -293,6 +309,22 @@ export default function ServicesMenu({
             </div>
           ))}
         </div>
+
+        {/* Expand Full Menu Button */}
+        {isCollapsedPreview && hiddenServicesCount > 0 && (
+          <div className="mt-8 text-center">
+            <button
+              type="button"
+              onClick={() => setShowAllServices(true)}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-dark-850 hover:bg-dark-800 border border-gold-500/45 text-gold-300 font-bold text-sm shadow-gold-sm transition-all cursor-pointer"
+            >
+              <span>View Full Menu ({SERVICES.length} Services)</span>
+              <span className="px-2 py-0.5 rounded-full bg-gold-500/15 text-[11px] text-gold-400">
+                +{hiddenServicesCount} more
+              </span>
+            </button>
+          </div>
+        )}
 
         {/* Bottom Menu Guarantee Note */}
         <div className="mt-12 p-6 rounded-2xl bg-dark-850/80 border border-neutral-800 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">

@@ -133,7 +133,7 @@ export default function CartDrawer({ onOrderPlaced }) {
     <div className="fixed inset-0 z-[70] flex justify-end">
       {/* Backdrop */}
       <div
-        className="absolute inset-0 bg-black/75 backdrop-blur-sm"
+        className="absolute inset-0 bg-black/80 sm:backdrop-blur-sm"
         onClick={handleClose}
       ></div>
 
@@ -266,6 +266,8 @@ export default function CartDrawer({ onOrderPlaced }) {
                         <img
                           src={item.image_url}
                           alt={item.full_item_name}
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-contain p-1"
                         />
                       ) : (

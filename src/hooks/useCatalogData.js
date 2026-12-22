@@ -37,23 +37,23 @@ export function useCatalogData() {
       const [catRes, svcRes, pkgRes, prodRes, campRes, settingsRes] = await Promise.all([
         supabase
           .from('service_categories')
-          .select('*')
+          .select('id,name,tagline,icon,sort_order')
           .order('sort_order', { ascending: true }),
         supabase
           .from('services')
-          .select('*')
+          .select('id,category_id,name,duration,price_amount,is_active,sort_order')
           .eq('is_active', true)
           .order('sort_order', { ascending: true })
           .order('name', { ascending: true }),
         supabase
           .from('packages')
-          .select('*')
+          .select('id,name,included_text,included_items,regular_price,price_amount,is_offer,is_active,sort_order')
           .eq('is_active', true)
           .order('sort_order', { ascending: true })
           .order('name', { ascending: true }),
         supabase
           .from('retail_products')
-          .select('*')
+          .select('id,full_item_name,product_name,brand,category,mrp,sale_price,is_on_sale,quantity,image_url,description,benefits,how_to_use,suitable_for,ingredients,source_url,is_active,sort_order')
           .eq('is_active', true)
           .gt('quantity', 0)
           .order('is_on_sale', { ascending: false })
@@ -67,7 +67,7 @@ export function useCatalogData() {
           .order('created_at', { ascending: false }),
         supabase
           .from('site_settings')
-          .select('*')
+          .select('id,active_theme,show_theme_effects,show_theme_banner,theme_banner_text')
           .eq('id', 'default')
           .maybeSingle(),
       ]);

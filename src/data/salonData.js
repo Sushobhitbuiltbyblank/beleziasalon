@@ -118,7 +118,7 @@ export const ACADEMY_COURSES = [
     categoryName: "Hair Dressing & Styling",
     badge: "Most High-Income Potential",
     tagline: "From Tool Handling to Master Chemical Transformations",
-    image: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80",
+    image: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&q=72",
     shortDesc: "Master progressive precision haircutting, L'Oréal coloring science, Keratin, Botox, and advanced bridal styling.",
     programs: [
       {
@@ -160,7 +160,7 @@ export const ACADEMY_COURSES = [
     categoryName: "Beautician & Esthiology (Skin & Aesthetics)",
     badge: "High-Demand Salon Career",
     tagline: "Scientific Skin Analysis, Machine Facials & Organic Therapies",
-    image: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80",
+    image: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=600&q=72",
     shortDesc: "Comprehensive study of skin histology, electrical machine treatments, Hydra Facial protocols, and spa body polishing.",
     programs: [
       {
@@ -200,7 +200,7 @@ export const ACADEMY_COURSES = [
     categoryName: "Professional Makeup Artistry",
     badge: "Celebrity & Bridal Specialist",
     tagline: "Airbrush, HD Bridal, Reception & Red Carpet Artistry",
-    image: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=800&q=80",
+    image: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=600&q=72",
     shortDesc: "Learn color theory, undertone matching, airbrush compressor handling, and royal bridal couture transformations.",
     programs: [
       {
@@ -239,7 +239,7 @@ export const ACADEMY_COURSES = [
     categoryName: "Nail Artistry & Extensions",
     badge: "Trending High-Margin Skill",
     tagline: "Acrylic Sculpting, Gel Extensions & 3D Crystal Art",
-    image: "https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=800&q=80",
+    image: "https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=600&q=72",
     shortDesc: "Master modern acrylic monomer chemistry, UV/LED gel extensions, ombre chrome art, and gentle nail removal.",
     programs: [
       {
@@ -295,7 +295,7 @@ export const GALLERY_ITEMS = [
     title: "Dimensional Caramel Balayage & Blowout",
     category: "hair",
     categoryLabel: "Hair Color",
-    image: "https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=800&q=80",
+    image: "https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=600&q=72",
     client: "Salon Client",
     desc: "L'Oréal INOA color melt with bond builder care."
   },
@@ -304,7 +304,7 @@ export const GALLERY_ITEMS = [
     title: "Airbrush HD Royal Bridal Transformation",
     category: "bridal",
     categoryLabel: "Bridal Studio",
-    image: "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=800&q=80",
+    image: "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=600&q=72",
     client: "Bride Priyanka",
     desc: "Sweat-proof base with 3D mink lashes & jewelry styling."
   },
@@ -313,7 +313,7 @@ export const GALLERY_ITEMS = [
     title: "Nano-Plastia & Keratin Glass Hair",
     category: "hair",
     categoryLabel: "Hair Treatment",
-    image: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=800&q=80",
+    image: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=600&q=72",
     client: "Salon Client",
     desc: "Mirror-shine transformation eliminating 100% frizzy texture."
   },
@@ -322,7 +322,7 @@ export const GALLERY_ITEMS = [
     title: "7-in-1 Hydra Facial Porcelain Radiance",
     category: "skincare",
     categoryLabel: "Skincare",
-    image: "https://images.unsplash.com/photo-1512290900672-1f55a10ea6e0?auto=format&fit=crop&w=800&q=80",
+    image: "https://images.unsplash.com/photo-1512290900672-1f55a10ea6e0?auto=format&fit=crop&w=600&q=72",
     client: "Skin Client",
     desc: "Deep vacuum extraction followed by hyaluronic plumping."
   },
@@ -331,7 +331,7 @@ export const GALLERY_ITEMS = [
     title: "Academy Live Practical Masterclass",
     category: "academy",
     categoryLabel: "Belezia Academy",
-    image: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80",
+    image: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&q=72",
     client: "Batch of 2024",
     desc: "Students performing progressive sectioning on live models."
   },
@@ -340,7 +340,7 @@ export const GALLERY_ITEMS = [
     title: "Coffin French Ombre & 3D Crystal Nails",
     category: "nails",
     categoryLabel: "Nail Studio",
-    image: "https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=80",
+    image: "https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=600&q=72",
     client: "Salon Client",
     desc: "Acrylic extensions with crystal studs and high-gloss topcoat."
   },
@@ -349,7 +349,7 @@ export const GALLERY_ITEMS = [
     title: "Executive Fade & Sculpted Beard",
     category: "hair",
     categoryLabel: "Men's Barbering",
-    image: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=80",
+    image: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=600&q=72",
     client: "Grooming Client",
     desc: "Razor sharp skin fade with beard contouring and wash."
   },
@@ -358,7 +358,7 @@ export const GALLERY_ITEMS = [
     title: "Academy Certification Award Ceremony",
     category: "academy",
     categoryLabel: "Belezia Academy",
-    image: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800&q=80",
+    image: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=600&q=72",
     client: "Graduates",
     desc: "Proud students receiving their accredited diplomas."
   }
@@ -370,8 +370,8 @@ export const BEFORE_AFTER_ITEMS = [
     category: "Hair Transformation",
     beforeText: "Frizzy, dry, unmanageable curls damaged from heat styling",
     afterText: "Glossy, pin-straight silk with 0% frizz and deep moisture",
-    beforeImg: "https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=600&q=80",
-    afterImg: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=600&q=80",
+    beforeImg: "https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=500&q=70",
+    afterImg: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=500&q=70",
     brand: "L'Oréal Keratin Pro"
   },
   {
@@ -379,8 +379,8 @@ export const BEFORE_AFTER_ITEMS = [
     category: "Skin Rejuvenation",
     beforeText: "Sun-damaged uneven pigmentation, clogged pores and dull skin",
     afterText: "Visible brightening, extracted blackheads, and porcelain dewy finish",
-    beforeImg: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80",
-    afterImg: "https://images.unsplash.com/photo-1512290900672-1f55a10ea6e0?auto=format&fit=crop&w=600&q=80",
+    beforeImg: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=500&q=70",
+    afterImg: "https://images.unsplash.com/photo-1512290900672-1f55a10ea6e0?auto=format&fit=crop&w=500&q=70",
     brand: "Hydra Machine + Lotus Phyto-Rx"
   }
 ];

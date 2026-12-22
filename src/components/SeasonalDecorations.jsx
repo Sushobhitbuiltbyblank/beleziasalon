@@ -60,16 +60,16 @@ export default function SeasonalDecorations({ settings, particleCount = 18 }) {
       className="fixed inset-0 pointer-events-none overflow-hidden z-[35]"
       aria-hidden="true"
     >
-      {/* Subtle Ambient Corner Glows */}
+      {/* Subtle Ambient Corner Glows (desktop only to keep mobile GPU fast) */}
       {theme.glowLeft && (
         <div
-          className="absolute -top-24 -left-24 w-72 h-72 sm:w-96 sm:h-96 rounded-full blur-[110px]"
+          className="hidden sm:block absolute -top-24 -left-24 w-96 h-96 rounded-full blur-[110px]"
           style={{ background: theme.glowLeft }}
         ></div>
       )}
       {theme.glowRight && (
         <div
-          className="absolute -top-24 -right-24 w-72 h-72 sm:w-96 sm:h-96 rounded-full blur-[110px]"
+          className="hidden sm:block absolute -top-24 -right-24 w-96 h-96 rounded-full blur-[110px]"
           style={{ background: theme.glowRight }}
         ></div>
       )}
@@ -100,12 +100,12 @@ export default function SeasonalDecorations({ settings, particleCount = 18 }) {
         </div>
       )}
 
-      {/* Ambient Floating / Falling Particles */}
+      {/* Ambient Floating / Falling Particles (capped at 4 on mobile) */}
       {showEffects &&
-        particles.map((p) => (
+        particles.map((p, idx) => (
           <span
             key={p.id}
-            className="seasonal-particle"
+            className={`seasonal-particle ${idx >= 4 ? 'hidden sm:inline-block' : ''}`}
             style={{
               left: p.left,
               fontSize: p.size,
@@ -114,10 +114,6 @@ export default function SeasonalDecorations({ settings, particleCount = 18 }) {
               animationDelay: p.delay,
               '--p-drift': p.drift,
               '--p-opacity': p.opacity,
-              textShadow:
-                theme.effect === 'diwali-lights' || theme.effect === 'snow-sparkle'
-                  ? `0 0 6px ${p.color}`
-                  : 'none',
             }}
           >
             {p.glyph}

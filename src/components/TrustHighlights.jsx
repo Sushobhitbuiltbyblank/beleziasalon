@@ -62,14 +62,18 @@ export default function TrustHighlights({ onOpenBooking, onOpenDemo }) {
           <div className="lg:col-span-5 relative">
             <div className="relative rounded-2xl overflow-hidden border border-gold-500/30 shadow-2xl shadow-black group">
               <img
-                src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=800&q=80"
+                src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=640&q=72"
+                srcSet="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=480&q=68 480w, https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=800&q=75 800w"
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                loading="lazy"
+                decoding="async"
                 alt="Belezia Salon Master Stylist at Work"
-                className="w-full h-[440px] object-cover group-hover:scale-105 transition-transform duration-700"
+                className="w-full h-[360px] sm:h-[440px] object-cover group-hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-dark-950 via-dark-950/30 to-transparent"></div>
 
               {/* Floating Gold Experience Stamp */}
-              <div className="absolute bottom-6 left-6 right-6 p-4 rounded-xl bg-dark-900/90 border border-gold-500/40 backdrop-blur-md">
+              <div className="absolute bottom-6 left-6 right-6 p-4 rounded-xl bg-dark-900/95 border border-gold-500/40 sm:backdrop-blur-md">
                 <div className="flex items-center justify-between">
                   <div>
                     <div className="text-xs uppercase tracking-wider text-gold-400 font-bold">Laxmi Nagar, Delhi</div>

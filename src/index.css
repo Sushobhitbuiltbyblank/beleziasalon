@@ -91,10 +91,15 @@
     top: -10vh;
     pointer-events: none;
     user-select: none;
-    will-change: transform, opacity;
     animation-name: seasonal-fall;
     animation-timing-function: linear;
     animation-iteration-count: infinite;
+  }
+
+  @media (min-width: 640px) {
+    .seasonal-particle {
+      will-change: transform, opacity;
+    }
   }
 
   .seasonal-bulb {

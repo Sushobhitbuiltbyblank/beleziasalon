@@ -35,6 +35,7 @@ export default function ProductCard({ product, onViewDetails }) {
             alt={product.full_item_name}
             onError={() => setImgError(true)}
             loading="lazy"
+            decoding="async"
             className="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-500"
           />
         ) : (
@@ -54,12 +55,12 @@ export default function ProductCard({ product, onViewDetails }) {
         {/* Stock Badge */}
         <div className="absolute top-3 left-3">
           {inStock ? (
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-dark-950/90 text-emerald-300 border border-emerald-500/40 text-[10px] font-bold uppercase tracking-wide backdrop-blur-sm">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-dark-950/90 text-emerald-300 border border-emerald-500/40 text-[10px] font-bold uppercase tracking-wide sm:backdrop-blur-sm">
               <Check className="w-3 h-3" />
               In Stock ({product.quantity} left)
             </span>
           ) : (
-            <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-dark-950/90 text-rose-300 border border-rose-500/40 text-[10px] font-bold uppercase tracking-wide backdrop-blur-sm">
+            <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-dark-950/90 text-rose-300 border border-rose-500/40 text-[10px] font-bold uppercase tracking-wide sm:backdrop-blur-sm">
               Out of Stock
             </span>
           )}
@@ -80,7 +81,7 @@ export default function ProductCard({ product, onViewDetails }) {
 
         {/* Store Pickup Mini Badge */}
         <div className="absolute bottom-2.5 right-2.5">
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-dark-950/80 text-gold-300 text-[9px] font-semibold uppercase tracking-wider backdrop-blur-sm">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-dark-950/85 text-gold-300 text-[9px] font-semibold uppercase tracking-wider sm:backdrop-blur-sm">
             <Store className="w-2.5 h-2.5" />
             Pickup Only
           </span>

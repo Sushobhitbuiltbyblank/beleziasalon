@@ -74,6 +74,7 @@ export default function ProductDetailModal({ product, onClose }) {
               <img
                 src={product.image_url}
                 alt={product.full_item_name}
+                decoding="async"
                 onError={() => setImgError(true)}
                 className="w-full max-h-[340px] object-contain"
               />
