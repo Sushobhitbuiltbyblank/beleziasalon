@@ -22,11 +22,13 @@ import CampaignPage from './components/CampaignPage';
 import ShopPage from './components/ShopPage';
 import CartDrawer from './components/CartDrawer';
 import SeasonalDecorations, { SeasonalBanner } from './components/SeasonalDecorations';
+import SaleSpotlightBanner, { SaleHighlightStrip } from './components/SaleSpotlightBanner';
 import { CartProvider } from './context/CartContext';
 import { useCatalogData } from './hooks/useCatalogData';
 
 function parseRoute(pathname) {
-  const clean = pathname.replace(/\/+$/, '') || '/';
+  const pathOnly = String(pathname || '/').split('?')[0].split('#')[0];
+  const clean = pathOnly.replace(/\/+$/, '') || '/';
   const lower = clean.toLowerCase();
 
   if (lower === '/admin/themes') {
@@ -164,6 +166,12 @@ function AppContent() {
               products={products}
             />
 
+            {/* Prominent Retail Sale Visual Banner (always visible below hero when sale items exist) */}
+            <SaleHighlightStrip
+              products={products}
+              onOpenShopSale={() => navigate('/shop?sale=1')}
+            />
+
             {/* 11-Year Trust Highlights & Authenticity */}
             <TrustHighlights
               onOpenBooking={() => handleOpenBookingModal()}
@@ -247,6 +255,12 @@ function AppContent() {
           <PrivacyLegalModal
             isOpen={isLegalModalOpen}
             onClose={() => setIsLegalModalOpen(false)}
+          />
+
+          {/* Landing Retail Sale Spotlight Popup (shows once per session when sale items exist) */}
+          <SaleSpotlightBanner
+            products={products}
+            onOpenShopSale={() => navigate('/shop?sale=1')}
           />
         </div>
       )}

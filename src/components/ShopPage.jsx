@@ -26,7 +26,14 @@ export default function ShopPage({ products = [], onNavigateHome }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedBrand, setSelectedBrand] = useState('all');
   const [selectedCategory, setSelectedCategory] = useState('all');
-  const [onSaleOnly, setOnSaleOnly] = useState(false);
+  const [onSaleOnly, setOnSaleOnly] = useState(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      return params.get('sale') === '1';
+    } catch {
+      return false;
+    }
+  });
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState(null);
 
