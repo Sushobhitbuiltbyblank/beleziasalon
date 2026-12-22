@@ -224,12 +224,10 @@ function AppContent() {
           {/* Seasonal Greeting Strip */}
           <SeasonalBanner settings={siteSettings} />
 
-          {/* Top Retail Sale Is Live Ribbon, Active Campaign Banner & Contact Bar */}
+          {/* Active Campaign Banner & Contact Bar */}
           <TopBar
             activeCampaign={campaigns.find((c) => c.isActive && c.showBanner) || null}
             onOpenCampaign={(slug) => navigate(`/campaign/${slug}`)}
-            products={products}
-            onOpenShop={() => navigate('/shop')}
           />
 
           {/* Sticky Navigation Header with Shop Link & Cart Badge */}
