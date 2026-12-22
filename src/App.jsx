@@ -209,7 +209,7 @@ function AppContent() {
             {/* Prominent Retail Sale Visual Banner (always visible below hero when sale items exist) */}
             <SaleHighlightStrip
               products={products}
-              onOpenShopSale={() => navigate('/shop?sale=1')}
+              onOpenShopSale={() => navigate('/shop')}
             />
 
             {/* 11-Year Trust Highlights & Authenticity */}
@@ -300,7 +300,7 @@ function AppContent() {
           {/* Landing Retail Sale Spotlight Popup (shows once per session when sale items exist) */}
           <SaleSpotlightBanner
             products={products}
-            onOpenShopSale={() => navigate('/shop?sale=1')}
+            onOpenShopSale={() => navigate('/shop')}
           />
         </div>
       )}

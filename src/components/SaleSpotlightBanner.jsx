@@ -124,7 +124,7 @@ export function SaleHighlightStrip({ products = [], onOpenShopSale }) {
 
               <div>
                 <a
-                  href="/shop?sale=1"
+                  href="/shop"
                   onClick={(e) => {
                     if (onOpenShopSale) {
                       e.preventDefault();
@@ -134,7 +134,7 @@ export function SaleHighlightStrip({ products = [], onOpenShopSale }) {
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-rose-600 via-amber-500 to-gold-400 text-dark-950 font-black text-sm shadow-lg hover:brightness-110 transition-all cursor-pointer"
                 >
                   <ShoppingBag className="w-4 h-4" />
-                  <span>Shop All {count} Sale Offers</span>
+                  <span>Shop All Products &amp; Offers</span>
                   <ArrowRight className="w-4 h-4" />
                 </a>
               </div>
@@ -279,7 +279,7 @@ export default function SaleSpotlightBanner({ products = [], onOpenShopSale }) {
               className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-rose-600 via-amber-500 to-gold-400 text-dark-950 font-black text-sm sm:text-base shadow-lg hover:brightness-110 transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5" />
-              <span>Shop All {count} Sale Offers</span>
+              <span>Shop All Products &amp; Offers</span>
               <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
 
