@@ -124,10 +124,12 @@ function AppContent() {
         />
       ) : (
         <div className="min-h-screen bg-dark-950 text-neutral-200 font-sans selection:bg-gold-500 selection:text-dark-950">
-          {/* Top Active Campaign Ribbon (if ON) & Contact Bar */}
+          {/* Top Retail Sale Is Live Ribbon, Active Campaign Banner & Contact Bar */}
           <TopBar
             activeCampaign={campaigns.find((c) => c.isActive && c.showBanner) || null}
             onOpenCampaign={(slug) => navigate(`/campaign/${slug}`)}
+            products={products}
+            onOpenShop={() => navigate('/shop')}
           />
 
           {/* Sticky Navigation Header with Shop Link & Cart Badge */}
@@ -135,12 +137,15 @@ function AppContent() {
             onOpenBooking={() => handleOpenBookingModal()}
             onOpenDemo={handleOpenDemoModal}
             onOpenShop={() => navigate('/shop')}
+            products={products}
           />
 
           <main>
             <Hero
               onOpenBooking={() => handleOpenBookingModal()}
               onOpenDemo={handleOpenDemoModal}
+              onOpenShop={() => navigate('/shop')}
+              products={products}
             />
 
             {/* 11-Year Trust Highlights & Authenticity */}

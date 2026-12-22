@@ -1,8 +1,22 @@
-import React from 'react';
-import { Calendar, GraduationCap, ShieldCheck, Star, Award, Sparkles, ChevronRight } from 'lucide-react';
+import React, { useMemo } from 'react';
+import { Calendar, GraduationCap, ShieldCheck, Star, Award, Sparkles, ChevronRight, ShoppingBag, Flame } from 'lucide-react';
 import { BRAND_INFO, AUTHENTIC_BRANDS } from '../data/salonData';
+import { getProductPricing } from '../lib/supabase';
 
-export default function Hero({ onOpenBooking, onOpenDemo }) {
+export default function Hero({ onOpenBooking, onOpenDemo, onOpenShop, products = [] }) {
+  const { onSaleCount, maxDiscount } = useMemo(() => {
+    const inStock = products.filter((p) => p.quantity > 0);
+    let count = 0;
+    let max = 0;
+    for (const p of inStock) {
+      const pricing = getProductPricing(p);
+      if (pricing.isOnSale) {
+        count += 1;
+        if (pricing.discountPercent > max) max = pricing.discountPercent;
+      }
+    }
+    return { onSaleCount: count, maxDiscount: max };
+  }, [products]);
   return (
     <section id="hero" className="relative min-h-[92vh] flex flex-col justify-between overflow-hidden bg-dark-950">
       {/* Background Image with Dark Vignette & Gradient Overlays */}
@@ -43,11 +57,36 @@ export default function Hero({ onOpenBooking, onOpenDemo }) {
             alongside government-recognized live-model beauty academy diplomas.
           </p>
 
-          {/* Dual CTAs */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-10">
+          {/* Triple CTAs */}
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5 mb-10">
+            <a
+              href="/shop"
+              onClick={(e) => {
+                if (onOpenShop) {
+                  e.preventDefault();
+                  onOpenShop();
+                }
+              }}
+              className={`font-bold px-6 py-3.5 rounded-lg transition-all flex items-center justify-center gap-2 group text-sm sm:text-base cursor-pointer shadow-lg ${
+                onSaleCount > 0
+                  ? 'bg-gradient-to-r from-rose-600 via-amber-500 to-gold-400 text-dark-950 hover:brightness-110'
+                  : 'bg-gold-metallic text-dark-950 hover:brightness-110'
+              }`}
+            >
+              {onSaleCount > 0 ? (
+                <Flame className="w-5 h-5 fill-dark-950 text-dark-950" />
+              ) : (
+                <ShoppingBag className="w-5 h-5 text-dark-950" />
+              )}
+              <span>
+                {onSaleCount > 0 ? `Shop Sale — Up to ${maxDiscount}% OFF` : 'Shop Retail Products'}
+              </span>
+              <ChevronRight className="w-4 h-4 text-dark-950 group-hover:translate-x-1 transition-transform" />
+            </a>
+
             <button
               onClick={onOpenBooking}
-              className="bg-gold-metallic text-dark-950 font-bold px-7 py-3.5 rounded-lg shadow-gold-md hover:shadow-gold-lg hover:brightness-110 transition-all flex items-center justify-center gap-2 group text-sm sm:text-base cursor-pointer"
+              className="bg-gold-metallic text-dark-950 font-bold px-6 py-3.5 rounded-lg shadow-gold-md hover:shadow-gold-lg hover:brightness-110 transition-all flex items-center justify-center gap-2 group text-sm sm:text-base cursor-pointer"
             >
               <Calendar className="w-5 h-5 text-dark-950 group-hover:scale-110 transition-transform" />
               <span>Book Salon Appointment</span>
@@ -56,10 +95,10 @@ export default function Hero({ onOpenBooking, onOpenDemo }) {
 
             <a
               href="#academy"
-              className="bg-dark-850/90 hover:bg-dark-800 text-gold-300 border border-gold-500/40 hover:border-gold-400 font-semibold px-6 py-3.5 rounded-lg transition-all flex items-center justify-center gap-2 group text-sm sm:text-base backdrop-blur-md"
+              className="bg-dark-850/90 hover:bg-dark-800 text-gold-300 border border-gold-500/40 hover:border-gold-400 font-semibold px-5 py-3.5 rounded-lg transition-all flex items-center justify-center gap-2 group text-sm sm:text-base backdrop-blur-md"
             >
               <GraduationCap className="w-5 h-5 text-gold-400 group-hover:scale-110 transition-transform" />
-              <span>Explore Academy Courses</span>
+              <span>Explore Academy</span>
             </a>
           </div>
 

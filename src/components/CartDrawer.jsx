@@ -81,6 +81,18 @@ export default function CartDrawer({ onOrderPlaced }) {
 
       if (rpcError) throw rpcError;
 
+      // Fire-and-forget automatic email alert to expertsatbelezia@gmail.com
+      if (data?.order_code && data?.customer_phone) {
+        fetch('/api/send-order-email', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            order_code: data.order_code,
+            customer_phone: data.customer_phone,
+          }),
+        }).catch(() => {});
+      }
+
       setConfirmedOrder(data);
       clearCart();
       setFormData({ customerName: '', customerPhone: '', pickupDatetime: '', notes: '' });

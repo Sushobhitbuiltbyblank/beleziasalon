@@ -1,12 +1,17 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Phone, Calendar, Sparkles, GraduationCap, ShoppingBag } from 'lucide-react';
+import { Menu, X, Phone, Calendar, GraduationCap, ShoppingBag, Flame } from 'lucide-react';
 import { BRAND_INFO } from '../data/salonData';
 import { useCart } from '../context/CartContext';
+import { getProductPricing } from '../lib/supabase';
 
-export default function Navbar({ onOpenBooking, onOpenDemo, onOpenShop }) {
+export default function Navbar({ onOpenBooking, onOpenDemo, onOpenShop, products = [] }) {
   const { totalCount, openDrawer } = useCart();
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+
+  const onSaleCount = products.filter(
+    (p) => p.quantity > 0 && getProductPricing(p).isOnSale
+  ).length;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -21,10 +26,10 @@ export default function Navbar({ onOpenBooking, onOpenDemo, onOpenShop }) {
   }, []);
 
   const navLinks = [
+    { name: 'Shop', href: '/shop', isShop: true, badge: onSaleCount > 0 ? 'SALE' : 'SHOP', isSale: onSaleCount > 0 },
     { name: 'Home', href: '#hero' },
     { name: 'Services', href: '#services' },
     { name: 'Packages', href: '#combos' },
-    { name: 'Shop', href: '/shop', isShop: true },
     { name: 'Membership', href: '#membership' },
     { name: 'Academy', href: '#academy', highlight: true },
     { name: 'Gallery', href: '#gallery' },
@@ -66,15 +71,26 @@ export default function Navbar({ onOpenBooking, onOpenDemo, onOpenShop }) {
                 key={link.name}
                 href={link.href}
                 onClick={(e) => handleLinkClick(e, link)}
-                className={`text-sm font-medium transition-all relative py-1 ${
-                  link.highlight
-                    ? 'text-gold-400 font-semibold hover:text-gold-300 flex items-center gap-1'
+                className={`text-sm font-medium transition-all relative py-1 inline-flex items-center gap-1 ${
+                  link.isShop
+                    ? 'text-white font-bold hover:text-gold-300'
+                    : link.highlight
+                    ? 'text-gold-400 font-semibold hover:text-gold-300'
                     : 'text-neutral-300 hover:text-gold-400'
                 }`}
               >
-                {link.name}
+                {link.isShop && link.isSale && (
+                  <Flame className="w-3.5 h-3.5 text-rose-400 fill-amber-400" />
+                )}
+                <span>{link.name}</span>
                 {link.badge && (
-                  <span className="ml-1 px-1.5 py-0.5 text-[9px] font-bold bg-gold-500/20 text-gold-400 rounded-full border border-gold-500/30">
+                  <span
+                    className={`ml-0.5 px-1.5 py-0.5 text-[9px] font-black rounded-full border tracking-wide ${
+                      link.isSale
+                        ? 'bg-rose-600 text-white border-rose-400 animate-pulse'
+                        : 'bg-gold-500/20 text-gold-400 border-gold-500/30'
+                    }`}
+                  >
                     {link.badge}
                   </span>
                 )}

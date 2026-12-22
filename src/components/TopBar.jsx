@@ -1,17 +1,97 @@
-import React from 'react';
-import { Phone, MapPin, Clock, Instagram, Sparkles, Mail, ChevronRight } from 'lucide-react';
+import React, { useMemo } from 'react';
+import {
+  Phone,
+  MapPin,
+  Clock,
+  Instagram,
+  Sparkles,
+  Mail,
+  ChevronRight,
+  Flame,
+  ShoppingBag,
+} from 'lucide-react';
 import { BRAND_INFO } from '../data/salonData';
-import { formatINR } from '../lib/supabase';
+import { formatINR, getProductPricing } from '../lib/supabase';
 
-export default function TopBar({ activeCampaign, onOpenCampaign }) {
+export default function TopBar({ activeCampaign, onOpenCampaign, products = [], onOpenShop }) {
+  const { onSaleCount, maxDiscount } = useMemo(() => {
+    const inStock = products.filter((p) => p.quantity > 0);
+    let count = 0;
+    let max = 0;
+    for (const p of inStock) {
+      const pricing = getProductPricing(p);
+      if (pricing.isOnSale) {
+        count += 1;
+        if (pricing.discountPercent > max) max = pricing.discountPercent;
+      }
+    }
+    return { onSaleCount: count, maxDiscount: max };
+  }, [products]);
+
+  const handleShopClick = (e) => {
+    if (onOpenShop) {
+      e.preventDefault();
+      onOpenShop();
+    }
+  };
+
   return (
     <div className="relative z-50">
+      {/* Top Attention-Grabbing Retail Shop / Sale Is Live Ribbon */}
+      <a
+        href="/shop"
+        onClick={handleShopClick}
+        className={`block font-sans py-2 px-3 text-center text-xs sm:text-sm font-bold shadow-lg transition-all hover:brightness-105 cursor-pointer ${
+          onSaleCount > 0
+            ? 'bg-gradient-to-r from-rose-700 via-amber-500 to-gold-400 text-dark-950'
+            : 'bg-gradient-to-r from-amber-600 via-gold-400 to-amber-500 text-dark-950'
+        }`}
+      >
+        <div className="max-w-7xl mx-auto flex items-center justify-center flex-wrap gap-2">
+          {onSaleCount > 0 ? (
+            <>
+              <span className="inline-flex items-center gap-1 bg-dark-950 text-amber-300 px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-black uppercase tracking-wider shadow-sm">
+                <Flame className="w-3 h-3 fill-rose-500 text-rose-400 animate-pulse" />
+                Sale Is Live
+              </span>
+              <span className="text-white sm:text-dark-950 drop-shadow-sm sm:drop-shadow-none">
+                <span className="hidden sm:inline">
+                  Up to <strong>{maxDiscount}% OFF</strong> on <strong>{onSaleCount}</strong> authentic salon product{onSaleCount === 1 ? '' : 's'} — Store Pickup Only!
+                </span>
+                <span className="sm:hidden text-xs">
+                  Up to <strong>{maxDiscount}% OFF</strong> • {onSaleCount} Item{onSaleCount === 1 ? '' : 's'} On Sale!
+                </span>
+              </span>
+              <span className="inline-flex items-center gap-0.5 bg-dark-950 text-gold-300 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ml-1 shadow-sm">
+                <ShoppingBag className="w-3 h-3" />
+                <span>Shop Sale</span>
+                <ChevronRight className="w-3 h-3" />
+              </span>
+            </>
+          ) : (
+            <>
+              <span className="inline-flex items-center gap-1 bg-dark-950 text-gold-300 px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-black uppercase tracking-wider">
+                <ShoppingBag className="w-3 h-3" />
+                Shop Live
+              </span>
+              <span>
+                Shop authentic salon haircare & skincare — <strong>Store Pickup Only, Pay at Salon!</strong>
+              </span>
+              <span className="inline-flex items-center gap-0.5 bg-dark-950 text-gold-300 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ml-1">
+                <span>Browse Shop</span>
+                <ChevronRight className="w-3 h-3" />
+              </span>
+            </>
+          )}
+        </div>
+      </a>
+
       {/* Dynamic Active Campaign Banner (only shown when a campaign is ON with show_banner = true) */}
       {activeCampaign && (
-        <div className="bg-gradient-to-r from-amber-600 via-gold-400 to-amber-500 text-dark-950 font-sans py-1.5 px-3 text-center text-xs font-bold shadow-md">
+        <div className="bg-dark-900 border-b border-gold-500/30 text-gold-200 font-sans py-1.5 px-3 text-center text-xs font-semibold">
           <div className="max-w-7xl mx-auto flex items-center justify-center flex-wrap gap-2">
-            <span className="inline-flex items-center gap-1 bg-dark-950/20 px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider">
-              <Sparkles className="w-3 h-3 text-dark-950" />
+            <span className="inline-flex items-center gap-1 bg-gold-500/15 border border-gold-500/35 px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-gold-300">
+              <Sparkles className="w-3 h-3 text-gold-400" />
               {activeCampaign.bannerBadge || 'Special Event'}
             </span>
             <span>
@@ -30,7 +110,7 @@ export default function TopBar({ activeCampaign, onOpenCampaign }) {
                   onOpenCampaign(activeCampaign.slug);
                 }
               }}
-              className="inline-flex items-center gap-0.5 bg-dark-950 text-gold-300 hover:text-white px-2 py-0.5 rounded text-[11px] font-bold transition-colors ml-1 cursor-pointer"
+              className="inline-flex items-center gap-0.5 bg-gold-metallic text-dark-950 px-2 py-0.5 rounded text-[11px] font-bold transition-colors ml-1 cursor-pointer"
             >
               <span>View Details</span>
               <ChevronRight className="w-3 h-3" />
