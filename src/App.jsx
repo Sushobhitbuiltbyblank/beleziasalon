@@ -25,6 +25,7 @@ import SeasonalDecorations, { SeasonalBanner } from './components/SeasonalDecora
 import SaleSpotlightBanner, { SaleHighlightStrip } from './components/SaleSpotlightBanner';
 import { CartProvider } from './context/CartContext';
 import { useCatalogData } from './hooks/useCatalogData';
+import { getBrandSeoBySlug, updatePageMeta, updateProductSchema } from './lib/seo';
 
 function parseRoute(pathname) {
   const pathOnly = String(pathname || '/').split('?')[0].split('#')[0];
@@ -39,6 +40,10 @@ function parseRoute(pathname) {
   }
   if (lower === '/admin') {
     return { view: 'admin', initialTab: 'services', slug: null };
+  }
+  if (lower.startsWith('/shop/')) {
+    const brandSlug = lower.replace('/shop/', '').split('/')[0];
+    return { view: 'shop', initialTab: null, slug: brandSlug || null };
   }
   if (lower === '/shop' || lower === '/products') {
     return { view: 'shop', initialTab: null, slug: null };
@@ -73,19 +78,53 @@ function AppContent() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  // Inject live Schema.org Product + Offer JSON-LD for Google Rich Results
+  useEffect(() => {
+    if (route.view !== 'admin') {
+      updateProductSchema(products);
+    }
+  }, [products, route.view]);
+
   useEffect(() => {
     if (route.view === 'admin') {
-      document.title =
-        route.initialTab === 'products'
-          ? 'Inventory Admin | Belezia Salon'
-          : 'Admin Portal | Belezia Salon';
+      updatePageMeta({
+        title:
+          route.initialTab === 'products'
+            ? 'Inventory Admin | Belezia Salon'
+            : 'Admin Portal | Belezia Salon',
+        description: 'Belezia Salon Admin Portal',
+        canonicalPath: route.initialTab === 'products' ? '/admin/products' : '/admin',
+      });
     } else if (route.view === 'shop') {
-      document.title = 'Retail Products Shop (Store Pickup Only) | Belezia Salon';
+      const brandSeo = getBrandSeoBySlug(route.slug);
+      if (brandSeo) {
+        updatePageMeta({
+          title: brandSeo.title,
+          description: brandSeo.description,
+          canonicalPath: `/shop/${brandSeo.slug}`,
+        });
+      } else {
+        updatePageMeta({
+          title: "Retail Products Shop | 72 Hair, L'Oréal, Kanpeki, Ozone & Godrej | Belezia Salon Delhi",
+          description:
+            "Shop 100% original salon retail products in Laxmi Nagar, East Delhi — 72 Hair Shampoo/Mask/Conditioner/Serum, L'Oréal Professionnel, Godrej Keracare, Krone, Kanpeki, Ozone & Lotus Water Burst. Store pickup only, pay at salon.",
+          canonicalPath: '/shop',
+        });
+      }
     } else if (route.view === 'campaign') {
       const match = campaigns.find((c) => c.slug === route.slug);
-      document.title = match ? `${match.title} | Belezia Salon` : 'Campaign | Belezia Salon';
+      updatePageMeta({
+        title: match ? `${match.title} | Belezia Salon` : 'Campaign | Belezia Salon',
+        description: match?.description || match?.subtitle || 'Special offer at Belezia Salon, Laxmi Nagar, Delhi.',
+        canonicalPath: `/campaign/${route.slug}`,
+      });
     } else {
-      document.title = 'Belezia Salon | Luxury Beauty, Hair Studio & Skincare in Laxmi Nagar, Delhi';
+      updatePageMeta({
+        title: "Belezia Salon | Luxury Salon & 72 Hair, L'Oréal, Kanpeki Products in Laxmi Nagar, Delhi",
+        description:
+          "11+ Years of Excellence in Laxmi Nagar, Delhi. Luxury hair, skin & bridal services plus 100% original retail products: 72 Hair (Shampoo, Mask, Conditioner, Serum), L'Oréal Professionnel, Godrej Keracare, Krone, Kanpeki, Ozone & Lotus Water Burst.",
+        canonicalPath: '/',
+      });
     }
   }, [route, campaigns]);
 
@@ -122,6 +161,7 @@ function AppContent() {
           <SeasonalDecorations settings={siteSettings} particleCount={12} />
           <ShopPage
             products={products}
+            initialBrandSlug={route.slug}
             onNavigateHome={() => navigate('/')}
           />
         </>

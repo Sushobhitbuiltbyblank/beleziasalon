@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Allow: /shop
+Allow: /shop/
+Disallow: /admin
+Disallow: /admin/
+Disallow: /api/
+
+Sitemap: https://beleziasalon.in/sitemap.xml

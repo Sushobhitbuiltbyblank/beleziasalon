@@ -19,13 +19,50 @@ import { useCart } from '../context/CartContext';
 import { BRAND_INFO } from '../data/salonData';
 import { PRODUCT_BRAND_FILTERS } from '../data/products';
 import { getProductPricing, sortProductsSaleFirst } from '../lib/supabase';
+import { getBrandSeoBySlug, getBrandSlugFromName, updatePageMeta } from '../lib/seo';
 
-export default function ShopPage({ products = [], onNavigateHome }) {
+export default function ShopPage({ products = [], initialBrandSlug = null, onNavigateHome }) {
   const { totalCount, openDrawer } = useCart();
 
+  const initialBrand = getBrandSeoBySlug(initialBrandSlug)?.brand || 'all';
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedBrand, setSelectedBrand] = useState('all');
+  const [selectedBrand, setSelectedBrand] = useState(initialBrand);
   const [selectedCategory, setSelectedCategory] = useState('all');
+
+  React.useEffect(() => {
+    const nextBrand = getBrandSeoBySlug(initialBrandSlug)?.brand || 'all';
+    setSelectedBrand(nextBrand);
+  }, [initialBrandSlug]);
+
+  // Keep URL + page SEO meta synced when customer switches brand filter
+  const selectBrandWithSeo = (brandName) => {
+    setSelectedBrand(brandName);
+    if (brandName === 'all') {
+      window.history.replaceState({}, '', `/shop${onSaleOnly ? '?sale=1' : ''}`);
+      updatePageMeta({
+        title: "Retail Products Shop | 72 Hair, L'Oréal, Kanpeki, Ozone & Godrej | Belezia Salon Delhi",
+        description:
+          "Shop 100% original salon retail products in Laxmi Nagar, East Delhi — 72 Hair, L'Oréal Professionnel, Godrej Keracare, Krone, Kanpeki, Ozone & Lotus Water Burst. Store pickup only.",
+        canonicalPath: '/shop',
+      });
+      return;
+    }
+    const slug = getBrandSlugFromName(brandName);
+    if (slug) {
+      const seo = getBrandSeoBySlug(slug);
+      window.history.replaceState({}, '', `/shop/${slug}${onSaleOnly ? '?sale=1' : ''}`);
+      if (seo) {
+        updatePageMeta({
+          title: seo.title,
+          description: seo.description,
+          canonicalPath: `/shop/${seo.slug}`,
+        });
+      }
+    }
+  };
+
+  const activeBrandSeo =
+    selectedBrand !== 'all' ? getBrandSeoBySlug(getBrandSlugFromName(selectedBrand)) : null;
   const [onSaleOnly, setOnSaleOnly] = useState(() => {
     try {
       const params = new URLSearchParams(window.location.search);
@@ -88,9 +125,9 @@ export default function ShopPage({ products = [], onNavigateHome }) {
 
   const resetFilters = () => {
     setSearchQuery('');
-    setSelectedBrand('all');
     setSelectedCategory('all');
     setOnSaleOnly(false);
+    selectBrandWithSeo('all');
   };
 
   return (
@@ -162,11 +199,13 @@ export default function ShopPage({ products = [], onNavigateHome }) {
             100% Authentic Salon Retail
           </div>
           <h1 className="text-4xl lg:text-5xl font-serif font-bold text-white mb-3">
-            Retail Products Store
+            {activeBrandSeo ? activeBrandSeo.heading : 'Retail Products Store'}
           </h1>
           <div className="w-24 h-[2px] bg-gradient-to-r from-transparent via-gold-400 to-transparent mx-auto mb-3"></div>
           <p className="text-neutral-400 text-base">
-            Browse professional haircare & skincare stocked at Belezia Salon. Reserve items into your cart and pay upon collection.
+            {activeBrandSeo
+              ? activeBrandSeo.description
+              : 'Browse authentic 72 Hair, L\'Oréal, Godrej Keracare, Krone, Kanpeki, Ozone & Lotus products stocked at Belezia Salon. Reserve online and pay upon pickup.'}
           </p>
           <div className="flex items-center justify-center flex-wrap gap-4 text-xs text-neutral-300 mt-4">
             <span className="inline-flex items-center gap-1.5">
@@ -266,7 +305,7 @@ export default function ShopPage({ products = [], onNavigateHome }) {
             {selectedBrand !== 'all' && (
               <button
                 type="button"
-                onClick={() => setSelectedBrand('all')}
+                onClick={() => selectBrandWithSeo('all')}
                 className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-gold-500/20 text-gold-300 border border-gold-500/50 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <span>{selectedBrand}</span>
@@ -306,7 +345,7 @@ export default function ShopPage({ products = [], onNavigateHome }) {
               </div>
               <div className="flex flex-wrap gap-1.5">
                 <button
-                  onClick={() => setSelectedBrand('all')}
+                  onClick={() => selectBrandWithSeo('all')}
                   className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
                     selectedBrand === 'all'
                       ? 'bg-gold-500/20 text-gold-300 border-gold-500/50'
@@ -318,7 +357,7 @@ export default function ShopPage({ products = [], onNavigateHome }) {
                 {brandOptions.map((brand) => (
                   <button
                     key={brand}
-                    onClick={() => setSelectedBrand(brand)}
+                    onClick={() => selectBrandWithSeo(brand)}
                     className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
                       selectedBrand === brand
                         ? 'bg-gold-500/20 text-gold-300 border-gold-500/50'
@@ -448,7 +487,7 @@ export default function ShopPage({ products = [], onNavigateHome }) {
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   <button
-                    onClick={() => setSelectedBrand('all')}
+                    onClick={() => selectBrandWithSeo('all')}
                     className={`px-3 py-1.5 rounded-full text-xs font-semibold border cursor-pointer ${
                       selectedBrand === 'all'
                         ? 'bg-gold-500/20 text-gold-300 border-gold-500/50'
@@ -460,7 +499,7 @@ export default function ShopPage({ products = [], onNavigateHome }) {
                   {brandOptions.map((brand) => (
                     <button
                       key={brand}
-                      onClick={() => setSelectedBrand(brand)}
+                      onClick={() => selectBrandWithSeo(brand)}
                       className={`px-3 py-1.5 rounded-full text-xs font-semibold border cursor-pointer ${
                         selectedBrand === brand
                           ? 'bg-gold-500/20 text-gold-300 border-gold-500/50'
