@@ -81,15 +81,21 @@ export default function CartDrawer({ onOrderPlaced }) {
 
       if (rpcError) throw rpcError;
 
-      // Fire-and-forget automatic email alert to expertsatbelezia@gmail.com
+      // Fire-and-forget automatic email & WhatsApp Cloud API order alerts
       if (data?.order_code && data?.customer_phone) {
+        const notifyPayload = JSON.stringify({
+          order_code: data.order_code,
+          customer_phone: data.customer_phone,
+        });
         fetch('/api/send-order-email', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            order_code: data.order_code,
-            customer_phone: data.customer_phone,
-          }),
+          body: notifyPayload,
+        }).catch(() => {});
+        fetch('/api/send-order-whatsapp', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: notifyPayload,
         }).catch(() => {});
       }
 
