@@ -1,7 +1,15 @@
 {
   "rewrites": [
     {
-      "source": "/((?!api/|robots\\.txt$|sitemap\\.xml$).*)",
+      "source": "/receipt/:path*",
+      "destination": "https://belezia-salon-billing-app.vercel.app/receipt/:path*"
+    },
+    {
+      "source": "/_next/:path*",
+      "destination": "https://belezia-salon-billing-app.vercel.app/_next/:path*"
+    },
+    {
+      "source": "/((?!api/|receipt/|_next/|robots\\.txt$|sitemap\\.xml$).*)",
       "destination": "/index.html"
     }
   ]
