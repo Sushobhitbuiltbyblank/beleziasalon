@@ -101,9 +101,19 @@ export function getProductPricing(product) {
 
 export function sortProductsSaleFirst(products = []) {
   return [...products].sort((a, b) => {
-    const aSale = getProductPricing(a).isOnSale ? 1 : 0;
-    const bSale = getProductPricing(b).isOnSale ? 1 : 0;
+    const aPricing = getProductPricing(a);
+    const bPricing = getProductPricing(b);
+    const aSale = aPricing.isOnSale ? 1 : 0;
+    const bSale = bPricing.isOnSale ? 1 : 0;
     if (aSale !== bSale) return bSale - aSale;
+    if (aSale && bSale) {
+      if (bPricing.discountPercent !== aPricing.discountPercent) {
+        return bPricing.discountPercent - aPricing.discountPercent;
+      }
+      if (bPricing.discountAmount !== aPricing.discountAmount) {
+        return bPricing.discountAmount - aPricing.discountAmount;
+      }
+    }
     const orderDiff = (a.sortOrder ?? a.sort_order ?? 0) - (b.sortOrder ?? b.sort_order ?? 0);
     if (orderDiff !== 0) return orderDiff;
     return String(a.full_item_name || '').localeCompare(String(b.full_item_name || ''));

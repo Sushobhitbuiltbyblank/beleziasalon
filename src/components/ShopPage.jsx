@@ -11,6 +11,7 @@ import {
   Phone,
   Flame,
   SlidersHorizontal,
+  ArrowUpDown,
   X,
 } from 'lucide-react';
 import ProductCard from './ProductCard';
@@ -73,6 +74,7 @@ export default function ShopPage({ products = [], initialBrandSlug = null, onNav
   });
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState(null);
+  const [sortBy, setSortBy] = useState('discount-desc');
 
   // Only show items that are currently in stock on the public website, ON SALE first
   const availableProducts = useMemo(
@@ -107,7 +109,7 @@ export default function ShopPage({ products = [], initialBrandSlug = null, onNav
 
   const filteredProducts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return availableProducts.filter((p) => {
+    const filtered = availableProducts.filter((p) => {
       if (onSaleOnly && !getProductPricing(p).isOnSale) return false;
       if (selectedBrand !== 'all' && p.brand !== selectedBrand) return false;
       if (selectedCategory !== 'all' && p.category !== selectedCategory) return false;
@@ -121,7 +123,25 @@ export default function ShopPage({ products = [], initialBrandSlug = null, onNav
       }
       return true;
     });
-  }, [availableProducts, onSaleOnly, selectedBrand, selectedCategory, searchQuery]);
+
+    if (sortBy === 'price-asc') {
+      return [...filtered].sort(
+        (a, b) => getProductPricing(a).effectivePrice - getProductPricing(b).effectivePrice
+      );
+    }
+    if (sortBy === 'price-desc') {
+      return [...filtered].sort(
+        (a, b) => getProductPricing(b).effectivePrice - getProductPricing(a).effectivePrice
+      );
+    }
+    if (sortBy === 'name-asc') {
+      return [...filtered].sort((a, b) =>
+        String(a.full_item_name || '').localeCompare(String(b.full_item_name || ''))
+      );
+    }
+    // Default: 'discount-desc' (highest discount % first, then sortOrder & name)
+    return sortProductsSaleFirst(filtered);
+  }, [availableProducts, onSaleOnly, selectedBrand, selectedCategory, searchQuery, sortBy]);
 
   const resetFilters = () => {
     setSearchQuery('');
@@ -332,6 +352,21 @@ export default function ShopPage({ products = [], initialBrandSlug = null, onNav
               <span>Filters</span>
             </button>
 
+            <label className="inline-flex items-center gap-1 px-2 py-1 rounded-full text-[11px] font-medium bg-dark-900 text-neutral-200 border border-neutral-800 whitespace-nowrap shrink-0">
+              <ArrowUpDown className="w-3 h-3 text-gold-400 shrink-0" />
+              <select
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value)}
+                aria-label="Sort products"
+                className="bg-transparent text-neutral-200 text-[11px] font-medium focus:outline-none cursor-pointer"
+              >
+                <option value="discount-desc" className="bg-dark-900 text-white">Discount: High to Low</option>
+                <option value="price-asc" className="bg-dark-900 text-white">Price: Low to High</option>
+                <option value="price-desc" className="bg-dark-900 text-white">Price: High to Low</option>
+                <option value="name-asc" className="bg-dark-900 text-white">Name: A to Z</option>
+              </select>
+            </label>
+
             <span className="ml-auto pl-2 text-[11px] text-neutral-400 whitespace-nowrap shrink-0">
               <strong className="text-white">{filteredProducts.length}</strong> items
             </span>
@@ -403,20 +438,40 @@ export default function ShopPage({ products = [], initialBrandSlug = null, onNav
           </div>
         </div>
 
-        {/* Desktop Results Count */}
-        <div className="hidden sm:flex items-center justify-between text-xs text-neutral-400">
-          <span>
-            Showing <strong className="text-white">{filteredProducts.length}</strong> product
-            {filteredProducts.length === 1 ? '' : 's'}
-          </span>
-          {hasAnyFilter && (
-            <button
-              onClick={resetFilters}
-              className="text-gold-400 hover:text-gold-300 font-semibold underline cursor-pointer"
+        {/* Desktop Results Count & Sort Control */}
+        <div className="hidden sm:flex items-center justify-between gap-4 text-xs text-neutral-400">
+          <div className="flex items-center gap-3">
+            <span>
+              Showing <strong className="text-white">{filteredProducts.length}</strong> product
+              {filteredProducts.length === 1 ? '' : 's'}
+            </span>
+            {hasAnyFilter && (
+              <button
+                onClick={resetFilters}
+                className="text-gold-400 hover:text-gold-300 font-semibold underline cursor-pointer"
+              >
+                Reset all filters
+              </button>
+            )}
+          </div>
+
+          <label className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-dark-900 border border-neutral-800 text-neutral-300">
+            <ArrowUpDown className="w-3.5 h-3.5 text-gold-400 shrink-0" />
+            <span className="text-[11px] uppercase tracking-wider text-neutral-400 font-semibold">
+              Sort by
+            </span>
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+              aria-label="Sort products"
+              className="bg-transparent text-white text-xs font-semibold focus:outline-none cursor-pointer"
             >
-              Reset all filters
-            </button>
-          )}
+              <option value="discount-desc" className="bg-dark-900 text-white">Discount: High to Low</option>
+              <option value="price-asc" className="bg-dark-900 text-white">Price: Low to High</option>
+              <option value="price-desc" className="bg-dark-900 text-white">Price: High to Low</option>
+              <option value="name-asc" className="bg-dark-900 text-white">Name: A to Z</option>
+            </select>
+          </label>
         </div>
 
         {/* Product Grid */}
